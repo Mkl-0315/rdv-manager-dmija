@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .stat-number{font-size:29px;font-weight:800;margin-top:14px;color:var(--navy)}
 .stat-note{font-size:11px;color:var(--muted);margin-top:5px}
 .dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
 .panel-head h3{font-size:15px;margin:0}
 .btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:650}
 .btn-primary{background:var(--blue);color:white}.btn-light{background:#edf2f8;color:#42536b}
@@ -63,10 +63,14 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
 .quick-actions{display:flex;gap:10px;flex-wrap:wrap}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
-.client-row-ok{background:#dcfce7}.client-row-ko{background:#fee2e2}
-.client-row-nrp{background:#dbeafe}.client-row-pending{background:#fff}
-.client-row-ok:hover{background:#bbf7d0}.client-row-ko:hover{background:#fecaca}
-.client-row-nrp:hover{background:#bfdbfe}.client-row-pending:hover{background:#f8fafc}
+.client-row-ok,.appointment-row-ok{background:#dcfce7}
+.client-row-ko,.appointment-row-ko{background:#fee2e2}
+.client-row-nrp,.appointment-row-nrp{background:#dbeafe}
+.client-row-pending,.appointment-row-pending{background:#fff}
+.client-row-ok:hover,.appointment-row-ok:hover{background:#bbf7d0}
+.client-row-ko:hover,.appointment-row-ko:hover{background:#fecaca}
+.client-row-nrp:hover,.appointment-row-nrp:hover{background:#bfdbfe}
+.client-row-pending:hover,.appointment-row-pending:hover{background:#f8fafc}
 .expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
 .status-ok{background:#dcfce7;color:#166534;border-color:#86efac}
 .status-ko{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
@@ -75,6 +79,13 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 17px;font-size:11px;color:#536176}
 .legend-item{display:flex;align-items:center;gap:6px}
 .legend-color{width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}
+.filter-btn{border:1px solid #dce3ed;border-radius:8px;background:white;color:#536176;padding:9px 13px;font-size:12px;font-weight:700}
+.filter-btn.active{outline:2px solid var(--blue);border-color:var(--blue);color:var(--blue)}
+.filter-btn.f-ok{background:#dcfce7;color:#166534}
+.filter-btn.f-ko{background:#fee2e2;color:#991b1b}
+.filter-btn.f-nrp{background:#dbeafe;color:#1e40af}
+.filter-btn.f-pending{background:white;color:#475569}
 .reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}
 .reminder-banner.show{display:flex}
 .alarm-overlay,.modal-overlay{display:none;position:fixed;inset:0;background:#101b2dcc;z-index:20;align-items:center;justify-content:center;padding:18px}
@@ -129,7 +140,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <div class="menu-label">SUIVI</div>
 <button class="nav-btn" data-page="stats">▥　Statistiques</button>
 <button class="nav-btn" data-page="settings">⚙　Paramètres</button>
-<div class="sidebar-bottom">RDV Manager DMija<br>Version 3.2 · Espace partagé
+<div class="sidebar-bottom">RDV Manager DMija<br>Version 3.3 · Espace partagé
 <button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
 </div>
 </aside>
@@ -150,6 +161,11 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <div class="stat-card"><div class="stat-top">RDV à venir <span>▣</span></div><div class="stat-number" id="upcomingCount">0</div><div class="stat-note">Rendez-vous programmés</div></div>
 <div class="stat-card"><div class="stat-top">RDV honorés <span>✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-note">Rendez-vous réalisés</div></div>
 <div class="stat-card"><div class="stat-top">RDV reportés <span>◷</span></div><div class="stat-number" id="postponedCount">0</div><div class="stat-note">Rendez-vous reprogrammés</div></div>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top">Créés aujourd'hui</div><div class="stat-number" id="createdToday">0</div><div class="stat-note">Date de création</div></div>
+<div class="stat-card"><div class="stat-top">Créés avant aujourd'hui</div><div class="stat-number" id="createdBefore">0</div><div class="stat-note">Date de création</div></div>
+<div class="stat-card"><div class="stat-top">Créés après aujourd'hui</div><div class="stat-number" id="createdAfter">0</div><div class="stat-note">Date de création corrigée ou programmée</div></div>
 </div>
 <div class="dashboard-grid">
 <div class="panel"><div class="panel-head"><h3>Prochains rendez-vous</h3><button class="btn btn-light btn-small" onclick="showPage('agenda')">Voir l'agenda</button></div><div id="dashboardAppointments"></div></div>
@@ -204,23 +220,47 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 </section>
 
 <section class="page" id="page-agenda">
-<div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez, modifiez ou supprimez vos rendez-vous.</p></div>
-<div class="panel"><div class="panel-head"><h3>Rendez-vous programmés</h3><input class="search" id="agendaSearch" placeholder="Rechercher..."></div>
-<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="agendaTable"></tbody></table></div></div>
+<div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez, modifiez ou supprimez vos rendez-vous. Les couleurs correspondent au résultat du rappel expert.</p></div>
+<div class="panel">
+<div class="panel-head"><h3>Rendez-vous programmés</h3><input class="search" id="agendaSearch" placeholder="Rechercher..."></div>
+<div class="filter-bar" id="agendaFilters">
+<button class="filter-btn active" data-filter="all">Tous</button>
+<button class="filter-btn f-ok" data-filter="OK">Vert : OK</button>
+<button class="filter-btn f-ko" data-filter="KO">Rouge : KO</button>
+<button class="filter-btn f-nrp" data-filter="NRP">Bleu : NRP</button>
+<button class="filter-btn f-pending" data-filter="À rappeler">Blanc : À rappeler</button>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date du RDV</th><th>Date de création</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="agendaTable"></tbody></table></div>
+</div>
 </section>
 
 <section class="page" id="page-history">
 <div class="welcome"><h2>Historique des rendez-vous</h2><p>Rendez-vous honorés, reportés, annulés ou archivés.</p></div>
-<div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Date de création</th><th>Contact</th><th>Statut</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
 </section>
 
 <section class="page" id="page-stats">
-<div class="welcome"><h2>Statistiques</h2><p>Suivez l'évolution de vos rendez-vous.</p></div>
+<div class="welcome"><h2>Statistiques</h2><p>Suivez l'évolution de vos rendez-vous selon leur date de création et leur date prévue.</p></div>
 <div class="stats-grid">
 <div class="stat-card"><div>Total RDV</div><div class="stat-number" id="statTotal">0</div></div>
 <div class="stat-card"><div>Honorés</div><div class="stat-number" id="statDone">0</div></div>
 <div class="stat-card"><div>En attente / à venir</div><div class="stat-number" id="statPending">0</div></div>
 <div class="stat-card"><div>Reportés</div><div class="stat-number" id="statPostponed">0</div></div>
+</div>
+<div class="panel" style="margin-bottom:18px">
+<h3>Rendez-vous créés sur une période</h3>
+<div class="form-grid" style="margin-top:15px">
+<div class="field"><label>Date de début</label><input type="date" id="creationStart"></div>
+<div class="field"><label>Date de fin</label><input type="date" id="creationEnd"></div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" id="applyCreationFilter">Calculer</button>
+<button class="btn btn-light" id="resetCreationFilter">Réinitialiser</button>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><div>Rendez-vous créés sur la période</div><div class="stat-number" id="periodCreated">0</div></div>
+</div>
+<p class="notice" id="creationPeriodLabel">Sélectionnez une période pour afficher le nombre de rendez-vous créés.</p>
 </div>
 <div class="panel"><h3>Répartition des rendez-vous</h3><div id="statsChart" class="chart-bars"></div></div>
 </section>
@@ -252,7 +292,7 @@ const firebaseConfig={
 };
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
 let currentUser=null,clients=[],appointments=[],activeAlarm=null,soundEnabled=false,audioContext=null;
-let alarmedIds=new Set();
+let alarmedIds=new Set(),agendaStatusFilter="all";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fullName=c=>`${c.prenom||""} ${c.nom||""}`.trim()||c.name||"Client";
@@ -260,13 +300,23 @@ const clientFor=a=>clients.find(c=>c.id===a.clientId)||{};
 const appointmentName=a=>a.clientName||fullName(clientFor(a));
 const appointmentDate=a=>a.dateTime||a.datetime||a.date||"";
 const dateValue=a=>{let d=new Date(appointmentDate(a));return isNaN(d)?null:d};
-const fmtDate=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Date non définie";
+const createdValue=a=>{
+ const v=a.createdAt||a.creationDate||a.created_at;
+ if(!v)return null;
+ let d=v&&typeof v.toDate==="function"?v.toDate():new Date(v);
+ return isNaN(d)?null:d;
+};
+const fmtDate=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Non renseignée";
+const toLocalInput=d=>d?new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16):"";
 const activeClients=()=>clients.filter(c=>!c.archived);
 const activeAppointments=()=>appointments.filter(a=>a.status!=="Supprimé");
 const expertStatus=c=>c.expertStatus||"À rappeler";
+const appointmentExpertStatus=a=>expertStatus(clientFor(a));
 const heatingArray=c=>Array.isArray(c.chauffage)?c.chauffage:(c.chauffage?[c.chauffage]:[]);
 const expertRowClass=c=>({"OK":"client-row-ok","KO":"client-row-ko","NRP":"client-row-nrp","À rappeler":"client-row-pending"}[expertStatus(c)]||"client-row-pending");
+const appointmentRowClass=a=>({"OK":"appointment-row-ok","KO":"appointment-row-ko","NRP":"appointment-row-nrp","À rappeler":"appointment-row-pending"}[appointmentExpertStatus(a)]||"appointment-row-pending");
 const expertSelectClass=s=>({"OK":"status-ok","KO":"status-ko","NRP":"status-nrp","À rappeler":"status-pending"}[s]||"status-pending");
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginMessage").textContent="Connexion en cours...";
@@ -330,10 +380,15 @@ $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0
 
 function renderAll(){if(!currentUser)return;renderDashboard();renderClients();renderAgenda();renderHistory();renderStats()}
 function renderDashboard(){
- const now=new Date(),up=activeAppointments().filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
+ const now=new Date(),todayAppointments=activeAppointments();
+ const up=todayAppointments.filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
+ const dated=activeAppointments().map(a=>({a,d:createdValue(a)})).filter(x=>x.d);
  $("totalClients").textContent=activeClients().length;$("upcomingCount").textContent=up.length;
  $("completedCount").textContent=appointments.filter(a=>a.status==="Honoré").length;
  $("postponedCount").textContent=appointments.filter(a=>a.status==="Reporté").length;
+ $("createdToday").textContent=dated.filter(x=>sameDay(x.d,now)).length;
+ $("createdBefore").textContent=dated.filter(x=>x.d<new Date(now.getFullYear(),now.getMonth(),now.getDate())).length;
+ $("createdAfter").textContent=dated.filter(x=>x.d>=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)).length;
  $("dashboardAppointments").innerHTML=up.length?`<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>${up.slice(0,6).map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Aucun rendez-vous à venir.</div>`;
 }
 function renderClients(){
@@ -351,7 +406,7 @@ function renderClients(){
     <option value="KO" ${s==="KO"?"selected":""}>KO</option>
     <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
    </select></td>
-   <td><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button></td>
+   <td><div class="quick-actions"><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button><button class="btn btn-danger btn-small" onclick="deleteClient('${c.id}')">Supprimer</button></div></td>
   </tr>`;
  }).join(""):`<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>`;
 }
@@ -360,21 +415,52 @@ window.updateExpertStatus=async(id,value)=>{
  try{await updateDoc(doc(db,"clients",id),{expertStatus:value,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid})}
  catch(err){alert("Impossible d'enregistrer le résultat du rappel expert.");renderClients()}
 };
+
 function renderAgenda(){
  const q=($("agendaSearch").value||"").toLowerCase();
- const rows=activeAppointments().filter(a=>!["Honoré","Annulé"].includes(a.status)&&`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q)).sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
- $("agendaTable").innerHTML=rows.length?rows.map(a=>`<tr><td><strong>${esc(appointmentName(a))}</strong></td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.contact||clientFor(a).contact||"—")}</td><td>${esc(a.status||"À venir")}</td><td><button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button> <button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button> <button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun rendez-vous dans l'agenda.</td></tr>`;
+ const rows=activeAppointments().filter(a=>{
+  const matchesSearch=`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q);
+  const matchesFilter=agendaStatusFilter==="all"||appointmentExpertStatus(a)===agendaStatusFilter;
+  return !["Honoré","Annulé"].includes(a.status)&&matchesSearch&&matchesFilter;
+ }).sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
+ $("agendaTable").innerHTML=rows.length?rows.map(a=>`<tr class="${appointmentRowClass(a)}">
+ <td><strong>${esc(appointmentName(a))}</strong><br><small>${esc(appointmentExpertStatus(a))}</small></td>
+ <td>${esc(fmtDate(dateValue(a)))}</td>
+ <td>${esc(fmtDate(createdValue(a)))}</td>
+ <td>${esc(a.contact||clientFor(a).contact||"—")}</td>
+ <td>${esc(a.status||"À venir")}</td>
+ <td><div class="quick-actions"><button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button><button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button><button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button></div></td>
+ </tr>`).join(""):`<tr><td colspan="6" class="empty">Aucun rendez-vous correspondant au filtre.</td></tr>`;
 }
+$("agendaFilters").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-filter]");if(!btn)return;
+ agendaStatusFilter=btn.dataset.filter;
+ document.querySelectorAll("#agendaFilters .filter-btn").forEach(b=>b.classList.toggle("active",b===btn));
+ renderAgenda();
+});
+
 function renderHistory(){
  const rows=appointments.filter(a=>["Honoré","Reporté","Annulé","Supprimé"].includes(a.status)).sort((a,b)=>(dateValue(b)||0)-(dateValue(a)||0));
- $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.contact||"—")}</td><td>${esc(a.status)}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">L'historique est vide.</td></tr>`;
+ $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDate(createdValue(a)))}</td><td>${esc(a.contact||"—")}</td><td>${esc(a.status)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
 }
 function renderStats(){
  const done=appointments.filter(a=>a.status==="Honoré").length,post=appointments.filter(a=>a.status==="Reporté").length,pending=activeAppointments().filter(a=>!["Honoré","Reporté","Annulé"].includes(a.status)).length;
  $("statTotal").textContent=activeAppointments().length;$("statDone").textContent=done;$("statPending").textContent=pending;$("statPostponed").textContent=post;
  const max=Math.max(done,pending,post,1);
  $("statsChart").innerHTML=[["Honorés",done],["En attente",pending],["Reportés",post]].map(([l,n])=>`<div class="bar-col"><strong>${n}</strong><div class="bar" style="height:${Math.max(3,n/max*100)}%"></div><small>${l}</small></div>`).join("");
+ renderCreationPeriod();
 }
+function renderCreationPeriod(){
+ const start=$("creationStart").value,end=$("creationEnd").value;
+ if(!start&&!end){$("periodCreated").textContent="0";$("creationPeriodLabel").textContent="Sélectionnez une période pour afficher le nombre de rendez-vous créés.";return}
+ const from=start?new Date(start+"T00:00:00"):new Date(0);
+ const to=end?new Date(end+"T23:59:59.999"):new Date(8640000000000000);
+ const count=activeAppointments().filter(a=>{const d=createdValue(a);return d&&d>=from&&d<=to}).length;
+ $("periodCreated").textContent=count;
+ $("creationPeriodLabel").textContent=`Période : ${start||"Début non défini"} au ${end||"Aujourd'hui"}.`;
+}
+$("applyCreationFilter").onclick=renderCreationPeriod;
+$("resetCreationFilter").onclick=()=>{$("creationStart").value="";$("creationEnd").value="";renderCreationPeriod()};
 $("clientSearch").oninput=renderClients;$("agendaSearch").oninput=renderAgenda;
 
 window.closeModal=()=>{$("modalOverlay").classList.remove("show")};
@@ -383,109 +469,61 @@ function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").
 window.openClient=id=>{
  const c=clients.find(x=>x.id===id);
  if(!c)return;
-
  const related=appointments.filter(a=>a.clientId===id);
-
  openModal("Fiche complète du client",`
-
  <div class="detail-section">
   <h3>Informations personnelles clients</h3>
   <div class="detail-grid">
-   ${detail("Nom",c.nom)}
-   ${detail("Prénom",c.prenom)}
-   ${detail("Contact téléphonique",c.contact)}
-   ${detail("Adresse e-mail",c.email)}
+   ${detail("Nom",c.nom)}${detail("Prénom",c.prenom)}
+   ${detail("Contact téléphonique",c.contact)}${detail("Adresse e-mail",c.email)}
    ${detail("Adresse",c.adresse)}
   </div>
  </div>
-
  <div class="detail-section">
   <h3>Logement et fiscalité</h3>
   <div class="detail-grid">
    ${detail("Type de chauffage",heatingArray(c).join(" / "))}
-   ${detail("Superficie",c.superficie)}
-   ${detail("RFR IMPOT",c.rfr)}
+   ${detail("Superficie",c.superficie)}${detail("RFR IMPOT",c.rfr)}
    ${detail("Avis d'impôt",c.taxStatus||"En attente")}
   </div>
  </div>
-
  <div class="detail-section">
   <h3>Commentaire Agent</h3>
   ${detail("Commentaire",c.commentaire)}
  </div>
-
  <div class="detail-section">
   <h3>Suivi du rappel expert</h3>
-
   <div class="field">
    <label>Résultat du rappel expert</label>
-   <div>
-    <span class="expert-status-select ${expertSelectClass(expertStatus(c))}">
-     ${esc(expertStatus(c)==="À rappeler"?"Pas encore rappelé":expertStatus(c))}
-    </span>
-   </div>
+   <div><span class="expert-status-select ${expertSelectClass(expertStatus(c))}">${esc(expertStatus(c)==="À rappeler"?"Pas encore rappelé":expertStatus(c))}</span></div>
   </div>
-
   <div class="expert-note-box">
    <h4>Note après rappel expert</h4>
    <div class="expert-note-text">${esc(c.expertNote||"Aucune note après rappel expert.")}</div>
   </div>
-
-  <button class="btn btn-primary btn-small" style="margin-top:14px"
-   onclick="editClient('${id}')">
-   Modifier le suivi et la note
-  </button>
+  <button class="btn btn-primary btn-small" style="margin-top:14px" onclick="editClient('${id}')">Modifier le suivi et la note</button>
  </div>
-
  <div class="detail-section">
   <h3>Historique des RDV</h3>
-
-  ${related.length?`
-   <div class="table-wrap">
-    <table>
-     <thead>
-      <tr><th>Date</th><th>Statut</th><th>Action</th></tr>
-     </thead>
-     <tbody>
-      ${related.map(a=>`
-       <tr>
-        <td>${esc(fmtDate(dateValue(a)))}</td>
-        <td>${esc(a.status||"À venir")}</td>
-        <td>
-         ${a.status!=="Supprimé"
-          ?`<button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button>`
-          :"Archivé"}
-        </td>
-       </tr>
-      `).join("")}
-     </tbody>
-    </table>
-   </div>
-  `:"<p>Aucun rendez-vous enregistré.</p>"}
+  ${related.length?`<div class="table-wrap"><table><thead><tr><th>Date du RDV</th><th>Date de création</th><th>Statut</th><th>Action</th></tr></thead><tbody>${related.map(a=>`<tr><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDate(createdValue(a)))}</td><td>${esc(a.status||"À venir")}</td><td>${a.status!=="Supprimé"?`<button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button>`:"Archivé"}</td></tr>`).join("")}</tbody></table></div>`:"<p>Aucun rendez-vous enregistré.</p>"}
  </div>
-
  <div class="modal-actions">
   <button class="btn btn-primary" onclick="editClient('${id}')">Modifier la fiche</button>
   <button class="btn btn-danger" onclick="deleteClient('${id}')">Supprimer la fiche client</button>
   <button class="btn btn-light" onclick="closeModal()">Fermer</button>
- </div>
- `);
+ </div>`);
 };
-
 function detail(label,value){return `<div class="detail-item"><small>${esc(label)}</small><strong>${esc(value||"—")}</strong></div>`}
 
 window.editClient=id=>{
  const c=clients.find(x=>x.id===id);if(!c)return;
- const selected=heatingArray(c);
- const heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
+ const selected=heatingArray(c),heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
  openModal("Modifier la fiche client",`
  <form id="editClientForm"><div class="form-grid">
  ${editField("Nom","nom",c.nom)}${editField("Prénom","prenom",c.prenom)}
  ${editField("Contact","contact",c.contact)}${editField("E-mail","email",c.email)}
  ${editField("Adresse","adresse",c.adresse,true)}
- <div class="field full"><label>Type de chauffage — plusieurs choix possibles</label>
- <details class="heat-dropdown" open><summary>Choisir un ou plusieurs types de chauffage</summary>
- <div class="heat-options">${heatChoices.map(h=>`<label><input type="checkbox" name="chauffage" value="${h}" ${selected.includes(h)?"checked":""}> ${h}</label>`).join("")}</div></details></div>
+ <div class="field full"><label>Type de chauffage — plusieurs choix possibles</label><details class="heat-dropdown" open><summary>Choisir un ou plusieurs types de chauffage</summary><div class="heat-options">${heatChoices.map(h=>`<label><input type="checkbox" name="chauffage" value="${h}" ${selected.includes(h)?"checked":""}> ${h}</label>`).join("")}</div></details></div>
  ${editField("RFR IMPOT","rfr",c.rfr)}${editField("Superficie","superficie",c.superficie)}
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
  <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
@@ -504,17 +542,27 @@ function editArea(label,name,value){return `<div class="field full"><label>${lab
 
 window.editAppointment=id=>{
  const a=appointments.find(x=>x.id===id);if(!a)return;
- const dt=dateValue(a),local=dt?new Date(dt.getTime()-dt.getTimezoneOffset()*60000).toISOString().slice(0,16):"";
+ const dt=dateValue(a),created=createdValue(a);
  openModal("Modifier le rendez-vous",`
  <form id="editAppointmentForm"><div class="form-grid">
  <div class="field full"><label>Client</label><input value="${esc(appointmentName(a))}" disabled></div>
- <div class="field"><label>Date et heure</label><input name="dateTime" type="datetime-local" value="${local}" required></div>
- <div class="field"><label>Statut</label><select name="status">${["À venir","Confirmé","En attente","Honoré","Reporté","Annulé"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
- </div><div class="form-actions"><button class="btn btn-primary">Enregistrer</button><button type="button" class="btn btn-light" onclick="closeModal()">Annuler</button></div></form>`);
+ <div class="field"><label>Date et heure du rendez-vous</label><input name="dateTime" type="datetime-local" value="${toLocalInput(dt)}" required></div>
+ <div class="field"><label>Date et heure de création</label><input name="createdAt" type="datetime-local" value="${toLocalInput(created)}" required></div>
+ <div class="field full"><label>Statut</label><select name="status">${["À venir","Confirmé","En attente","Honoré","Reporté","Annulé"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+ </div><p class="notice">La date de création sert aux statistiques de création. Tu peux la corriger sans modifier la date du rendez-vous.</p>
+ <div class="form-actions"><button class="btn btn-primary">Enregistrer</button><button type="button" class="btn btn-light" onclick="closeModal()">Annuler</button></div></form>`);
  $("editAppointmentForm").onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.target);
-  try{await updateDoc(doc(db,"appointments",id),{dateTime:new Date(f.get("dateTime")).toISOString(),status:f.get("status")});closeModal()}
-  catch(err){alert("Modification impossible. Vérifiez les autorisations Firestore.")}
+  const rdvDate=new Date(f.get("dateTime")),creationDate=new Date(f.get("createdAt"));
+  if(isNaN(rdvDate)||isNaN(creationDate)){alert("Vérifiez les deux dates.");return}
+  try{
+   await updateDoc(doc(db,"appointments",id),{
+    dateTime:rdvDate.toISOString(),
+    createdAt:creationDate,
+    status:f.get("status")
+   });
+   closeModal();
+  }catch(err){console.error(err);alert("Modification impossible. Vérifiez les autorisations Firestore.")}
  };
 };
 
