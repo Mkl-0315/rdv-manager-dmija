@@ -156,6 +156,14 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 @media(max-width:1000px){.stats-grid,.dashboard-kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid,.dashboard-kpis{gap:10px}.stat-card,.kpi-card{padding:14px}.modal-box{padding:17px}.detail-section{padding:15px}.user-area{gap:6px}.user-area>span{max-width:75px;overflow:hidden;text-overflow:ellipsis}.online-indicator{padding:6px 8px;font-size:10px}.avatar{width:31px;height:31px}}
 @media(max-width:420px){.dashboard-kpis{grid-template-columns:1fr 1fr}.kpi-number{font-size:25px}.kpi-card{padding:12px}}
+ /* Masquer les boutons d'archivage et de suppression
+   pour les utilisateurs qui ne sont pas administrateurs */
+
+body:not(.admin-user) .trash-btn,
+body:not(.admin-user) button[onclick^="deleteAppointment("],
+body:not(.admin-user) button[onclick^="deleteClient("] {
+    display: none !important;
+}
 </style>
 </head>
 <body>
@@ -369,6 +377,15 @@ const firebaseConfig={
 };
 
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
+ // Identification de l'administrateur
+onAuthStateChanged(auth, user => {
+    const adminEmail = "mickaelnjaka@gmail.com";
+
+    document.body.classList.toggle(
+        "admin-user",
+        !!user && user.email?.toLowerCase() === adminEmail
+    );
+});
  const ADMIN_EMAIL = "mickaelnjaka@gmail.com";
 
 function isAdmin(){
