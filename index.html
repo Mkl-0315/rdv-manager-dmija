@@ -21,6 +21,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .nav-btn{width:100%;border:0;background:transparent;color:#c2cede;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;font-size:14px}
 .nav-btn:hover,.nav-btn.active{background:#ffffff18;color:white}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 10px 0;color:#a9bad0;font-size:12px}
+.creator-signature{font-size:11px;color:#d4dfed;margin-top:5px;margin-bottom:5px;font-weight:600}
 .main{margin-left:250px;min-height:100vh}
 .topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
 .page-title{font-size:20px;font-weight:750}.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
@@ -34,6 +35,34 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
 .stat-number{font-size:29px;font-weight:800;margin-top:14px;color:var(--navy)}
 .stat-note{font-size:11px;color:var(--muted);margin-top:5px}
+.dashboard-month{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.dashboard-month label{font-size:13px;font-weight:700;color:#536176}
+.dashboard-month input{border:1px solid #dfe6ef;border-radius:8px;padding:10px;background:white;color:var(--text)}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:15px 0}
+.kpi-card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;border-top:4px solid var(--blue)}
+.kpi-card.production{border-top-color:#3978d6}
+.kpi-card.ok{border-top-color:#22a06b}
+.kpi-card.ko{border-top-color:#dc5656}
+.kpi-card.tax{border-top-color:#8b69c7}
+.kpi-label{font-size:13px;color:#65738a;font-weight:700}
+.kpi-number{font-size:30px;font-weight:800;color:var(--navy);margin-top:12px}
+.kpi-percent{font-size:12px;font-weight:700;margin-top:6px;color:#65738a}
+.kpi-card.today{background:#fff8df;border:1px solid #f2dfa1;border-left:5px solid #e5ad28;margin:15px 0 22px;padding:17px 20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.today-label{font-size:14px;font-weight:700;color:#775719}
+.today-number{font-size:28px;font-weight:800;color:#9a6b0b}
+.month-chart{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin:18px 0 22px}
+.month-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.month-chart-head h3{font-size:15px;margin:0}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#536176;margin-bottom:14px}
+.chart-legend span{display:flex;align-items:center;gap:5px}
+.chart-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.month-bars{display:flex;align-items:flex-end;gap:5px;min-height:190px;overflow-x:auto;padding:10px 3px 0;border-bottom:1px solid var(--border)}
+.month-day{flex:1;min-width:19px;max-width:45px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:175px;gap:5px}
+.month-stack{width:75%;min-width:10px;display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden;justify-content:flex-start}
+.month-segment{width:100%;min-height:0}
+.month-day-label{font-size:10px;color:#8290a5}
+.month-day-total{font-size:10px;color:#536176;font-weight:700;min-height:12px}
+.month-empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
 .dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
 .panel-head h3{font-size:15px;margin:0}
@@ -110,8 +139,9 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .bar-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
 .bar{width:70%;max-width:45px;background:#4c83d4;border-radius:5px 5px 0 0;min-height:3px}
 .mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--navy)}
-@media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid{gap:10px}.stat-card{padding:14px}.modal-box{padding:17px}.detail-section{padding:15px}}
+@media(max-width:1000px){.stats-grid,.dashboard-kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid,.dashboard-kpis{gap:10px}.stat-card,.kpi-card{padding:14px}.modal-box{padding:17px}.detail-section{padding:15px}}
+@media(max-width:420px){.dashboard-kpis{grid-template-columns:1fr 1fr}.kpi-number{font-size:25px}.kpi-card{padding:12px}}
 </style>
 </head>
 <body>
@@ -140,7 +170,9 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <div class="menu-label">SUIVI</div>
 <button class="nav-btn" data-page="stats">▥　Statistiques</button>
 <button class="nav-btn" data-page="settings">⚙　Paramètres</button>
-<div class="sidebar-bottom">RDV Manager DMija<br>Version 3.3 · Espace partagé
+<div class="sidebar-bottom">RDV Manager DMija
+<div class="creator-signature">Créateur Mickael Raf</div>
+<div>Version 3.3 · Espace partagé</div>
 <button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
 </div>
 </aside>
@@ -156,17 +188,51 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 
 <section class="page active" id="page-dashboard">
 <div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-top">Total clients <span>♙</span></div><div class="stat-number" id="totalClients">0</div><div class="stat-note">Fiches actives</div></div>
-<div class="stat-card"><div class="stat-top">RDV à venir <span>▣</span></div><div class="stat-number" id="upcomingCount">0</div><div class="stat-note">Rendez-vous programmés</div></div>
-<div class="stat-card"><div class="stat-top">RDV honorés <span>✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-note">Rendez-vous réalisés</div></div>
-<div class="stat-card"><div class="stat-top">RDV reportés <span>◷</span></div><div class="stat-number" id="postponedCount">0</div><div class="stat-note">Rendez-vous reprogrammés</div></div>
+
+<div class="dashboard-month">
+<label for="dashboardMonth">Période du tableau de bord</label>
+<input type="month" id="dashboardMonth">
 </div>
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-top">Créés aujourd'hui</div><div class="stat-number" id="createdToday">0</div><div class="stat-note">Date de création</div></div>
-<div class="stat-card"><div class="stat-top">Créés avant aujourd'hui</div><div class="stat-number" id="createdBefore">0</div><div class="stat-note">Date de création</div></div>
-<div class="stat-card"><div class="stat-top">Créés après aujourd'hui</div><div class="stat-number" id="createdAfter">0</div><div class="stat-note">Date de création corrigée ou programmée</div></div>
+
+<div class="dashboard-kpis">
+<div class="kpi-card production">
+<div class="kpi-label">Production totale</div>
+<div class="kpi-number" id="kpiProduction">0</div>
+<div class="kpi-percent">100 % de la production</div>
 </div>
+<div class="kpi-card ok">
+<div class="kpi-label">RDV OK</div>
+<div class="kpi-number" id="kpiOK">0</div>
+<div class="kpi-percent" id="kpiOKPercent">0 % de la production</div>
+</div>
+<div class="kpi-card ko">
+<div class="kpi-label">RDV KO</div>
+<div class="kpi-number" id="kpiKO">0</div>
+<div class="kpi-percent" id="kpiKOPercent">0 % de la production</div>
+</div>
+<div class="kpi-card tax">
+<div class="kpi-label">Avis d'impôt reçus</div>
+<div class="kpi-number" id="kpiTax">0</div>
+<div class="kpi-percent" id="kpiTaxPercent">0 % de la production</div>
+</div>
+</div>
+
+<div class="kpi-card today">
+<div><div class="today-label">RDV créés aujourd'hui</div><div class="stat-note">Compteur journalier — renouvelé automatiquement chaque jour</div></div>
+<div class="today-number" id="createdToday">0</div>
+</div>
+
+<div class="month-chart">
+<div class="month-chart-head"><h3>Évolution mensuelle des rendez-vous</h3><span id="monthChartLabel" class="stat-note"></span></div>
+<div class="chart-legend">
+<span><i class="chart-dot" style="background:#22a06b"></i> RDV OK</span>
+<span><i class="chart-dot" style="background:#dc5656"></i> RDV KO</span>
+<span><i class="chart-dot" style="background:#3978d6"></i> Attente rappel</span>
+<span><i class="chart-dot" style="background:#e5ad28"></i> Attente confirmation</span>
+</div>
+<div id="monthlyChart"></div>
+</div>
+
 <div class="dashboard-grid">
 <div class="panel"><div class="panel-head"><h3>Prochains rendez-vous</h3><button class="btn btn-light btn-small" onclick="showPage('agenda')">Voir l'agenda</button></div><div id="dashboardAppointments"></div></div>
 <div class="panel"><div class="panel-head"><h3>Actions rapides</h3></div><div class="quick-actions"><button class="btn btn-primary" onclick="showPage('add')">＋ Ajouter un RDV</button><button class="btn btn-light" onclick="showPage('clients')">Voir les clients</button></div><p class="notice">Les données sont partagées entre les utilisateurs autorisés.</p></div>
@@ -215,7 +281,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <span class="legend-item"><span class="legend-color" style="background:#dbeafe"></span> Bleu : NRP</span>
 <span class="legend-item"><span class="legend-color" style="background:#fff"></span> Blanc : Pas encore rappelé</span>
 </div>
-<div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Date de création</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
 </div>
 </section>
 
@@ -303,10 +369,15 @@ const dateValue=a=>{let d=new Date(appointmentDate(a));return isNaN(d)?null:d};
 const createdValue=a=>{
  const v=a.createdAt||a.creationDate||a.created_at;
  if(!v)return null;
- let d=v&&typeof v.toDate==="function"?v.toDate():new Date(v);
+ let d;
+ if(v&&typeof v.toDate==="function")d=v.toDate();
+ else if(v instanceof Date)d=v;
+ else if(typeof v==="object"&&typeof v.seconds==="number")d=new Date(v.seconds*1000);
+ else d=new Date(v);
  return isNaN(d)?null:d;
 };
 const fmtDate=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Non renseignée";
+const fmtDateOnly=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleDateString("fr-FR"):"Non renseignée";
 const toLocalInput=d=>d?new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16):"";
 const activeClients=()=>clients.filter(c=>!c.archived);
 const activeAppointments=()=>appointments.filter(a=>a.status!=="Supprimé");
@@ -379,18 +450,67 @@ $("appointmentForm").onsubmit=async e=>{
 $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0));
 
 function renderAll(){if(!currentUser)return;renderDashboard();renderClients();renderAgenda();renderHistory();renderStats()}
+
 function renderDashboard(){
- const now=new Date(),todayAppointments=activeAppointments();
- const up=todayAppointments.filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
- const dated=activeAppointments().map(a=>({a,d:createdValue(a)})).filter(x=>x.d);
- $("totalClients").textContent=activeClients().length;$("upcomingCount").textContent=up.length;
- $("completedCount").textContent=appointments.filter(a=>a.status==="Honoré").length;
- $("postponedCount").textContent=appointments.filter(a=>a.status==="Reporté").length;
- $("createdToday").textContent=dated.filter(x=>sameDay(x.d,now)).length;
- $("createdBefore").textContent=dated.filter(x=>x.d<new Date(now.getFullYear(),now.getMonth(),now.getDate())).length;
- $("createdAfter").textContent=dated.filter(x=>x.d>=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)).length;
+ const now=new Date();
+ const monthInput=$("dashboardMonth");
+ if(!monthInput.value)monthInput.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+ const [year,month]=monthInput.value.split("-").map(Number);
+ const monthStart=new Date(year,month-1,1);
+ const nextMonth=new Date(year,month,1);
+ const monthAppointments=activeAppointments().filter(a=>{
+  const d=createdValue(a);
+  return d&&d>=monthStart&&d<nextMonth;
+ });
+ const production=monthAppointments.length;
+ const ok=monthAppointments.filter(a=>appointmentExpertStatus(a)==="OK").length;
+ const ko=monthAppointments.filter(a=>appointmentExpertStatus(a)==="KO").length;
+ const tax=monthAppointments.filter(a=>clientFor(a).taxStatus==="Reçu").length;
+ const percent=n=>production?`${(n/production*100).toLocaleString("fr-FR",{maximumFractionDigits:2})} % de la production`:"0 % de la production";
+ $("kpiProduction").textContent=production;
+ $("kpiOK").textContent=ok;$("kpiOKPercent").textContent=percent(ok);
+ $("kpiKO").textContent=ko;$("kpiKOPercent").textContent=percent(ko);
+ $("kpiTax").textContent=tax;$("kpiTaxPercent").textContent=percent(tax);
+
+ const todayAppointments=activeAppointments().filter(a=>{
+  const d=createdValue(a);
+  return d&&sameDay(d,now);
+ });
+ $("createdToday").textContent=todayAppointments.length;
+
+ const daysInMonth=new Date(year,month,0).getDate();
+ const daily=Array.from({length:daysInMonth},(_,i)=>({day:i+1,ok:0,ko:0,nrp:0,pending:0}));
+ monthAppointments.forEach(a=>{
+  const d=createdValue(a);if(!d)return;
+  const slot=daily[d.getDate()-1];
+  const s=appointmentExpertStatus(a);
+  if(s==="OK")slot.ok++;
+  else if(s==="KO")slot.ko++;
+  else if(s==="NRP")slot.nrp++;
+  else slot.pending++;
+ });
+ const maxDaily=Math.max(1,...daily.map(x=>x.ok+x.ko+x.nrp+x.pending));
+ $("monthChartLabel").textContent=monthStart.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ $("monthlyChart").innerHTML=production?`<div class="month-bars">${daily.map(x=>{
+  const total=x.ok+x.ko+x.nrp+x.pending;
+  const h=total?Math.max(5,total/maxDaily*145):0;
+  return `<div class="month-day" title="Jour ${x.day} : ${total} RDV">
+   <div class="month-day-total">${total||""}</div>
+   <div class="month-stack" style="height:${h}px">
+    <div class="month-segment" style="height:${x.ok/Math.max(total,1)*100}%;background:#22a06b"></div>
+    <div class="month-segment" style="height:${x.ko/Math.max(total,1)*100}%;background:#dc5656"></div>
+    <div class="month-segment" style="height:${x.nrp/Math.max(total,1)*100}%;background:#3978d6"></div>
+    <div class="month-segment" style="height:${x.pending/Math.max(total,1)*100}%;background:#e5ad28"></div>
+   </div>
+   <div class="month-day-label">${x.day}</div>
+  </div>`;
+ }).join("")}</div>`:`<div class="month-empty">Aucun rendez-vous créé pendant ce mois.</div>`;
+
+ const up=activeAppointments().filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
  $("dashboardAppointments").innerHTML=up.length?`<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>${up.slice(0,6).map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Aucun rendez-vous à venir.</div>`;
 }
+$("dashboardMonth").addEventListener("change",renderDashboard);
+
 function renderClients(){
  const q=($("clientSearch").value||"").toLowerCase();
  const rows=activeClients().filter(c=>`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q));
@@ -399,6 +519,7 @@ function renderClients(){
   return `<tr class="${expertRowClass(c)}">
    <td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td>
    <td>${esc(c.contact||"—")}</td><td>${esc(c.adresse||"—")}</td>
+   <td>${esc(fmtDateOnly(createdValue(c)))}</td>
    <td>${esc(c.taxStatus||"En attente")}</td>
    <td><select class="expert-status-select ${expertSelectClass(s)}" onchange="updateExpertStatus('${c.id}',this.value)">
     <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
@@ -408,7 +529,7 @@ function renderClients(){
    </select></td>
    <td><div class="quick-actions"><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button><button class="btn btn-danger btn-small" onclick="deleteClient('${c.id}')">Supprimer</button></div></td>
   </tr>`;
- }).join(""):`<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>`;
+ }).join(""):`<tr><td colspan="7" class="empty">Aucun client trouvé.</td></tr>`;
 }
 window.updateExpertStatus=async(id,value)=>{
  if(!["À rappeler","OK","KO","NRP"].includes(value))return;
@@ -426,7 +547,7 @@ function renderAgenda(){
  $("agendaTable").innerHTML=rows.length?rows.map(a=>`<tr class="${appointmentRowClass(a)}">
  <td><strong>${esc(appointmentName(a))}</strong><br><small>${esc(appointmentExpertStatus(a))}</small></td>
  <td>${esc(fmtDate(dateValue(a)))}</td>
- <td>${esc(fmtDate(createdValue(a)))}</td>
+ <td>${esc(fmtDateOnly(createdValue(a)))}</td>
  <td>${esc(a.contact||clientFor(a).contact||"—")}</td>
  <td>${esc(a.status||"À venir")}</td>
  <td><div class="quick-actions"><button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button><button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button><button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button></div></td>
@@ -441,7 +562,7 @@ $("agendaFilters").addEventListener("click",e=>{
 
 function renderHistory(){
  const rows=appointments.filter(a=>["Honoré","Reporté","Annulé","Supprimé"].includes(a.status)).sort((a,b)=>(dateValue(b)||0)-(dateValue(a)||0));
- $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDate(createdValue(a)))}</td><td>${esc(a.contact||"—")}</td><td>${esc(a.status)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
+ $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDateOnly(createdValue(a)))}</td><td>${esc(a.contact||"—")}</td><td>${esc(a.status)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
 }
 function renderStats(){
  const done=appointments.filter(a=>a.status==="Honoré").length,post=appointments.filter(a=>a.status==="Reporté").length,pending=activeAppointments().filter(a=>!["Honoré","Reporté","Annulé"].includes(a.status)).length;
@@ -476,7 +597,7 @@ window.openClient=id=>{
   <div class="detail-grid">
    ${detail("Nom",c.nom)}${detail("Prénom",c.prenom)}
    ${detail("Contact téléphonique",c.contact)}${detail("Adresse e-mail",c.email)}
-   ${detail("Adresse",c.adresse)}
+   ${detail("Adresse",c.adresse)}${detail("Date de création",fmtDateOnly(createdValue(c)))}
   </div>
  </div>
  <div class="detail-section">
@@ -505,7 +626,7 @@ window.openClient=id=>{
  </div>
  <div class="detail-section">
   <h3>Historique des RDV</h3>
-  ${related.length?`<div class="table-wrap"><table><thead><tr><th>Date du RDV</th><th>Date de création</th><th>Statut</th><th>Action</th></tr></thead><tbody>${related.map(a=>`<tr><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDate(createdValue(a)))}</td><td>${esc(a.status||"À venir")}</td><td>${a.status!=="Supprimé"?`<button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button>`:"Archivé"}</td></tr>`).join("")}</tbody></table></div>`:"<p>Aucun rendez-vous enregistré.</p>"}
+  ${related.length?`<div class="table-wrap"><table><thead><tr><th>Date du RDV</th><th>Date de création</th><th>Statut</th><th>Action</th></tr></thead><tbody>${related.map(a=>`<tr><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDateOnly(createdValue(a)))}</td><td>${esc(a.status||"À venir")}</td><td>${a.status!=="Supprimé"?`<button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button>`:"Archivé"}</td></tr>`).join("")}</tbody></table></div>`:"<p>Aucun rendez-vous enregistré.</p>"}
  </div>
  <div class="modal-actions">
   <button class="btn btn-primary" onclick="editClient('${id}')">Modifier la fiche</button>
