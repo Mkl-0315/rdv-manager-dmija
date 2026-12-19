@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .main{margin-left:250px;min-height:100vh}
 .topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
 .page-title{font-size:20px;font-weight:750}.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188}
+.user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188;position:relative}
 .avatar{width:36px;height:36px;border-radius:50%;background:#e8effa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
 .content{padding:30px 34px;max-width:1500px;margin:auto}
 .page{display:none}.page.active{display:block}
@@ -140,8 +140,21 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .bar-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
 .bar{width:70%;max-width:45px;background:#4c83d4;border-radius:5px 5px 0 0;min-height:3px}
 .mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--navy)}
+
+/* PROFIL ET COLLABORATEURS */
+.online-indicator{border:1px solid #dce8e1;background:#f0faf4;color:#16865f;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:5px}
+.presence-popover{display:none;position:absolute;right:0;top:48px;width:290px;max-height:380px;overflow:auto;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 35px #14243d25;padding:15px;z-index:30}
+.presence-popover.show{display:block}
+.presence-person{padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+.presence-person:last-child{border-bottom:0}
+.presence-person strong{display:block;color:var(--navy);margin-bottom:4px}
+.presence-person small{color:var(--muted);line-height:1.5}
+.profile-box{max-width:550px}
+.lock-warning{background:#fff6e5;border:1px solid #f1d18a;color:#76540b;border-radius:9px;padding:12px;margin:12px 0;font-size:12px;line-height:1.6}
+
 @media(max-width:1000px){.stats-grid,.dashboard-kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid,.dashboard-kpis{gap:10px}.stat-card,.kpi-card{padding:14px}.modal-box{padding:17px}.detail-section{padding:15px}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid,.dashboard-kpis{gap:10px}.stat-card,.kpi-card{padding:14px}.modal-box{padding:17px}.detail-section{padding:15px}.user-area{gap:6px}.user-area>span{max-width:75px;overflow:hidden;text-overflow:ellipsis}.online-indicator{padding:6px 8px;font-size:10px}.avatar{width:31px;height:31px}}
 @media(max-width:420px){.dashboard-kpis{grid-template-columns:1fr 1fr}.kpi-number{font-size:25px}.kpi-card{padding:12px}}
 </style>
 </head>
@@ -173,7 +186,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <button class="nav-btn" data-page="settings">⚙　Paramètres</button>
 <div class="sidebar-bottom">RDV Manager DMija
 <div class="creator-signature">Créateur Mickael Raf</div>
-<div>Version 3.3 · Espace partagé</div>
+<div>Version 3.4 · Espace partagé</div>
 <button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
 </div>
 </aside>
@@ -181,7 +194,12 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <main class="main">
 <header class="topbar">
 <div style="display:flex;align-items:center;gap:13px"><button class="mobile-menu" id="mobileMenu">☰</button><div><div class="page-title" id="pageTitle">Tableau de bord</div><div class="top-sub">Espace de gestion des clients et rendez-vous</div></div></div>
-<div class="user-area"><div class="avatar">DM</div><span id="userEmail">Utilisateur</span></div>
+<div class="user-area">
+ <button class="online-indicator" id="onlineButton" type="button"><span class="online-dot"></span><span id="onlineCount">0</span> connecté(s)</button>
+ <div class="presence-popover" id="presencePopover"><strong>Collaborateurs connectés</strong><div id="presenceList" style="margin-top:10px">Chargement...</div></div>
+ <div class="avatar" id="userAvatar">DM</div>
+ <span id="userEmail">Utilisateur</span>
+</div>
 </header>
 
 <div class="content">
@@ -189,20 +207,14 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 
 <section class="page active" id="page-dashboard">
 <div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
-<div class="dashboard-month">
-<label for="dashboardMonth">Période du tableau de bord</label>
-<input type="month" id="dashboardMonth">
-</div>
+<div class="dashboard-month"><label for="dashboardMonth">Période du tableau de bord</label><input type="month" id="dashboardMonth"></div>
 <div class="dashboard-kpis">
 <div class="kpi-card production"><div class="kpi-label">Production totale</div><div class="kpi-number" id="kpiProduction">0</div><div class="kpi-percent">100 % de la production</div></div>
 <div class="kpi-card ok"><div class="kpi-label">RDV OK</div><div class="kpi-number" id="kpiOK">0</div><div class="kpi-percent" id="kpiOKPercent">0 % de la production</div></div>
 <div class="kpi-card ko"><div class="kpi-label">RDV KO</div><div class="kpi-number" id="kpiKO">0</div><div class="kpi-percent" id="kpiKOPercent">0 % de la production</div></div>
 <div class="kpi-card tax"><div class="kpi-label">Avis d'impôt reçus</div><div class="kpi-number" id="kpiTax">0</div><div class="kpi-percent" id="kpiTaxPercent">0 % de la production</div></div>
 </div>
-<div class="kpi-card today">
-<div><div class="today-label">RDV créés aujourd'hui</div><div class="stat-note">Compteur journalier — renouvelé automatiquement chaque jour</div></div>
-<div class="today-number" id="createdToday">0</div>
-</div>
+<div class="kpi-card today"><div><div class="today-label">RDV créés aujourd'hui</div><div class="stat-note">Compteur journalier — renouvelé automatiquement chaque jour</div></div><div class="today-number" id="createdToday">0</div></div>
 <div class="month-chart">
 <div class="month-chart-head"><h3>Évolution mensuelle des rendez-vous</h3><span id="monthChartLabel" class="stat-note"></span></div>
 <div class="chart-legend">
@@ -229,18 +241,14 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <div class="field"><label>Contact téléphonique</label><input id="contact"></div>
 <div class="field"><label>Adresse e-mail</label><input id="email" type="email"></div>
 <div class="field full"><label>Adresse</label><input id="adresse"></div>
-<div class="field full">
-<label>Type de chauffage — plusieurs choix possibles</label>
-<details class="heat-dropdown">
-<summary id="heatSummary">Choisir un ou plusieurs types de chauffage</summary>
+<div class="field full"><label>Type de chauffage — plusieurs choix possibles</label>
+<details class="heat-dropdown"><summary id="heatSummary">Choisir un ou plusieurs types de chauffage</summary>
 <div class="heat-options" id="heatOptions">
 <label><input type="checkbox" name="chauffage" value="FIOUL"> FIOUL</label>
 <label><input type="checkbox" name="chauffage" value="GAZ"> GAZ</label>
 <label><input type="checkbox" name="chauffage" value="CHAUDIÈRE À BOIS"> CHAUDIÈRE À BOIS</label>
 <label><input type="checkbox" name="chauffage" value="ÉLECTRICITÉ"> ÉLECTRICITÉ</label>
-</div>
-</details>
-</div>
+</div></details></div>
 <div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
 <div class="field"><label>Superficie</label><input id="superficie"></div>
 <div class="field full"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
@@ -306,13 +314,8 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <div class="field"><label>Date de début</label><input type="date" id="creationStart"></div>
 <div class="field"><label>Date de fin</label><input type="date" id="creationEnd"></div>
 </div>
-<div class="form-actions">
-<button class="btn btn-primary" id="applyCreationFilter">Calculer</button>
-<button class="btn btn-light" id="resetCreationFilter">Réinitialiser</button>
-</div>
-<div class="stats-grid">
-<div class="stat-card"><div>Rendez-vous créés sur la période</div><div class="stat-number" id="periodCreated">0</div></div>
-</div>
+<div class="form-actions"><button class="btn btn-primary" id="applyCreationFilter">Calculer</button><button class="btn btn-light" id="resetCreationFilter">Réinitialiser</button></div>
+<div class="stats-grid"><div class="stat-card"><div>Rendez-vous créés sur la période</div><div class="stat-number" id="periodCreated">0</div></div></div>
 <p class="notice" id="creationPeriodLabel">Sélectionnez une période pour afficher le nombre de rendez-vous créés.</p>
 </div>
 <div class="panel"><h3>Répartition des rendez-vous</h3><div id="statsChart" class="chart-bars"></div></div>
@@ -320,7 +323,25 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 
 <section class="page" id="page-settings">
 <div class="welcome"><h2>Paramètres</h2><p>Réglez les options de votre espace.</p></div>
-<div class="panel"><h3>Rappels et alarmes</h3><p style="font-size:13px;color:#68778d;line-height:1.7">Le navigateur doit rester ouvert pour que les rappels fonctionnent.</p><button class="btn btn-primary" id="enableSound">Activer le son des alarmes</button><div id="soundStatus" class="notice">Le son n'est pas encore activé.</div><hr style="border:0;border-top:1px solid var(--border);margin:25px 0"><h3>Compte connecté</h3><p id="settingsEmail"></p></div>
+
+<div class="panel profile-box" style="margin-bottom:18px">
+<h3>Mon profil</h3>
+<p class="notice">Choisissez le pseudo qui sera visible par les autres collaborateurs.</p>
+<form id="profileForm">
+<div class="field"><label>Mon pseudo</label><input id="profilePseudo" minlength="2" maxlength="30" required placeholder="Exemple : Mickael"></div>
+<div class="form-actions"><button class="btn btn-primary">Enregistrer mon pseudo</button></div>
+<div id="profileMessage" class="notice"></div>
+</form>
+</div>
+
+<div class="panel">
+<h3>Rappels et alarmes</h3>
+<p style="font-size:13px;color:#68778d;line-height:1.7">Le navigateur doit rester ouvert pour que les rappels fonctionnent.</p>
+<button class="btn btn-primary" id="enableSound">Activer le son des alarmes</button>
+<div id="soundStatus" class="notice">Le son n'est pas encore activé.</div>
+<hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+<h3>Compte connecté</h3><p id="settingsEmail"></p>
+</div>
 </section>
 </div>
 </main>
@@ -332,7 +353,10 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,updateDoc,doc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {
+ getFirestore,collection,addDoc,updateDoc,doc,onSnapshot,serverTimestamp,
+ getDoc,setDoc,deleteDoc,runTransaction
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyBMQt6yhmR3ueOBu4tD1CBL2rpA8SaH9Sk",
@@ -343,9 +367,23 @@ const firebaseConfig={
  appId:"1:332375983877:web:fcfcce85caffaf8721596c",
  measurementId:"G-ZPYGN8T0K6"
 };
+
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
+
 let currentUser=null,clients=[],appointments=[],activeAlarm=null,soundEnabled=false,audioContext=null;
 let alarmedIds=new Set(),agendaStatusFilter="all",clientStatusFilter="all";
+
+let myPseudo="";
+let myPresenceId=null;
+let presenceUnsubscribe=null;
+let presenceTimer=null;
+let presenceRecords=[];
+let currentActivity="Connecté";
+let currentRecordId=null;
+let currentRecordLabel="";
+let activeLockId=null;
+let lockTimer=null;
+
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fullName=c=>`${c.prenom||""} ${c.nom||""}`.trim()||c.name||"Client";
@@ -353,6 +391,7 @@ const clientFor=a=>clients.find(c=>c.id===a.clientId)||{};
 const appointmentName=a=>a.clientName||fullName(clientFor(a));
 const appointmentDate=a=>a.dateTime||a.datetime||a.date||"";
 const dateValue=a=>{let d=new Date(appointmentDate(a));return isNaN(d)?null:d};
+
 const createdValue=a=>{
  const v=a.createdAt||a.creationDate||a.created_at;
  if(!v)return null;
@@ -363,6 +402,7 @@ const createdValue=a=>{
  else d=new Date(v);
  return isNaN(d)?null:d;
 };
+
 const fmtDate=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Non renseignée";
 const fmtDateOnly=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleDateString("fr-FR"):"Non renseignée";
 const toLocalInput=d=>d?new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16):"";
@@ -376,111 +416,555 @@ const appointmentRowClass=a=>({"OK":"appointment-row-ok","KO":"appointment-row-k
 const expertSelectClass=s=>({"OK":"status-ok","KO":"status-ko","NRP":"status-nrp","À rappeler":"status-pending"}[s]||"status-pending");
 const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 
+
+// ======================================
+// CONNEXION
+// ======================================
+
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginMessage").textContent="Connexion en cours...";
- try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}
- catch(err){$("loginMessage").textContent="Connexion impossible : vérifiez votre adresse e-mail et votre mot de passe."}
+ e.preventDefault();
+ $("loginMessage").textContent="Connexion en cours...";
+ try{
+  await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+ }catch(err){
+  console.error(err);
+  $("loginMessage").textContent="Connexion impossible : vérifiez votre adresse e-mail et votre mot de passe.";
+ }
 });
-onAuthStateChanged(auth,user=>{
+
+onAuthStateChanged(auth,async user=>{
+ const previousUser=currentUser;
+
+ if(!user&&previousUser){
+  await releaseCurrentLock();
+  await stopPresence();
+ }
+
  currentUser=user;
- if(user){$("loginScreen").style.display="none";$("app").style.display="block";$("userEmail").textContent=user.email||"Utilisateur";$("settingsEmail").textContent=user.email||"";startListeners()}
- else{$("app").style.display="none";$("loginScreen").style.display="flex"}
+
+ if(user){
+  $("loginScreen").style.display="none";
+  $("app").style.display="block";
+  $("userEmail").textContent=user.email||"Utilisateur";
+  $("settingsEmail").textContent=user.email||"";
+
+  await loadMyProfile();
+  startListeners();
+  await startPresence();
+  setActivity("Tableau de bord");
+ }else{
+  $("app").style.display="none";
+  $("loginScreen").style.display="flex";
+ }
 });
-$("logoutBtn").onclick=()=>signOut(auth);
+
+$("logoutBtn").onclick=async()=>{
+ await releaseCurrentLock();
+ await stopPresence();
+ await signOut(auth);
+};
+
 $("mobileMenu").onclick=()=>$("sidebar").classList.toggle("open");
 
-const pageNames={dashboard:"Tableau de bord",add:"Ajouter RDV",clients:"Fiches clients",agenda:"Agenda des RDV",history:"Historique RDV",stats:"Statistiques",settings:"Paramètres"};
+
+// ======================================
+// NAVIGATION
+// ======================================
+
+const pageNames={
+ dashboard:"Tableau de bord",
+ add:"Ajouter RDV",
+ clients:"Fiches clients",
+ agenda:"Agenda des RDV",
+ history:"Historique RDV",
+ stats:"Statistiques",
+ settings:"Paramètres"
+};
+
 window.showPage=page=>{
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $("page-"+page).classList.add("active");
  document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $("pageTitle").textContent=pageNames[page];$("sidebar").classList.remove("open");renderAll();
+ $("pageTitle").textContent=pageNames[page];
+ $("sidebar").classList.remove("open");
+ renderAll();
+ setActivity(pageNames[page]);
 };
+
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
+
+// ======================================
+// FIRESTORE LISTENERS
+// ======================================
+
 function startListeners(){
- onSnapshot(collection(db,"clients"),snap=>{clients=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},err=>alert("Erreur de lecture des clients : "+err.message));
- onSnapshot(collection(db,"appointments"),snap=>{appointments=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},err=>alert("Erreur de lecture des rendez-vous : "+err.message));
+ onSnapshot(collection(db,"clients"),snap=>{
+  clients=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderAll();
+ },err=>alert("Erreur de lecture des clients : "+err.message));
+
+ onSnapshot(collection(db,"appointments"),snap=>{
+  appointments=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderAll();
+ },err=>alert("Erreur de lecture des rendez-vous : "+err.message));
 }
+
+
+// ======================================
+// PROFIL UTILISATEUR
+// ======================================
+
+async function loadMyProfile(){
+ if(!currentUser)return;
+
+ try{
+  const ref=doc(db,"users",currentUser.uid);
+  const snap=await getDoc(ref);
+
+  myPseudo=snap.exists()&&snap.data().pseudo
+   ?snap.data().pseudo
+   :(currentUser.email||"Utilisateur").split("@")[0];
+
+  $("profilePseudo").value=myPseudo;
+  updateUserDisplay();
+ }catch(err){
+  console.error("Chargement du profil :",err);
+  myPseudo=(currentUser.email||"Utilisateur").split("@")[0];
+  $("profilePseudo").value=myPseudo;
+  updateUserDisplay();
+ }
+}
+
+function updateUserDisplay(){
+ const name=myPseudo||"Utilisateur";
+ $("userAvatar").textContent=name.trim().slice(0,2).toUpperCase();
+ $("userEmail").textContent=name;
+}
+
+$("profileForm").onsubmit=async e=>{
+ e.preventDefault();
+ if(!currentUser)return;
+
+ const pseudo=$("profilePseudo").value.trim();
+
+ if(pseudo.length<2||pseudo.length>30){
+  $("profileMessage").textContent="Le pseudo doit contenir entre 2 et 30 caractères.";
+  return;
+ }
+
+ try{
+  await setDoc(doc(db,"users",currentUser.uid),{
+   pseudo:pseudo,
+   updatedAt:serverTimestamp()
+  },{merge:true});
+
+  myPseudo=pseudo;
+  updateUserDisplay();
+  await updatePresence();
+
+  $("profileMessage").textContent="Pseudo enregistré avec succès.";
+  $("profileMessage").style.color="#16865f";
+ }catch(err){
+  console.error(err);
+  $("profileMessage").textContent="Impossible d'enregistrer le pseudo. Vérifiez les règles Firestore.";
+  $("profileMessage").style.color="#c44b52";
+ }
+};
+
+
+// ======================================
+// PRESENCE DES COLLABORATEURS
+// ======================================
+
+function createSessionId(){
+ return crypto.randomUUID
+  ?crypto.randomUUID()
+  :Date.now()+"_"+Math.random().toString(36).slice(2);
+}
+
+async function startPresence(){
+ if(!currentUser)return;
+
+ myPresenceId=currentUser.uid+"_"+createSessionId();
+
+ await updatePresence();
+
+ if(presenceUnsubscribe)presenceUnsubscribe();
+
+ presenceUnsubscribe=onSnapshot(collection(db,"presence"),snap=>{
+  const now=Date.now();
+
+  presenceRecords=snap.docs.map(d=>({id:d.id,...d.data()}))
+   .filter(p=>{
+    const last=p.lastSeen&&typeof p.lastSeen.toMillis==="function"
+     ?p.lastSeen.toMillis():0;
+    return p.online===true&&now-last<75000;
+   });
+
+  renderPresence();
+ },err=>console.error("Présence :",err));
+
+ if(presenceTimer)clearInterval(presenceTimer);
+
+ presenceTimer=setInterval(()=>{
+  updatePresence();
+  refreshCurrentLock();
+ },20000);
+}
+
+async function updatePresence(){
+ if(!currentUser||!myPresenceId)return;
+
+ try{
+  await setDoc(doc(db,"presence",myPresenceId),{
+   uid:currentUser.uid,
+   pseudo:myPseudo||currentUser.email||"Utilisateur",
+   email:currentUser.email||"",
+   online:true,
+   activity:currentActivity,
+   recordId:currentRecordId||"",
+   recordLabel:currentRecordLabel||"",
+   lastSeen:serverTimestamp()
+  },{merge:true});
+ }catch(err){
+  console.error("Mise à jour présence :",err);
+ }
+}
+
+function renderPresence(){
+ const unique=new Map();
+
+ presenceRecords.forEach(p=>{
+  if(!unique.has(p.uid))unique.set(p.uid,p);
+ });
+
+ $("onlineCount").textContent=unique.size;
+
+ const people=[...unique.values()];
+
+ $("presenceList").innerHTML=people.length
+  ?people.map(p=>`
+   <div class="presence-person">
+    <strong>🟢 ${esc(p.pseudo||p.email||"Collaborateur")}</strong>
+    <small>
+     ${esc(p.activity||"Connecté")}<br>
+     ${p.recordLabel?esc(p.recordLabel):""}
+    </small>
+   </div>
+  `).join("")
+  :'<div class="empty">Aucun collaborateur connecté.</div>';
+}
+
+$("onlineButton").onclick=()=>{
+ $("presencePopover").classList.toggle("show");
+};
+
+document.addEventListener("click",e=>{
+ if(!$("presencePopover").contains(e.target)&&
+    !$("onlineButton").contains(e.target)){
+  $("presencePopover").classList.remove("show");
+ }
+});
+
+function setActivity(activity,recordId=null,recordLabel=""){
+ currentActivity=activity;
+ currentRecordId=recordId;
+ currentRecordLabel=recordLabel;
+ updatePresence();
+}
+
+async function stopPresence(){
+ if(presenceTimer){
+  clearInterval(presenceTimer);
+  presenceTimer=null;
+ }
+
+ if(presenceUnsubscribe){
+  presenceUnsubscribe();
+  presenceUnsubscribe=null;
+ }
+
+ const id=myPresenceId;
+ myPresenceId=null;
+ presenceRecords=[];
+ renderPresence();
+
+ if(id){
+  try{
+   await deleteDoc(doc(db,"presence",id));
+  }catch(err){
+   console.warn("Suppression de la présence :",err);
+  }
+ }
+
+
+// ======================================
+// VERROUILLAGE DES MODIFICATIONS
+// ======================================
+
+async function acquireLock(type,id,label){
+ if(!currentUser)return false;
+
+ const lockId=type+"_"+id;
+ const ref=doc(db,"editingLocks",lockId);
+
+ try{
+  const result=await runTransaction(db,async transaction=>{
+   const snap=await transaction.get(ref);
+
+   if(snap.exists()){
+    const old=snap.data();
+    const last=old.lastSeen&&typeof old.lastSeen.toMillis==="function"
+     ?old.lastSeen.toMillis():0;
+
+    const stale=Date.now()-last>60000;
+    const ownedByOther=old.uid!==currentUser.uid;
+
+    if(ownedByOther&&!stale){
+     return {
+      acquired:false,
+      pseudo:old.pseudo||old.email||"Un autre collaborateur"
+     };
+    }
+
+    transaction.update(ref,{
+     uid:currentUser.uid,
+     pseudo:myPseudo,
+     email:currentUser.email||"",
+     lastSeen:serverTimestamp()
+    });
+   }else{
+    transaction.set(ref,{
+     uid:currentUser.uid,
+     pseudo:myPseudo,
+     email:currentUser.email||"",
+     lastSeen:serverTimestamp()
+    });
+   }
+
+   return {acquired:true};
+  });
+
+  if(!result.acquired){
+   const proceed=confirm(
+    label+" est déjà en cours de modification par "+result.pseudo+
+    ".\n\nVeux-tu quand même ouvrir cette fiche ?"
+   );
+
+   if(!proceed)return false;
+
+   activeLockId=null;
+   return true;
+  }
+
+  activeLockId=lockId;
+
+  if(lockTimer)clearInterval(lockTimer);
+  lockTimer=setInterval(refreshCurrentLock,20000);
+
+  return true;
+
+ }catch(err){
+  console.error("Verrouillage :",err);
+  alert("Impossible de vérifier le verrou de modification. Réessaie.");
+  return false;
+ }
+}
+
+async function refreshCurrentLock(){
+ if(!activeLockId||!currentUser)return;
+
+ try{
+  const ref=doc(db,"editingLocks",activeLockId);
+  const snap=await getDoc(ref);
+
+  if(!snap.exists()||snap.data().uid!==currentUser.uid){
+   activeLockId=null;
+   if(lockTimer)clearInterval(lockTimer);
+   lockTimer=null;
+   alert("Attention : le verrou de cette fiche n'est plus détenu par ton compte.");
+   return;
+  }
+
+  await updateDoc(ref,{
+   lastSeen:serverTimestamp(),
+   pseudo:myPseudo
+  });
+ }catch(err){
+  console.error("Renouvellement du verrou :",err);
+ }
+}
+
+async function releaseCurrentLock(){
+ if(lockTimer){
+  clearInterval(lockTimer);
+  lockTimer=null;
+ }
+
+ const id=activeLockId;
+ activeLockId=null;
+
+ if(!id||!currentUser)return;
+
+ try{
+  const ref=doc(db,"editingLocks",id);
+  const snap=await getDoc(ref);
+
+  if(snap.exists()&&snap.data().uid===currentUser.uid){
+   await deleteDoc(ref);
+  }
+ }catch(err){
+  console.error("Libération du verrou :",err);
+ }
+}
+
+
+// ======================================
+// FORMULAIRE AJOUT RDV
+// ======================================
 
 function selectedHeating(container){
  return [...container.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
 }
+
 function updateHeatSummary(){
  const chosen=selectedHeating($("heatOptions"));
  $("heatSummary").textContent=chosen.length?chosen.join(" / "):"Choisir un ou plusieurs types de chauffage";
 }
+
 $("heatOptions").addEventListener("change",updateHeatSummary);
 
 $("appointmentForm").onsubmit=async e=>{
- e.preventDefault();const msg=$("formMessage");msg.textContent="Enregistrement en cours...";
+ e.preventDefault();
+
+ const msg=$("formMessage");
+ msg.textContent="Enregistrement en cours...";
+ setActivity("Ajout d'un rendez-vous");
+
  const c={
-  nom:$("nom").value.trim(),prenom:$("prenom").value.trim(),
-  contact:$("contact").value.trim(),email:$("email").value.trim(),
-  adresse:$("adresse").value.trim(),chauffage:selectedHeating($("heatOptions")),
-  rfr:$("rfr").value.trim(),superficie:$("superficie").value.trim(),
+  nom:$("nom").value.trim(),
+  prenom:$("prenom").value.trim(),
+  contact:$("contact").value.trim(),
+  email:$("email").value.trim(),
+  adresse:$("adresse").value.trim(),
+  chauffage:selectedHeating($("heatOptions")),
+  rfr:$("rfr").value.trim(),
+  superficie:$("superficie").value.trim(),
   commentaire:$("commentaire").value.trim(),
-  taxStatus:"En attente",expertStatus:"À rappeler",expertNote:"",
-  createdAt:serverTimestamp(),createdBy:currentUser.uid
+  taxStatus:"En attente",
+  expertStatus:"À rappeler",
+  expertNote:"",
+  createdAt:serverTimestamp(),
+  createdBy:currentUser.uid
  };
+
  try{
   const cr=await addDoc(collection(db,"clients"),c);
+
   await addDoc(collection(db,"appointments"),{
-   clientId:cr.id,clientName:fullName(c),contact:c.contact,
+   clientId:cr.id,
+   clientName:fullName(c),
+   contact:c.contact,
    dateTime:new Date($("dateTime").value).toISOString(),
-   status:"À venir",createdAt:serverTimestamp(),createdBy:currentUser.uid
+   status:"À venir",
+   createdAt:serverTimestamp(),
+   createdBy:currentUser.uid
   });
-  $("appointmentForm").reset();updateHeatSummary();
-  msg.textContent="Fiche client et rendez-vous enregistrés.";msg.style.color="#16865f";
- }catch(err){console.error(err);msg.textContent="Erreur d'enregistrement. Vérifiez les règles Firestore.";msg.style.color="#c44b52"}
+
+  $("appointmentForm").reset();
+  updateHeatSummary();
+
+  msg.textContent="Fiche client et rendez-vous enregistrés.";
+  msg.style.color="#16865f";
+  setActivity("Tableau de bord");
+
+ }catch(err){
+  console.error(err);
+  msg.textContent="Erreur d'enregistrement. Vérifiez les règles Firestore.";
+  msg.style.color="#c44b52";
+ }
 };
+
 $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0));
 
-function renderAll(){if(!currentUser)return;renderDashboard();renderClients();renderAgenda();renderHistory();renderStats()}
+
+// ======================================
+// AFFICHAGE GENERAL
+// ======================================
+
+function renderAll(){
+ if(!currentUser)return;
+ renderDashboard();
+ renderClients();
+ renderAgenda();
+ renderHistory();
+ renderStats();
+}
 
 function renderDashboard(){
  const now=new Date();
  const monthInput=$("dashboardMonth");
- if(!monthInput.value)monthInput.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+
+ if(!monthInput.value){
+  monthInput.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+ }
+
  const [year,month]=monthInput.value.split("-").map(Number);
  const monthStart=new Date(year,month-1,1);
  const nextMonth=new Date(year,month,1);
+
  const monthAppointments=activeAppointments().filter(a=>{
   const d=createdValue(a);
   return d&&d>=monthStart&&d<nextMonth;
  });
+
  const production=monthAppointments.length;
  const ok=monthAppointments.filter(a=>appointmentExpertStatus(a)==="OK").length;
  const ko=monthAppointments.filter(a=>appointmentExpertStatus(a)==="KO").length;
  const tax=monthAppointments.filter(a=>clientFor(a).taxStatus==="Reçu").length;
+
  const percent=n=>production?`${(n/production*100).toLocaleString("fr-FR",{maximumFractionDigits:2})} % de la production`:"0 % de la production";
+
  $("kpiProduction").textContent=production;
- $("kpiOK").textContent=ok;$("kpiOKPercent").textContent=percent(ok);
- $("kpiKO").textContent=ko;$("kpiKOPercent").textContent=percent(ko);
- $("kpiTax").textContent=tax;$("kpiTaxPercent").textContent=percent(tax);
+ $("kpiOK").textContent=ok;
+ $("kpiOKPercent").textContent=percent(ok);
+ $("kpiKO").textContent=ko;
+ $("kpiKOPercent").textContent=percent(ko);
+ $("kpiTax").textContent=tax;
+ $("kpiTaxPercent").textContent=percent(tax);
 
  const todayAppointments=activeAppointments().filter(a=>{
   const d=createdValue(a);
   return d&&sameDay(d,now);
  });
+
  $("createdToday").textContent=todayAppointments.length;
 
  const daysInMonth=new Date(year,month,0).getDate();
  const daily=Array.from({length:daysInMonth},(_,i)=>({day:i+1,ok:0,ko:0,nrp:0,pending:0}));
+
  monthAppointments.forEach(a=>{
-  const d=createdValue(a);if(!d)return;
+  const d=createdValue(a);
+  if(!d)return;
+
   const slot=daily[d.getDate()-1];
   const s=appointmentExpertStatus(a);
+
   if(s==="OK")slot.ok++;
   else if(s==="KO")slot.ko++;
   else if(s==="NRP")slot.nrp++;
   else slot.pending++;
  });
+
  const maxDaily=Math.max(1,...daily.map(x=>x.ok+x.ko+x.nrp+x.pending));
+
  $("monthChartLabel").textContent=monthStart.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+
  $("monthlyChart").innerHTML=production?`<div class="month-bars">${daily.map(x=>{
   const total=x.ok+x.ko+x.nrp+x.pending;
   const h=total?Math.max(5,total/maxDaily*145):0;
+
   return `<div class="month-day" title="Jour ${x.day} : ${total} RDV">
    <div class="month-day-total">${total||""}</div>
    <div class="month-stack" style="height:${h}px">
@@ -494,22 +978,33 @@ function renderDashboard(){
  }).join("")}</div>`:`<div class="month-empty">Aucun rendez-vous créé pendant ce mois.</div>`;
 
  const up=activeAppointments().filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
+
  $("dashboardAppointments").innerHTML=up.length?`<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>${up.slice(0,6).map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Aucun rendez-vous à venir.</div>`;
 }
+
 $("dashboardMonth").addEventListener("change",renderDashboard);
+
+
+// ======================================
+// FICHES CLIENTS
+// ======================================
 
 function renderClients(){
  const q=($("clientSearch").value||"").toLowerCase();
+
  const rows=activeClients().filter(c=>{
   const matchesSearch=`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q);
   const matchesFilter=clientStatusFilter==="all"||expertStatus(c)===clientStatusFilter;
   return matchesSearch&&matchesFilter;
  });
+
  $("clientsTable").innerHTML=rows.length?rows.map(c=>{
   const s=expertStatus(c);
+
   return `<tr class="${expertRowClass(c)}">
    <td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td>
-   <td>${esc(c.contact||"—")}</td><td>${esc(c.adresse||"—")}</td>
+   <td>${esc(c.contact||"—")}</td>
+   <td>${esc(c.adresse||"—")}</td>
    <td>${esc(fmtDateOnly(createdValue(c)))}</td>
    <td>${esc(c.taxStatus||"En attente")}</td>
    <td><select class="expert-status-select ${expertSelectClass(s)}" onchange="updateExpertStatus('${c.id}',this.value)">
@@ -518,95 +1013,200 @@ function renderClients(){
     <option value="KO" ${s==="KO"?"selected":""}>KO</option>
     <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
    </select></td>
-   <td><div class="quick-actions"><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button><button class="btn btn-danger btn-small trash-btn" title="Archiver cette fiche client" aria-label="Archiver cette fiche client" onclick="deleteClient('${c.id}')">🗑</button></div></td>
+   <td><div class="quick-actions">
+    <button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button>
+    <button class="btn btn-danger btn-small trash-btn" title="Archiver cette fiche client" aria-label="Archiver cette fiche client" onclick="deleteClient('${c.id}')">🗑</button>
+   </div></td>
   </tr>`;
  }).join(""):`<tr><td colspan="7" class="empty">Aucun client trouvé pour ce filtre.</td></tr>`;
 }
 
 window.updateExpertStatus=async(id,value)=>{
  if(!["À rappeler","OK","KO","NRP"].includes(value))return;
- try{await updateDoc(doc(db,"clients",id),{expertStatus:value,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid})}
- catch(err){alert("Impossible d'enregistrer le résultat du rappel expert.");renderClients()}
+
+ try{
+  await updateDoc(doc(db,"clients",id),{
+   expertStatus:value,
+   expertStatusUpdatedAt:serverTimestamp(),
+   expertStatusUpdatedBy:currentUser.uid
+  });
+ }catch(err){
+  alert("Impossible d'enregistrer le résultat du rappel expert.");
+  renderClients();
+ }
 };
+
+
+// ======================================
+// AGENDA
+// ======================================
 
 function renderAgenda(){
  const q=($("agendaSearch").value||"").toLowerCase();
+
  const rows=activeAppointments().filter(a=>{
   const matchesSearch=`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q);
   const matchesFilter=agendaStatusFilter==="all"||appointmentExpertStatus(a)===agendaStatusFilter;
   return !["Honoré","Annulé"].includes(a.status)&&matchesSearch&&matchesFilter;
  }).sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
+
  $("agendaTable").innerHTML=rows.length?rows.map(a=>`<tr class="${appointmentRowClass(a)}">
  <td><strong>${esc(appointmentName(a))}</strong><br><small>${esc(appointmentExpertStatus(a))}</small></td>
  <td>${esc(fmtDate(dateValue(a)))}</td>
  <td>${esc(fmtDateOnly(createdValue(a)))}</td>
  <td>${esc(a.contact||clientFor(a).contact||"—")}</td>
  <td>${esc(a.status||"À venir")}</td>
- <td><div class="quick-actions"><button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button><button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button><button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button></div></td>
+ <td><div class="quick-actions">
+ <button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button>
+ <button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button>
+ <button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button>
+ </div></td>
  </tr>`).join(""):`<tr><td colspan="6" class="empty">Aucun rendez-vous correspondant au filtre.</td></tr>`;
 }
+
 $("agendaFilters").addEventListener("click",e=>{
- const btn=e.target.closest("[data-filter]");if(!btn)return;
+ const btn=e.target.closest("[data-filter]");
+ if(!btn)return;
+
  agendaStatusFilter=btn.dataset.filter;
  document.querySelectorAll("#agendaFilters .filter-btn").forEach(b=>b.classList.toggle("active",b===btn));
  renderAgenda();
 });
 
+
+// ======================================
+// HISTORIQUE
+// ======================================
+
 function renderHistory(){
  const rows=appointments.filter(a=>["Honoré","Reporté","Annulé","Supprimé"].includes(a.status)).sort((a,b)=>(dateValue(b)||0)-(dateValue(a)||0));
- $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(fmtDateOnly(createdValue(a)))}</td><td>${esc(a.contact||"—")}</td><td>${esc(a.status)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
+
+ $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr>
+ <td>${esc(appointmentName(a))}</td>
+ <td>${esc(fmtDate(dateValue(a)))}</td>
+ <td>${esc(fmtDateOnly(createdValue(a)))}</td>
+ <td>${esc(a.contact||"—")}</td>
+ <td>${esc(a.status)}</td>
+ </tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
 }
+
+
+// ======================================
+// STATISTIQUES
+// ======================================
+
 function renderStats(){
- const done=appointments.filter(a=>a.status==="Honoré").length,post=appointments.filter(a=>a.status==="Reporté").length,pending=activeAppointments().filter(a=>!["Honoré","Reporté","Annulé"].includes(a.status)).length;
- $("statTotal").textContent=activeAppointments().length;$("statDone").textContent=done;$("statPending").textContent=pending;$("statPostponed").textContent=post;
+ const done=appointments.filter(a=>a.status==="Honoré").length;
+ const post=appointments.filter(a=>a.status==="Reporté").length;
+ const pending=activeAppointments().filter(a=>!["Honoré","Reporté","Annulé"].includes(a.status)).length;
+
+ $("statTotal").textContent=activeAppointments().length;
+ $("statDone").textContent=done;
+ $("statPending").textContent=pending;
+ $("statPostponed").textContent=post;
+
  const max=Math.max(done,pending,post,1);
+
  $("statsChart").innerHTML=[["Honorés",done],["En attente",pending],["Reportés",post]].map(([l,n])=>`<div class="bar-col"><strong>${n}</strong><div class="bar" style="height:${Math.max(3,n/max*100)}%"></div><small>${l}</small></div>`).join("");
+
  renderCreationPeriod();
 }
+
 function renderCreationPeriod(){
- const start=$("creationStart").value,end=$("creationEnd").value;
- if(!start&&!end){$("periodCreated").textContent="0";$("creationPeriodLabel").textContent="Sélectionnez une période pour afficher le nombre de rendez-vous créés.";return}
+ const start=$("creationStart").value;
+ const end=$("creationEnd").value;
+
+ if(!start&&!end){
+  $("periodCreated").textContent="0";
+  $("creationPeriodLabel").textContent="Sélectionnez une période pour afficher le nombre de rendez-vous créés.";
+  return;
+ }
+
  const from=start?new Date(start+"T00:00:00"):new Date(0);
  const to=end?new Date(end+"T23:59:59.999"):new Date(8640000000000000);
- const count=activeAppointments().filter(a=>{const d=createdValue(a);return d&&d>=from&&d<=to}).length;
+
+ const count=activeAppointments().filter(a=>{
+  const d=createdValue(a);
+  return d&&d>=from&&d<=to;
+ }).length;
+
  $("periodCreated").textContent=count;
  $("creationPeriodLabel").textContent=`Période : ${start||"Début non défini"} au ${end||"Aujourd'hui"}.`;
 }
+
 $("applyCreationFilter").onclick=renderCreationPeriod;
-$("resetCreationFilter").onclick=()=>{$("creationStart").value="";$("creationEnd").value="";renderCreationPeriod()};
-$("clientSearch").oninput=renderClients;$("agendaSearch").oninput=renderAgenda;
+
+$("resetCreationFilter").onclick=()=>{
+ $("creationStart").value="";
+ $("creationEnd").value="";
+ renderCreationPeriod();
+};
+
+$("clientSearch").oninput=renderClients;
+$("agendaSearch").oninput=renderAgenda;
 
 $("clientFilters").addEventListener("click",e=>{
  const btn=e.target.closest("[data-filter]");
  if(!btn)return;
+
  clientStatusFilter=btn.dataset.filter;
+
  document.querySelectorAll("#clientFilters .filter-btn").forEach(b=>{
   b.classList.toggle("active",b===btn);
  });
+
  renderClients();
 });
 
-window.closeModal=()=>{$("modalOverlay").classList.remove("show")};
-function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalOverlay").classList.add("show")};
+
+// ======================================
+// FICHE CLIENT ET MODIFICATIONS
+// ======================================
+
+window.closeModal=async()=>{
+ $("modalOverlay").classList.remove("show");
+ await releaseCurrentLock();
+ setActivity("Consultation");
+};
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("modalOverlay").classList.contains("show")){
+  closeModal();
+ }
+});
+
+function openModal(title,html){
+ $("modalTitle").textContent=title;
+ $("modalBody").innerHTML=html;
+ $("modalOverlay").classList.add("show");
+}
 
 window.openClient=id=>{
  const c=clients.find(x=>x.id===id);
  if(!c)return;
+
+ setActivity("Consultation d'une fiche client",id,fullName(c));
+
  const related=appointments.filter(a=>a.clientId===id);
+
  openModal("Fiche complète du client",`
  <div class="detail-section">
   <h3>Informations personnelles clients</h3>
   <div class="detail-grid">
-   ${detail("Nom",c.nom)}${detail("Prénom",c.prenom)}
-   ${detail("Contact téléphonique",c.contact)}${detail("Adresse e-mail",c.email)}
-   ${detail("Adresse",c.adresse)}${detail("Date de création",fmtDateOnly(createdValue(c)))}
+   ${detail("Nom",c.nom)}
+   ${detail("Prénom",c.prenom)}
+   ${detail("Contact téléphonique",c.contact)}
+   ${detail("Adresse e-mail",c.email)}
+   ${detail("Adresse",c.adresse)}
+   ${detail("Date de création",fmtDateOnly(createdValue(c)))}
   </div>
  </div>
  <div class="detail-section">
   <h3>Logement et fiscalité</h3>
   <div class="detail-grid">
    ${detail("Type de chauffage",heatingArray(c).join(" / "))}
-   ${detail("Superficie",c.superficie)}${detail("RFR IMPOT",c.rfr)}
+   ${detail("Superficie",c.superficie)}
+   ${detail("RFR IMPOT",c.rfr)}
    ${detail("Avis d'impôt",c.taxStatus||"En attente")}
   </div>
  </div>
@@ -636,102 +1236,315 @@ window.openClient=id=>{
   <button class="btn btn-light" onclick="closeModal()">Fermer</button>
  </div>`);
 };
-function detail(label,value){return `<div class="detail-item"><small>${esc(label)}</small><strong>${esc(value||"—")}</strong></div>`}
 
-window.editClient=id=>{
- const c=clients.find(x=>x.id===id);if(!c)return;
- const selected=heatingArray(c),heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
+function detail(label,value){
+ return `<div class="detail-item"><small>${esc(label)}</small><strong>${esc(value||"—")}</strong></div>`;
+}
+
+window.editClient=async id=>{
+ const c=clients.find(x=>x.id===id);
+ if(!c)return;
+
+ const allowed=await acquireLock("client",id,fullName(c));
+ if(!allowed)return;
+
+ setActivity("Modification d'une fiche client",id,fullName(c));
+
+ const selected=heatingArray(c);
+ const heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
+
  openModal("Modifier la fiche client",`
- <form id="editClientForm"><div class="form-grid">
- ${editField("Nom","nom",c.nom)}${editField("Prénom","prenom",c.prenom)}
- ${editField("Contact","contact",c.contact)}${editField("E-mail","email",c.email)}
+ <form id="editClientForm">
+ <div class="form-grid">
+ ${editField("Nom","nom",c.nom)}
+ ${editField("Prénom","prenom",c.prenom)}
+ ${editField("Contact","contact",c.contact)}
+ ${editField("E-mail","email",c.email)}
  ${editField("Adresse","adresse",c.adresse,true)}
- <div class="field full"><label>Type de chauffage — plusieurs choix possibles</label><details class="heat-dropdown" open><summary>Choisir un ou plusieurs types de chauffage</summary><div class="heat-options">${heatChoices.map(h=>`<label><input type="checkbox" name="chauffage" value="${h}" ${selected.includes(h)?"checked":""}> ${h}</label>`).join("")}</div></details></div>
- ${editField("RFR IMPOT","rfr",c.rfr)}${editField("Superficie","superficie",c.superficie)}
+ <div class="field full">
+ <label>Type de chauffage — plusieurs choix possibles</label>
+ <details class="heat-dropdown" open>
+ <summary>Choisir un ou plusieurs types de chauffage</summary>
+ <div class="heat-options">${heatChoices.map(h=>`<label><input type="checkbox" name="chauffage" value="${h}" ${selected.includes(h)?"checked":""}> ${h}</label>`).join("")}</div>
+ </details>
+ </div>
+ ${editField("RFR IMPOT","rfr",c.rfr)}
+ ${editField("Superficie","superficie",c.superficie)}
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
  <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
  ${editArea("Commentaire agent","commentaire",c.commentaire)}
  ${editArea("Note après rappel de l'expert","expertNote",c.expertNote)}
- </div><div class="form-actions"><button class="btn btn-primary">Enregistrer les modifications</button><button type="button" class="btn btn-light" onclick="openClient('${id}')">Annuler</button></div></form>`);
+ </div>
+ <div class="form-actions">
+ <button class="btn btn-primary">Enregistrer les modifications</button>
+ <button type="button" class="btn btn-light" id="cancelEditClient">Annuler</button>
+ </div>
+ </form>`);
+
+ $("cancelEditClient").onclick=async()=>{
+  await releaseCurrentLock();
+  openClient(id);
+ };
+
  $("editClientForm").onsubmit=async e=>{
-  e.preventDefault();const f=new FormData(e.target),data=Object.fromEntries(f.entries());
+  e.preventDefault();
+
+  const f=new FormData(e.target);
+  const data=Object.fromEntries(f.entries());
+
   data.chauffage=[...e.target.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
-  try{await updateDoc(doc(db,"clients",id),data);openClient(id)}
-  catch(err){alert("Modification impossible. Vérifiez les autorisations Firestore.")}
+
+  try{
+   await updateDoc(doc(db,"clients",id),{
+    ...data,
+    updatedAt:serverTimestamp(),
+    updatedBy:currentUser.uid
+   });
+
+   await releaseCurrentLock();
+   openClient(id);
+
+  }catch(err){
+   console.error(err);
+   alert("Modification impossible. Vérifiez les autorisations Firestore.");
+  }
  };
 };
-function editField(label,name,value,full=false){return `<div class="field ${full?"full":""}"><label>${label}</label><input name="${name}" value="${esc(value||"")}"></div>`}
-function editArea(label,name,value){return `<div class="field full"><label>${label}</label><textarea name="${name}">${esc(value||"")}</textarea></div>`}
 
-window.editAppointment=id=>{
- const a=appointments.find(x=>x.id===id);if(!a)return;
- const dt=dateValue(a),created=createdValue(a);
+function editField(label,name,value,full=false){
+ return `<div class="field ${full?"full":""}"><label>${label}</label><input name="${name}" value="${esc(value||"")}"></div>`;
+}
+
+function editArea(label,name,value){
+ return `<div class="field full"><label>${label}</label><textarea name="${name}">${esc(value||"")}</textarea></div>`;
+}
+
+
+// ======================================
+// MODIFICATION RENDEZ-VOUS
+// ======================================
+
+window.editAppointment=async id=>{
+ const a=appointments.find(x=>x.id===id);
+ if(!a)return;
+
+ const allowed=await acquireLock("appointment",id,appointmentName(a));
+ if(!allowed)return;
+
+ setActivity("Modification d'un rendez-vous",id,appointmentName(a));
+
+ const dt=dateValue(a);
+ const created=createdValue(a);
+
  openModal("Modifier le rendez-vous",`
- <form id="editAppointmentForm"><div class="form-grid">
+ <form id="editAppointmentForm">
+ <div class="form-grid">
  <div class="field full"><label>Client</label><input value="${esc(appointmentName(a))}" disabled></div>
  <div class="field"><label>Date et heure du rendez-vous</label><input name="dateTime" type="datetime-local" value="${toLocalInput(dt)}" required></div>
  <div class="field"><label>Date et heure de création</label><input name="createdAt" type="datetime-local" value="${toLocalInput(created)}" required></div>
  <div class="field full"><label>Statut</label><select name="status">${["À venir","Confirmé","En attente","Honoré","Reporté","Annulé"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
- </div><p class="notice">La date de création sert aux statistiques de création. Tu peux la corriger sans modifier la date du rendez-vous.</p>
- <div class="form-actions"><button class="btn btn-primary">Enregistrer</button><button type="button" class="btn btn-light" onclick="closeModal()">Annuler</button></div></form>`);
+ </div>
+ <p class="notice">La date de création sert aux statistiques de création. Tu peux la corriger sans modifier la date du rendez-vous.</p>
+ <div class="form-actions">
+ <button class="btn btn-primary">Enregistrer</button>
+ <button type="button" class="btn btn-light" id="cancelEditAppointment">Annuler</button>
+ </div>
+ </form>`);
+
+ $("cancelEditAppointment").onclick=async()=>{
+  await releaseCurrentLock();
+  closeModal();
+ };
+
  $("editAppointmentForm").onsubmit=async e=>{
-  e.preventDefault();const f=new FormData(e.target);
-  const rdvDate=new Date(f.get("dateTime")),creationDate=new Date(f.get("createdAt"));
-  if(isNaN(rdvDate)||isNaN(creationDate)){alert("Vérifiez les deux dates.");return}
+  e.preventDefault();
+
+  const f=new FormData(e.target);
+  const rdvDate=new Date(f.get("dateTime"));
+  const creationDate=new Date(f.get("createdAt"));
+
+  if(isNaN(rdvDate)||isNaN(creationDate)){
+   alert("Vérifiez les deux dates.");
+   return;
+  }
+
   try{
    await updateDoc(doc(db,"appointments",id),{
     dateTime:rdvDate.toISOString(),
     createdAt:creationDate,
-    status:f.get("status")
+    status:f.get("status"),
+    updatedAt:serverTimestamp(),
+    updatedBy:currentUser.uid
    });
+
+   await releaseCurrentLock();
    closeModal();
-  }catch(err){console.error(err);alert("Modification impossible. Vérifiez les autorisations Firestore.")}
+
+  }catch(err){
+   console.error(err);
+   alert("Modification impossible. Vérifiez les autorisations Firestore.");
+  }
  };
 };
 
+
+// ======================================
+// ACTIONS RENDEZ-VOUS
+// ======================================
+
 window.markDone=async id=>{
  if(!confirm("Confirmer que ce rendez-vous a été honoré ?"))return;
- try{await updateDoc(doc(db,"appointments",id),{status:"Honoré"})}catch(e){alert("Modification impossible.")}
-};
-window.deleteAppointment=async id=>{
- if(!confirm("Archiver ce rendez-vous ? Il restera visible dans l'historique."))return;
- try{await updateDoc(doc(db,"appointments",id),{status:"Supprimé",deletedAt:serverTimestamp(),deletedBy:currentUser.uid})}
- catch(e){alert("Archivage impossible. Vérifiez les autorisations Firestore.")}
-};
-window.deleteClient=async id=>{
- const c=clients.find(x=>x.id===id);if(!c)return;
- if(!confirm("Archiver cette fiche client et ses rendez-vous associés ? Les informations seront conservées dans la base et les rendez-vous marqués comme supprimés."))return;
+
  try{
-  await updateDoc(doc(db,"clients",id),{archived:true,archivedAt:serverTimestamp(),archivedBy:currentUser.uid});
-  const related=appointments.filter(a=>a.clientId===id&&a.status!=="Supprimé");
-  for(const a of related)await updateDoc(doc(db,"appointments",a.id),{status:"Supprimé",deletedAt:serverTimestamp(),deletedBy:currentUser.uid});
-  closeModal();
- }catch(e){alert("Archivage incomplet ou impossible. Vérifiez les autorisations Firestore.")}
+  await updateDoc(doc(db,"appointments",id),{status:"Honoré"});
+ }catch(e){
+  alert("Modification impossible.");
+ }
 };
 
+window.deleteAppointment=async id=>{
+ if(!confirm("Archiver ce rendez-vous ? Il restera visible dans l'historique."))return;
+
+ try{
+  await updateDoc(doc(db,"appointments",id),{
+   status:"Supprimé",
+   deletedAt:serverTimestamp(),
+   deletedBy:currentUser.uid
+  });
+ }catch(e){
+  alert("Archivage impossible. Vérifiez les autorisations Firestore.");
+ }
+};
+
+window.deleteClient=async id=>{
+ const c=clients.find(x=>x.id===id);
+ if(!c)return;
+
+ if(!confirm("Archiver cette fiche client et ses rendez-vous associés ? Les informations seront conservées dans la base et les rendez-vous marqués comme supprimés."))return;
+
+ try{
+  await updateDoc(doc(db,"clients",id),{
+   archived:true,
+   archivedAt:serverTimestamp(),
+   archivedBy:currentUser.uid
+  });
+
+  const related=appointments.filter(a=>a.clientId===id&&a.status!=="Supprimé");
+
+  for(const a of related){
+   await updateDoc(doc(db,"appointments",a.id),{
+    status:"Supprimé",
+    deletedAt:serverTimestamp(),
+    deletedBy:currentUser.uid
+   });
+  }
+
+  closeModal();
+
+ }catch(e){
+  alert("Archivage incomplet ou impossible. Vérifiez les autorisations Firestore.");
+ }
+};
+
+
+// ======================================
+// ALARMES
+// ======================================
+
 function enableSound(){
- try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();audioContext.resume();soundEnabled=true;$("soundStatus").textContent="Son activé sur cet appareil.";beep()}
- catch(e){$("soundStatus").textContent="Activation du son impossible."}
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  audioContext.resume();
+  soundEnabled=true;
+  $("soundStatus").textContent="Son activé sur cet appareil.";
+  beep();
+ }catch(e){
+  $("soundStatus").textContent="Activation du son impossible.";
+ }
 }
+
 function beep(){
  if(!soundEnabled||!audioContext)return;
- const o=audioContext.createOscillator(),g=audioContext.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.35);
+
+ const o=audioContext.createOscillator();
+ const g=audioContext.createGain();
+
+ o.frequency.value=880;
+ g.gain.value=.12;
+
+ o.connect(g);
+ g.connect(audioContext.destination);
+ o.start();
+ o.stop(audioContext.currentTime+.35);
 }
+
 $("enableSound").onclick=enableSound;
+
 function checkAlarms(){
- const now=Date.now(),due=activeAppointments().find(a=>{const d=dateValue(a);return d&&d.getTime()<=now&&!["Honoré","Annulé","Supprimé"].includes(a.status)&&!alarmedIds.has(a.id)});
- if(due){activeAlarm=due;alarmedIds.add(due.id);$("reminderBanner").classList.add("show");$("reminderText").textContent=appointmentName(due)+" · "+fmtDate(dateValue(due));$("alarmDetails").innerHTML=`<strong>${esc(appointmentName(due))}</strong><br>${esc(due.contact||"")}<br>${esc(fmtDate(dateValue(due)))}`;$("alarmOverlay").classList.add("show")}
+ const now=Date.now();
+
+ const due=activeAppointments().find(a=>{
+  const d=dateValue(a);
+  return d&&d.getTime()<=now&&!["Honoré","Annulé","Supprimé"].includes(a.status)&&!alarmedIds.has(a.id);
+ });
+
+ if(due){
+  activeAlarm=due;
+  alarmedIds.add(due.id);
+
+  $("reminderBanner").classList.add("show");
+  $("reminderText").textContent=appointmentName(due)+" · "+fmtDate(dateValue(due));
+
+  $("alarmDetails").innerHTML=`<strong>${esc(appointmentName(due))}</strong><br>${esc(due.contact||"")}<br>${esc(fmtDate(dateValue(due)))}`;
+
+  $("alarmOverlay").classList.add("show");
+ }
+
  if(activeAlarm&&$("alarmOverlay").classList.contains("show"))beep();
 }
+
 setInterval(checkAlarms,3000);
-$("showAlarm").onclick=()=>{if(activeAlarm)$("alarmOverlay").classList.add("show")};
-$("completeBtn").onclick=async()=>{if(activeAlarm)await updateDoc(doc(db,"appointments",activeAlarm.id),{status:"Honoré"});activeAlarm=null;$("alarmOverlay").classList.remove("show");$("reminderBanner").classList.remove("show")};
-$("postponeBtn").onclick=async()=>{
- if(!activeAlarm)return;const d=dateValue(activeAlarm)||new Date();d.setMinutes(d.getMinutes()+10);
- try{await updateDoc(doc(db,"appointments",activeAlarm.id),{dateTime:d.toISOString(),status:"Reporté"});activeAlarm=null;$("alarmOverlay").classList.remove("show");$("reminderBanner").classList.remove("show")}
- catch(e){alert("Impossible de reporter ce rendez-vous.")}
+
+$("showAlarm").onclick=()=>{
+ if(activeAlarm)$("alarmOverlay").classList.add("show");
 };
-$("closeAlarmBtn").onclick=()=>{$("alarmOverlay").classList.remove("show");activeAlarm=null};
+
+$("completeBtn").onclick=async()=>{
+ if(activeAlarm){
+  await updateDoc(doc(db,"appointments",activeAlarm.id),{status:"Honoré"});
+ }
+
+ activeAlarm=null;
+ $("alarmOverlay").classList.remove("show");
+ $("reminderBanner").classList.remove("show");
+};
+
+$("postponeBtn").onclick=async()=>{
+ if(!activeAlarm)return;
+
+ const d=dateValue(activeAlarm)||new Date();
+ d.setMinutes(d.getMinutes()+10);
+
+ try{
+  await updateDoc(doc(db,"appointments",activeAlarm.id),{
+   dateTime:d.toISOString(),
+   status:"Reporté"
+  });
+
+  activeAlarm=null;
+  $("alarmOverlay").classList.remove("show");
+  $("reminderBanner").classList.remove("show");
+
+ }catch(e){
+  alert("Impossible de reporter ce rendez-vous.");
+ }
+};
+
+$("closeAlarmBtn").onclick=()=>{
+ $("alarmOverlay").classList.remove("show");
+ activeAlarm=null;
+};
+
 </script>
 </body>
 </html>
