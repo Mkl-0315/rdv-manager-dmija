@@ -369,6 +369,11 @@ const firebaseConfig={
 };
 
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
+ const ADMIN_EMAIL = "mickaelnjaka@gmail.com";
+
+function isAdmin(){
+ return currentUser?.email?.toLowerCase() === ADMIN_EMAIL;
+}
 
 let currentUser=null,clients=[],appointments=[],activeAlarm=null,soundEnabled=false,audioContext=null;
 let alarmedIds=new Set(),agendaStatusFilter="all",clientStatusFilter="all";
