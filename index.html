@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDV Manager DMija</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#253047}
+header{background:#17365d;color:white;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#dce8f5}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #0000000d}
+h2{font-size:19px;margin-top:0}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 13px;border:1px solid #ccd3df;border-radius:6px;font-size:14px}
+textarea{min-height:75px}
+button{border:0;border-radius:6px;padding:11px 16px;background:#1769aa;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#64748b}
+button.danger{background:#b42318}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.item{border:1px solid #e0e5ed;padding:13px;border-radius:8px;margin:10px 0}
+.item strong{color:#17365d}
+.small{font-size:13px;color:#657184}
+.hidden{display:none!important}
+#message{padding:10px;border-radius:6px;margin-bottom:12px}
+#error{color:#b42318}
+#alarm{background:#fff0ed;border:2px solid #d92d20}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>RDV Manager DMija</h1>
+<p>Gestion partagée des clients et rendez-vous</p>
+</header>
+
+<main>
+<section id="login" class="card">
+<h2>Connexion</h2>
+<p class="small">Connectez-vous avec votre compte autorisé.</p>
+<label>Adresse e-mail</label>
+<input id="email" type="email" placeholder="Votre adresse e-mail">
+<label>Mot de passe</label>
+<input id="password" type="password" placeholder="Votre mot de passe">
+<button id="loginBtn">Se connecter</button>
+<p id="error"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<div class="grid">
+<div>
+<strong id="userEmail"></strong>
+<p class="small">Espace partagé DMija</p>
+</div>
+<div style="text-align:right">
+<button class="secondary" id="soundBtn">Activer le son</button>
+<button class="danger" id="logoutBtn">Déconnexion</button>
+</div>
+</div>
+</div>
+
+<div id="alarm" class="card hidden">
+<h2>ALERTE RENDEZ-VOUS</h2>
+<p id="alarmText"></p>
+<button id="doneBtn">RDV HONORÉ</button>
+<button id="postponeBtn" class="secondary">REPORTER DE 10 MIN</button>
+</div>
+
+<div class="card">
+<h2>Ajouter une fiche client</h2>
+<div class="grid">
+<div><label>Nom</label><input id="nom" placeholder="Nom"></div>
+<div><label>Prénom</label><input id="prenom" placeholder="Prénom"></div>
+<div><label>Adresse</label><input id="adresse" placeholder="Adresse"></div>
+<div><label>Contact</label><input id="contact" placeholder="Téléphone"></div>
+<div><label>Adresse e-mail</label><input id="clientEmail" type="email" placeholder="E-mail du client"></div>
+<div><label>Type de chauffage</label><input id="chauffage" placeholder="Type de chauffage"></div>
+<div><label>RFR IMPOT</label><input id="rfr" placeholder="RFR IMPOT"></div>
+<div><label>Superficie</label><input id="superficie" placeholder="Superficie"></div>
+</div>
+<label>Commentaire agent</label>
+<textarea id="commentaire" placeholder="Observations..."></textarea>
+<button id="addClientBtn">Enregistrer le client</button>
+</div>
+
+<div class="card">
+<h2>Programmer un rendez-vous</h2>
+<label>Client</label>
+<select id="clientSelect"><option value="">Sélectionner un client</option></select>
+<label>Date et heure du rendez-vous</label>
+<input id="dateTime" type="datetime-local">
+<button id="addAppointmentBtn">Programmer le rendez-vous</button>
+</div>
+
+<div class="card">
+<h2>Rendez-vous programmés</h2>
+<div id="appointments"><p class="small">Chargement...</p></div>
+</div>
+
+<div class="card">
+<h2>Fiches clients</h2>
+<input id="clientSearch" placeholder="Rechercher un client...">
+<div id="clients"><p class="small">Chargement...</p></div>
+</div>
+</section>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,onSnapshot,query,orderBy,updateDoc,doc,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBMQt6yhmR3ueOBu4tD1CBL2rpA8SaH9Sk",
+ authDomain:"rdv-manager-dmija.firebaseapp.com",
+ projectId:"rdv-manager-dmija",
+ storageBucket:"rdv-manager-dmija.firebasestorage.app",
+ messagingSenderId:"332375983877",
+ appId:"1:332375983877:web:fcfcce85caffaf8721596c"
+};
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
+
+const $=id=>document.getElementById(id);
+let currentUser=null,clientsData=[],appointmentsData=[];
+let stopClients=null,stopAppointments=null;
+let activeAlarm=null,audioContext=null,soundEnabled=false,alarmTimer=null;
+
+$("loginBtn").onclick=async()=>{
+ $("error").textContent="";
+ try{
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){
+  $("error").textContent="Connexion impossible. Vérifiez votre e-mail et votre mot de passe.";
+ }
+};
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ $("login").classList.toggle("hidden",!!user);
+ $("app").classList.toggle("hidden",!user);
+ if(user){
+  $("userEmail").textContent=user.email;
+  startData();
+ }else{
+  stopData();
+ }
+});
+
+function stopData(){
+ if(stopClients)stopClients();
+ if(stopAppointments)stopAppointments();
+ stopClients=null;stopAppointments=null;
+}
+
+function startData(){
+ stopData();
+ stopClients=onSnapshot(collection(db,"clients"),snap=>{
+  clientsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderClients();renderClientSelect();
+ },showError);
+
+ stopAppointments=onSnapshot(
+  query(collection(db,"appointments"),orderBy("dateTime")),
+  snap=>{
+   appointmentsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderAppointments();checkAlarm();
+  },showError
+ );
+}
+
+function showError(e){
+ console.error(e);
+ alert("Une erreur est survenue. Vérifiez les règles Firestore et votre connexion.");
+}
+
+$("addClientBtn").onclick=async()=>{
+ const data={
+  nom:$("nom").value.trim(),
+  prenom:$("prenom").value.trim(),
+  adresse:$("adresse").value.trim(),
+  contact:$("contact").value.trim(),
+  email:$("clientEmail").value.trim(),
+  chauffage:$("chauffage").value.trim(),
+  rfr:$("rfr").value.trim(),
+  superficie:$("superficie").value.trim(),
+  commentaire:$("commentaire").value.trim(),
+  createdAt:serverTimestamp()
+ };
+ if(!data.nom&&!data.prenom){alert("Indiquez au moins le nom ou le prénom.");return;}
+ try{
+  await addDoc(collection(db,"clients"),data);
+  ["nom","prenom","adresse","contact","clientEmail","chauffage","rfr","superficie","commentaire"].forEach(id=>$(id).value="");
+  alert("Fiche client enregistrée.");
+ }catch(e){showError(e);}
+};
+
+function renderClientSelect(){
+ const select=$("clientSelect");
+ const previous=select.value;
+ select.innerHTML='<option value="">Sélectionner un client</option>';
+ clientsData.forEach(c=>{
+  const option=document.createElement("option");
+  option.value=c.id;
+  option.textContent=[c.nom,c.prenom].filter(Boolean).join(" ");
+  select.appendChild(option);
+ });
+ if(clientsData.some(c=>c.id===previous))select.value=previous;
+}
+
+$("addAppointmentBtn").onclick=async()=>{
+ const client=clientsData.find(c=>c.id===$("clientSelect").value);
+ const dateTime=$("dateTime").value;
+ if(!client){alert("Sélectionnez un client.");return;}
+ if(!dateTime){alert("Indiquez la date et l'heure.");return;}
+ if(new Date(dateTime).getTime()<=Date.now()){alert("Choisissez une date future.");return;}
+ try{
+  await addDoc(collection(db,"appointments"),{
+   clientId:client.id,
+   clientName:[client.nom,client.prenom].filter(Boolean).join(" "),
+   dateTime,
+   status:"EN ATTENTE",
+   createdAt:serverTimestamp()
+  });
+  $("dateTime").value="";
+  alert("Rendez-vous programmé.");
+ }catch(e){showError(e);}
+};
+
+function renderClients(){
+ const search=$("clientSearch").value.toLowerCase();
+ const target=$("clients");
+ target.innerHTML="";
+ const filtered=clientsData.filter(c=>
+  [c.nom,c.prenom,c.contact,c.adresse].join(" ").toLowerCase().includes(search)
+ );
+ if(!filtered.length){target.innerHTML='<p class="small">Aucun client trouvé.</p>';return;}
+ filtered.forEach(c=>{
+  const el=document.createElement("div");el.className="item";
+  const title=document.createElement("strong");
+  title.textContent=[c.nom,c.prenom].filter(Boolean).join(" ");
+  el.appendChild(title);
+  const details=document.createElement("p");
+  details.className="small";
+  details.textContent=[
+   "Adresse : "+(c.adresse||"—"),
+   "Contact : "+(c.contact||"—"),
+   "E-mail : "+(c.email||"—"),
+   "Chauffage : "+(c.chauffage||"—"),
+   "RFR : "+(c.rfr||"—"),
+   "Superficie : "+(c.superficie||"—"),
+   "Commentaire : "+(c.commentaire||"—")
+  ].join(" | ");
+  el.appendChild(details);
+  target.appendChild(el);
+ });
+}
+$("clientSearch").oninput=renderClients;
+
+function renderAppointments(){
+ const target=$("appointments");
+ target.innerHTML="";
+ const list=appointmentsData.filter(a=>a.status!=="RDV HONORÉ");
+ if(!list.length){target.innerHTML='<p class="small">Aucun rendez-vous en attente.</p>';return;}
+ list.forEach(a=>{
+  const el=document.createElement("div");el.className="item";
+  const title=document.createElement("strong");
+  title.textContent=a.clientName||"Client";
+  const details=document.createElement("p");
+  details.className="small";
+  details.textContent=new Date(a.dateTime).toLocaleString("fr-FR")+" — "+a.status;
+  const button=document.createElement("button");
+  button.className="secondary";
+  button.textContent="Ouvrir la fiche";
+  button.onclick=()=>{
+   const c=clientsData.find(x=>x.id===a.clientId);
+   if(c){
+    $("clientSearch").value=[c.nom,c.prenom].filter(Boolean).join(" ");
+    renderClients();
+    $("clients").scrollIntoView({behavior:"smooth"});
+   }
+  };
+  el.append(title,details,button);
+  target.appendChild(el);
+ });
+}
+
+$("soundBtn").onclick=async()=>{
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio){alert("Son non disponible sur ce navigateur.");return;}
+  audioContext=new Audio();
+  await audioContext.resume();
+  soundEnabled=true;
+  $("soundBtn").textContent="Son activé";
+  beep();
+ }catch(e){alert("Impossible d'activer le son.");}
+};
+
+function beep(){
+ if(!soundEnabled||!audioContext)return;
+ const oscillator=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ oscillator.frequency.value=880;
+ gain.gain.value=.12;
+ oscillator.connect(gain);
+ gain.connect(audioContext.destination);
+ oscillator.start();
+ oscillator.stop(audioContext.currentTime+.35);
+}
+
+function checkAlarm(){
+ const now=Date.now();
+ const due=appointmentsData.find(a=>
+  a.status==="EN ATTENTE"&&new Date(a.dateTime).getTime()<=now
+ );
+ if(due){
+  if(activeAlarm!==due.id){
+   activeAlarm=due.id;
+   $("alarm").classList.remove("hidden");
+   $("alarmText").textContent="Rendez-vous avec "+(due.clientName||"le client")+".";
+  }
+  if(soundEnabled&&!alarmTimer){
+   beep();
+   alarmTimer=setInterval(beep,1800);
+  }
+ }else if(!due){
+  activeAlarm=null;
+  $("alarm").classList.add("hidden");
+  if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}
+ }
+}
+
+$("doneBtn").onclick=async()=>{
+ const id=activeAlarm;
+ if(!id)return;
+ try{
+  await updateDoc(doc(db,"appointments",id),{status:"RDV HONORÉ"});
+  activeAlarm=null;
+  $("alarm").classList.add("hidden");
+  if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}
+ }catch(e){showError(e);}
+};
+
+$("postponeBtn").onclick=async()=>{
+ const id=activeAlarm;
+ const appointment=appointmentsData.find(a=>a.id===id);
+ if(!appointment)return;
+ try{
+  const newDate=new Date(new Date(appointment.dateTime).getTime()+10*60000);
+  const local=new Date(newDate.getTime()-newDate.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  await updateDoc(doc(db,"appointments",id),{dateTime:local});
+  activeAlarm=null;
+  $("alarm").classList.add("hidden");
+  if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}
+ }catch(e){showError(e);}
+};
+
+setInterval(checkAlarm,1000);
+</script>
+</body>
+</html>
