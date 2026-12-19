@@ -40,10 +40,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .dashboard-month input{border:1px solid #dfe6ef;border-radius:8px;padding:10px;background:white;color:var(--text)}
 .dashboard-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:15px 0}
 .kpi-card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;border-top:4px solid var(--blue)}
-.kpi-card.production{border-top-color:#3978d6}
-.kpi-card.ok{border-top-color:#22a06b}
-.kpi-card.ko{border-top-color:#dc5656}
-.kpi-card.tax{border-top-color:#8b69c7}
+.kpi-card.production{background:#e8f1ff;border:1px solid #c9dcfb;border-top:4px solid #3978d6}
+.kpi-card.ok{background:#e5f7ed;border:1px solid #bce8ce;border-top:4px solid #22a06b}
+.kpi-card.ko{background:#ffeded;border:1px solid #f5caca;border-top:4px solid #dc5656}
+.kpi-card.tax{background:#f2ebff;border:1px solid #ddccfa;border-top:4px solid #8b69c7}
 .kpi-label{font-size:13px;color:#65738a;font-weight:700}
 .kpi-number{font-size:30px;font-weight:800;color:var(--navy);margin-top:12px}
 .kpi-percent{font-size:12px;font-weight:700;margin-top:6px;color:#65738a}
@@ -70,6 +70,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .btn-primary{background:var(--blue);color:white}.btn-light{background:#edf2f8;color:#42536b}
 .btn-success{background:#e5f6ef;color:#16865f}.btn-danger{background:#fff0f0;color:#c44b52}
 .btn-small{padding:7px 10px;font-size:11px}
+.trash-btn{width:34px;height:30px;padding:4px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
 .field label{font-size:12px;font-weight:700;color:#536176}
@@ -188,40 +189,20 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 
 <section class="page active" id="page-dashboard">
 <div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
-
 <div class="dashboard-month">
 <label for="dashboardMonth">Période du tableau de bord</label>
 <input type="month" id="dashboardMonth">
 </div>
-
 <div class="dashboard-kpis">
-<div class="kpi-card production">
-<div class="kpi-label">Production totale</div>
-<div class="kpi-number" id="kpiProduction">0</div>
-<div class="kpi-percent">100 % de la production</div>
+<div class="kpi-card production"><div class="kpi-label">Production totale</div><div class="kpi-number" id="kpiProduction">0</div><div class="kpi-percent">100 % de la production</div></div>
+<div class="kpi-card ok"><div class="kpi-label">RDV OK</div><div class="kpi-number" id="kpiOK">0</div><div class="kpi-percent" id="kpiOKPercent">0 % de la production</div></div>
+<div class="kpi-card ko"><div class="kpi-label">RDV KO</div><div class="kpi-number" id="kpiKO">0</div><div class="kpi-percent" id="kpiKOPercent">0 % de la production</div></div>
+<div class="kpi-card tax"><div class="kpi-label">Avis d'impôt reçus</div><div class="kpi-number" id="kpiTax">0</div><div class="kpi-percent" id="kpiTaxPercent">0 % de la production</div></div>
 </div>
-<div class="kpi-card ok">
-<div class="kpi-label">RDV OK</div>
-<div class="kpi-number" id="kpiOK">0</div>
-<div class="kpi-percent" id="kpiOKPercent">0 % de la production</div>
-</div>
-<div class="kpi-card ko">
-<div class="kpi-label">RDV KO</div>
-<div class="kpi-number" id="kpiKO">0</div>
-<div class="kpi-percent" id="kpiKOPercent">0 % de la production</div>
-</div>
-<div class="kpi-card tax">
-<div class="kpi-label">Avis d'impôt reçus</div>
-<div class="kpi-number" id="kpiTax">0</div>
-<div class="kpi-percent" id="kpiTaxPercent">0 % de la production</div>
-</div>
-</div>
-
 <div class="kpi-card today">
 <div><div class="today-label">RDV créés aujourd'hui</div><div class="stat-note">Compteur journalier — renouvelé automatiquement chaque jour</div></div>
 <div class="today-number" id="createdToday">0</div>
 </div>
-
 <div class="month-chart">
 <div class="month-chart-head"><h3>Évolution mensuelle des rendez-vous</h3><span id="monthChartLabel" class="stat-note"></span></div>
 <div class="chart-legend">
@@ -232,7 +213,6 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 </div>
 <div id="monthlyChart"></div>
 </div>
-
 <div class="dashboard-grid">
 <div class="panel"><div class="panel-head"><h3>Prochains rendez-vous</h3><button class="btn btn-light btn-small" onclick="showPage('agenda')">Voir l'agenda</button></div><div id="dashboardAppointments"></div></div>
 <div class="panel"><div class="panel-head"><h3>Actions rapides</h3></div><div class="quick-actions"><button class="btn btn-primary" onclick="showPage('add')">＋ Ajouter un RDV</button><button class="btn btn-light" onclick="showPage('clients')">Voir les clients</button></div><p class="notice">Les données sont partagées entre les utilisateurs autorisés.</p></div>
@@ -280,6 +260,13 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <span class="legend-item"><span class="legend-color" style="background:#fee2e2"></span> Rouge : RDV KO</span>
 <span class="legend-item"><span class="legend-color" style="background:#dbeafe"></span> Bleu : NRP</span>
 <span class="legend-item"><span class="legend-color" style="background:#fff"></span> Blanc : Pas encore rappelé</span>
+</div>
+<div class="filter-bar" id="clientFilters">
+<button class="filter-btn active" data-filter="all">Tous</button>
+<button class="filter-btn f-ok" data-filter="OK">Vert : OK</button>
+<button class="filter-btn f-ko" data-filter="KO">Rouge : KO</button>
+<button class="filter-btn f-nrp" data-filter="NRP">Bleu : NRP</button>
+<button class="filter-btn f-pending" data-filter="À rappeler">Blanc : Pas encore rappelé</button>
 </div>
 <div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Date de création</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
 </div>
@@ -358,7 +345,7 @@ const firebaseConfig={
 };
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
 let currentUser=null,clients=[],appointments=[],activeAlarm=null,soundEnabled=false,audioContext=null;
-let alarmedIds=new Set(),agendaStatusFilter="all";
+let alarmedIds=new Set(),agendaStatusFilter="all",clientStatusFilter="all";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fullName=c=>`${c.prenom||""} ${c.nom||""}`.trim()||c.name||"Client";
@@ -513,7 +500,11 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
 
 function renderClients(){
  const q=($("clientSearch").value||"").toLowerCase();
- const rows=activeClients().filter(c=>`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q));
+ const rows=activeClients().filter(c=>{
+  const matchesSearch=`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q);
+  const matchesFilter=clientStatusFilter==="all"||expertStatus(c)===clientStatusFilter;
+  return matchesSearch&&matchesFilter;
+ });
  $("clientsTable").innerHTML=rows.length?rows.map(c=>{
   const s=expertStatus(c);
   return `<tr class="${expertRowClass(c)}">
@@ -527,10 +518,11 @@ function renderClients(){
     <option value="KO" ${s==="KO"?"selected":""}>KO</option>
     <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
    </select></td>
-   <td><div class="quick-actions"><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button><button class="btn btn-danger btn-small" onclick="deleteClient('${c.id}')">Supprimer</button></div></td>
+   <td><div class="quick-actions"><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button><button class="btn btn-danger btn-small trash-btn" title="Archiver cette fiche client" aria-label="Archiver cette fiche client" onclick="deleteClient('${c.id}')">🗑</button></div></td>
   </tr>`;
- }).join(""):`<tr><td colspan="7" class="empty">Aucun client trouvé.</td></tr>`;
+ }).join(""):`<tr><td colspan="7" class="empty">Aucun client trouvé pour ce filtre.</td></tr>`;
 }
+
 window.updateExpertStatus=async(id,value)=>{
  if(!["À rappeler","OK","KO","NRP"].includes(value))return;
  try{await updateDoc(doc(db,"clients",id),{expertStatus:value,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid})}
@@ -583,6 +575,16 @@ function renderCreationPeriod(){
 $("applyCreationFilter").onclick=renderCreationPeriod;
 $("resetCreationFilter").onclick=()=>{$("creationStart").value="";$("creationEnd").value="";renderCreationPeriod()};
 $("clientSearch").oninput=renderClients;$("agendaSearch").oninput=renderAgenda;
+
+$("clientFilters").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-filter]");
+ if(!btn)return;
+ clientStatusFilter=btn.dataset.filter;
+ document.querySelectorAll("#clientFilters .filter-btn").forEach(b=>{
+  b.classList.toggle("active",b===btn);
+ });
+ renderClients();
+});
 
 window.closeModal=()=>{$("modalOverlay").classList.remove("show")};
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalOverlay").classList.add("show")};
