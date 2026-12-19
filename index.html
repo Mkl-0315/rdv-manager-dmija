@@ -6,92 +6,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RDV Manager DMija</title>
 <style>
-:root{--navy:#14243d;--blue:#3978d6;--bg:#f3f6fb;--white:#fff;--text:#243247;--muted:#8290a5;--border:#e7ecf3;--green:#19a477;--orange:#e99a35;--red:#dc5b62}
+:root{--navy:#14243d;--blue:#3978d6;--bg:#f3f6fb;--text:#243247;--muted:#8290a5;--border:#e7ecf3}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
 #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#14243d,#315780)}
 .login-card{background:white;width:100%;max-width:410px;padding:36px;border-radius:18px}
-.login-card h2{color:var(--navy)}
-.login-card p{color:var(--muted)}
+.login-card h2{color:var(--navy)}.login-card p{color:var(--muted)}
 #app{display:none;min-height:100vh}
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;z-index:5}
 .brand{padding:0 12px 28px;border-bottom:1px solid #ffffff20}
-.brand-name{font-size:20px;font-weight:800}
-.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
+.brand-name{font-size:20px;font-weight:800}.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
 .menu-label{font-size:10px;color:#8296b1;font-weight:bold;letter-spacing:1.5px;padding:25px 12px 10px}
 .nav-btn{width:100%;border:0;background:transparent;color:#c2cede;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;font-size:14px}
 .nav-btn:hover,.nav-btn.active{background:#ffffff18;color:white}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 10px 0;color:#a9bad0;font-size:12px}
 .main{margin-left:250px;min-height:100vh}
 .topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
-.page-title{font-size:20px;font-weight:750}
-.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.page-title{font-size:20px;font-weight:750}.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188}
 .avatar{width:36px;height:36px;border-radius:50%;background:#e8effa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
 .content{padding:30px 34px;max-width:1500px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-.welcome{margin-bottom:25px}
-.welcome h2{margin:0 0 7px;font-size:22px}
-.welcome p{margin:0;color:var(--muted);font-size:14px}
+.page{display:none}.page.active{display:block}
+.welcome{margin-bottom:25px}.welcome h2{margin:0 0 7px;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:14px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:22px 0}
 .stat-card,.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
 .stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
-.stat-icon{width:38px;height:38px;border-radius:10px;background:#edf3fd;display:grid;place-items:center}
 .stat-number{font-size:29px;font-weight:800;margin-top:14px;color:var(--navy)}
 .stat-note{font-size:11px;color:var(--muted);margin-top:5px}
 .dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .panel-head h3{font-size:15px;margin:0}
-.panel-head span{font-size:12px;color:var(--muted)}
 .btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:650}
-.btn-primary{background:var(--blue);color:white}
-.btn-light{background:#edf2f8;color:#42536b}
-.btn-success{background:#e5f6ef;color:#16865f}
-.btn-danger{background:#fff0f0;color:#c44b52}
+.btn-primary{background:var(--blue);color:white}.btn-light{background:#edf2f8;color:#42536b}
+.btn-success{background:#e5f6ef;color:#16865f}.btn-danger{background:#fff0f0;color:#c44b52}
 .btn-small{padding:7px 10px;font-size:11px}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
 .field label{font-size:12px;font-weight:700;color:#536176}
 .field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:11px 12px;background:white;color:var(--text);outline:none}
 .field textarea{min-height:85px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
 .form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.heat-dropdown{border:1px solid #dfe6ef;border-radius:8px;background:white;position:relative}
+.heat-dropdown summary{padding:12px;cursor:pointer;font-size:13px;color:#536176;list-style:none}
+.heat-dropdown summary::-webkit-details-marker{display:none}
+.heat-options{padding:8px 12px 12px;border-top:1px solid var(--border);display:grid;gap:10px}
+.heat-options label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:normal;color:var(--text);cursor:pointer}
+.heat-options input{width:auto}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:700px}
 th{text-align:left;font-size:11px;text-transform:uppercase;color:#8794a7;background:#f8fafd;padding:12px}
 td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#edf2f8;color:#66758b}
-.status.À\ venir,.status.En\ attente,.status.Mail\ envoyé{background:#fff4e5;color:#b97820}
-.status.Honoré,.status.Reçu,.status.Confirmé{background:#e5f6ef;color:#16865f}
-.status.Reporté{background:#edf3fd;color:#3978d6}
-.status.Annulé,.status.Supprimé{background:#fff0f0;color:#c44b52}
-
-/* Couleurs des lignes selon le résultat du rappel expert */
-.client-row-ok{background:#dcfce7}
-.client-row-ko{background:#fee2e2}
-.client-row-nrp{background:#dbeafe}
-.client-row-pending{background:#ffffff}
-.client-row-ok:hover{background:#bbf7d0}
-.client-row-ko:hover{background:#fecaca}
-.client-row-nrp:hover{background:#bfdbfe}
-.client-row-pending:hover{background:#f8fafc}
-.expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
-.expert-status-select.status-ok{background:#dcfce7;color:#166534;border-color:#86efac}
-.expert-status-select.status-ko{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
-.expert-status-select.status-nrp{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
-.expert-status-select.status-pending{background:white;color:#475569}
-.expert-saving{font-size:10px;color:#3978d6;margin-top:4px}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 17px;font-size:11px;color:#536176}
-.legend-item{display:flex;align-items:center;gap:6px}
-.legend-color{width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
 .search{max-width:300px;width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
 .empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
 .quick-actions{display:flex;gap:10px;flex-wrap:wrap}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+.client-row-ok{background:#dcfce7}.client-row-ko{background:#fee2e2}
+.client-row-nrp{background:#dbeafe}.client-row-pending{background:#fff}
+.client-row-ok:hover{background:#bbf7d0}.client-row-ko:hover{background:#fecaca}
+.client-row-nrp:hover{background:#bfdbfe}.client-row-pending:hover{background:#f8fafc}
+.expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
+.status-ok{background:#dcfce7;color:#166534;border-color:#86efac}
+.status-ko{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.status-nrp{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.status-pending{background:white;color:#475569}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 17px;font-size:11px;color:#536176}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-color{width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
 .reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}
 .reminder-banner.show{display:flex}
 .alarm-overlay,.modal-overlay{display:none;position:fixed;inset:0;background:#101b2dcc;z-index:20;align-items:center;justify-content:center;padding:18px}
@@ -105,8 +88,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .detail-item{background:#f7f9fc;border-radius:9px;padding:12px}
 .detail-item small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:6px}
 .detail-item strong{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.detail-section{margin:22px 0}
-.detail-section h3{font-size:14px;margin-bottom:12px;color:var(--navy)}
+.detail-section{margin:22px 0}.detail-section h3{font-size:14px;margin-bottom:12px;color:var(--navy)}
 .modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 .chart-bars{display:flex;align-items:end;gap:12px;height:150px;padding:15px 5px 0}
 .bar-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
@@ -119,124 +101,134 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 <body>
 
 <div id="loginScreen">
-  <div class="login-card">
-    <h2>RDV Manager DMija</h2><p>Connectez-vous à votre espace de gestion.</p>
-    <form id="loginForm">
-      <div class="field"><label>Adresse e-mail</label><input id="loginEmail" type="email" required></div>
-      <div class="field" style="margin-top:15px"><label>Mot de passe</label><input id="loginPassword" type="password" required></div>
-      <button class="btn btn-primary" style="width:100%;margin-top:22px">Se connecter</button>
-      <div id="loginMessage" class="notice"></div>
-    </form>
-  </div>
+<div class="login-card">
+<h2>RDV Manager DMija</h2><p>Connectez-vous à votre espace de gestion.</p>
+<form id="loginForm">
+<div class="field"><label>Adresse e-mail</label><input id="loginEmail" type="email" required></div>
+<div class="field" style="margin-top:15px"><label>Mot de passe</label><input id="loginPassword" type="password" required></div>
+<button class="btn btn-primary" style="width:100%;margin-top:22px">Se connecter</button>
+<div id="loginMessage" class="notice"></div>
+</form>
+</div>
 </div>
 
 <div id="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-name">RDV Manager</div><div class="brand-sub">DMIJA · GESTION CLIENTS</div></div>
-  <div class="menu-label">MENU PRINCIPAL</div>
-  <button class="nav-btn active" data-page="dashboard">▦　Tableau de bord</button>
-  <button class="nav-btn" data-page="add">＋　Ajouter RDV</button>
-  <button class="nav-btn" data-page="clients">♙　Fiches clients</button>
-  <button class="nav-btn" data-page="agenda">▣　Agenda des RDV</button>
-  <button class="nav-btn" data-page="history">◷　Historique RDV</button>
-  <div class="menu-label">SUIVI</div>
-  <button class="nav-btn" data-page="stats">▥　Statistiques</button>
-  <button class="nav-btn" data-page="settings">⚙　Paramètres</button>
-  <div class="sidebar-bottom">RDV Manager DMija<br>Version 3.1 · Espace partagé
-    <button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
-  </div>
+<div class="brand"><div class="brand-name">RDV Manager</div><div class="brand-sub">DMIJA · GESTION CLIENTS</div></div>
+<div class="menu-label">MENU PRINCIPAL</div>
+<button class="nav-btn active" data-page="dashboard">▦　Tableau de bord</button>
+<button class="nav-btn" data-page="add">＋　Ajouter RDV</button>
+<button class="nav-btn" data-page="clients">♙　Fiches clients</button>
+<button class="nav-btn" data-page="agenda">▣　Agenda des RDV</button>
+<button class="nav-btn" data-page="history">◷　Historique RDV</button>
+<div class="menu-label">SUIVI</div>
+<button class="nav-btn" data-page="stats">▥　Statistiques</button>
+<button class="nav-btn" data-page="settings">⚙　Paramètres</button>
+<div class="sidebar-bottom">RDV Manager DMija<br>Version 3.2 · Espace partagé
+<button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
+</div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:13px"><button class="mobile-menu" id="mobileMenu">☰</button><div><div class="page-title" id="pageTitle">Tableau de bord</div><div class="top-sub">Espace de gestion des clients et rendez-vous</div></div></div>
-  <div class="user-area"><div class="avatar">DM</div><span id="userEmail">Utilisateur</span></div>
+<div style="display:flex;align-items:center;gap:13px"><button class="mobile-menu" id="mobileMenu">☰</button><div><div class="page-title" id="pageTitle">Tableau de bord</div><div class="top-sub">Espace de gestion des clients et rendez-vous</div></div></div>
+<div class="user-area"><div class="avatar">DM</div><span id="userEmail">Utilisateur</span></div>
 </header>
+
 <div class="content">
 <div class="reminder-banner" id="reminderBanner"><div><strong>🔔 Rendez-vous à rappeler</strong><div id="reminderText" style="font-size:12px;margin-top:5px"></div></div><button class="btn btn-primary btn-small" id="showAlarm">Voir le rappel</button></div>
 
 <section class="page active" id="page-dashboard">
-  <div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
-  <div class="stats-grid">
-    <div class="stat-card"><div class="stat-top">Total clients <span>♙</span></div><div class="stat-number" id="totalClients">0</div><div class="stat-note">Fiches actives</div></div>
-    <div class="stat-card"><div class="stat-top">RDV à venir <span>▣</span></div><div class="stat-number" id="upcomingCount">0</div><div class="stat-note">Rendez-vous programmés</div></div>
-    <div class="stat-card"><div class="stat-top">RDV honorés <span>✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-note">Rendez-vous réalisés</div></div>
-    <div class="stat-card"><div class="stat-top">RDV reportés <span>◷</span></div><div class="stat-number" id="postponedCount">0</div><div class="stat-note">Rendez-vous reprogrammés</div></div>
-  </div>
-  <div class="dashboard-grid">
-    <div class="panel"><div class="panel-head"><h3>Prochains rendez-vous</h3><button class="btn btn-light btn-small" onclick="showPage('agenda')">Voir l'agenda</button></div><div id="dashboardAppointments"></div></div>
-    <div class="panel"><div class="panel-head"><h3>Actions rapides</h3></div><div class="quick-actions"><button class="btn btn-primary" onclick="showPage('add')">＋ Ajouter un RDV</button><button class="btn btn-light" onclick="showPage('clients')">Voir les clients</button></div><p class="notice">Les données sont partagées entre les utilisateurs autorisés.</p></div>
-  </div>
+<div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top">Total clients <span>♙</span></div><div class="stat-number" id="totalClients">0</div><div class="stat-note">Fiches actives</div></div>
+<div class="stat-card"><div class="stat-top">RDV à venir <span>▣</span></div><div class="stat-number" id="upcomingCount">0</div><div class="stat-note">Rendez-vous programmés</div></div>
+<div class="stat-card"><div class="stat-top">RDV honorés <span>✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-note">Rendez-vous réalisés</div></div>
+<div class="stat-card"><div class="stat-top">RDV reportés <span>◷</span></div><div class="stat-number" id="postponedCount">0</div><div class="stat-note">Rendez-vous reprogrammés</div></div>
+</div>
+<div class="dashboard-grid">
+<div class="panel"><div class="panel-head"><h3>Prochains rendez-vous</h3><button class="btn btn-light btn-small" onclick="showPage('agenda')">Voir l'agenda</button></div><div id="dashboardAppointments"></div></div>
+<div class="panel"><div class="panel-head"><h3>Actions rapides</h3></div><div class="quick-actions"><button class="btn btn-primary" onclick="showPage('add')">＋ Ajouter un RDV</button><button class="btn btn-light" onclick="showPage('clients')">Voir les clients</button></div><p class="notice">Les données sont partagées entre les utilisateurs autorisés.</p></div>
+</div>
 </section>
 
 <section class="page" id="page-add">
-  <div class="welcome"><h2>Ajouter un rendez-vous</h2><p>Créez une fiche client et programmez son rendez-vous.</p></div>
-  <div class="panel"><form id="appointmentForm">
-    <h3>Informations du client</h3>
-    <div class="form-grid">
-      <div class="field"><label>Nom *</label><input id="nom" required></div>
-      <div class="field"><label>Prénom *</label><input id="prenom" required></div>
-      <div class="field"><label>Contact téléphonique</label><input id="contact"></div>
-      <div class="field"><label>Adresse e-mail</label><input id="email" type="email"></div>
-      <div class="field full"><label>Adresse</label><input id="adresse"></div>
-      <div class="field"><label>Type de chauffage</label><input id="chauffage"></div>
-      <div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
-      <div class="field"><label>Superficie</label><input id="superficie"></div>
-      <div class="field"><label>Statut de l'avis d'impôt</label><select id="taxStatus"><option>En attente</option><option>Mail envoyé</option><option>Reçu</option></select></div>
-      <div class="field"><label>Résultat du rappel expert</label><select id="expertStatus"><option value="À rappeler">Pas encore rappelé</option><option value="OK">OK</option><option value="KO">KO</option><option value="NRP">NRP</option></select></div>
-      <div class="field"><label>Statut du rendez-vous</label><select id="statut"><option>À venir</option><option>Confirmé</option><option>En attente</option></select></div>
-      <div class="field"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
-      <div class="field full"><label>Commentaire agent</label><textarea id="commentaire"></textarea></div>
-      <div class="field full"><label>Note après rappel de l'expert</label><textarea id="expertNote" placeholder="Compte rendu du rappel, observations, prochaine action..."></textarea></div>
-    </div>
-    <div class="form-actions"><button class="btn btn-primary">Enregistrer le rendez-vous</button><button class="btn btn-light" type="reset">Effacer</button></div><div id="formMessage" class="notice"></div>
-  </form></div>
+<div class="welcome"><h2>Ajouter un rendez-vous</h2><p>Créez une fiche client et programmez son rendez-vous.</p></div>
+<div class="panel"><form id="appointmentForm">
+<h3>Informations du client</h3>
+<div class="form-grid">
+<div class="field"><label>Nom *</label><input id="nom" required></div>
+<div class="field"><label>Prénom *</label><input id="prenom" required></div>
+<div class="field"><label>Contact téléphonique</label><input id="contact"></div>
+<div class="field"><label>Adresse e-mail</label><input id="email" type="email"></div>
+<div class="field full"><label>Adresse</label><input id="adresse"></div>
+<div class="field full">
+<label>Type de chauffage — plusieurs choix possibles</label>
+<details class="heat-dropdown">
+<summary id="heatSummary">Choisir un ou plusieurs types de chauffage</summary>
+<div class="heat-options" id="heatOptions">
+<label><input type="checkbox" name="chauffage" value="FIOUL"> FIOUL</label>
+<label><input type="checkbox" name="chauffage" value="GAZ"> GAZ</label>
+<label><input type="checkbox" name="chauffage" value="CHAUDIÈRE À BOIS"> CHAUDIÈRE À BOIS</label>
+<label><input type="checkbox" name="chauffage" value="ÉLECTRICITÉ"> ÉLECTRICITÉ</label>
+</div>
+</details>
+</div>
+<div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
+<div class="field"><label>Superficie</label><input id="superficie"></div>
+<div class="field full"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
+<div class="field full"><label>Commentaire agent</label><textarea id="commentaire"></textarea></div>
+</div>
+<div class="form-actions"><button class="btn btn-primary">Enregistrer le rendez-vous</button><button class="btn btn-light" type="reset">Effacer</button></div>
+<div id="formMessage" class="notice"></div>
+</form></div>
 </section>
 
 <section class="page" id="page-clients">
-  <div class="welcome"><h2>Fiches clients</h2><p>Consultez et gérez les dossiers clients. La couleur de chaque ligne indique le résultat du rappel expert.</p></div>
-  <div class="panel">
-    <div class="panel-head"><h3>Liste des clients</h3><input class="search" id="clientSearch" placeholder="Rechercher un client..."></div>
-    <div class="legend">
-      <span class="legend-item"><span class="legend-color" style="background:#dcfce7"></span> Vert : RDV OK</span>
-      <span class="legend-item"><span class="legend-color" style="background:#fee2e2"></span> Rouge : RDV KO</span>
-      <span class="legend-item"><span class="legend-color" style="background:#dbeafe"></span> Bleu : NRP</span>
-      <span class="legend-item"><span class="legend-color" style="background:#fff"></span> Blanc : Pas encore rappelé</span>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
-  </div>
+<div class="welcome"><h2>Fiches clients</h2><p>Consultez et gérez les dossiers clients. La couleur de chaque ligne indique le résultat du rappel expert.</p></div>
+<div class="panel">
+<div class="panel-head"><h3>Liste des clients</h3><input class="search" id="clientSearch" placeholder="Rechercher un client..."></div>
+<div class="legend">
+<span class="legend-item"><span class="legend-color" style="background:#dcfce7"></span> Vert : RDV OK</span>
+<span class="legend-item"><span class="legend-color" style="background:#fee2e2"></span> Rouge : RDV KO</span>
+<span class="legend-item"><span class="legend-color" style="background:#dbeafe"></span> Bleu : NRP</span>
+<span class="legend-item"><span class="legend-color" style="background:#fff"></span> Blanc : Pas encore rappelé</span>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+</div>
 </section>
 
 <section class="page" id="page-agenda">
-  <div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez, modifiez ou supprimez vos rendez-vous.</p></div>
-  <div class="panel"><div class="panel-head"><h3>Rendez-vous programmés</h3><input class="search" id="agendaSearch" placeholder="Rechercher..."></div>
-  <div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="agendaTable"></tbody></table></div></div>
+<div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez, modifiez ou supprimez vos rendez-vous.</p></div>
+<div class="panel"><div class="panel-head"><h3>Rendez-vous programmés</h3><input class="search" id="agendaSearch" placeholder="Rechercher..."></div>
+<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="agendaTable"></tbody></table></div></div>
 </section>
 
 <section class="page" id="page-history">
-  <div class="welcome"><h2>Historique des rendez-vous</h2><p>Rendez-vous honorés, reportés, annulés ou archivés.</p></div>
-  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+<div class="welcome"><h2>Historique des rendez-vous</h2><p>Rendez-vous honorés, reportés, annulés ou archivés.</p></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
 </section>
 
 <section class="page" id="page-stats">
-  <div class="welcome"><h2>Statistiques</h2><p>Suivez l'évolution de vos rendez-vous.</p></div>
-  <div class="stats-grid">
-    <div class="stat-card"><div>Total RDV</div><div class="stat-number" id="statTotal">0</div></div>
-    <div class="stat-card"><div>Honorés</div><div class="stat-number" id="statDone">0</div></div>
-    <div class="stat-card"><div>En attente / à venir</div><div class="stat-number" id="statPending">0</div></div>
-    <div class="stat-card"><div>Reportés</div><div class="stat-number" id="statPostponed">0</div></div>
-  </div>
-  <div class="panel"><h3>Répartition des rendez-vous</h3><div id="statsChart" class="chart-bars"></div></div>
+<div class="welcome"><h2>Statistiques</h2><p>Suivez l'évolution de vos rendez-vous.</p></div>
+<div class="stats-grid">
+<div class="stat-card"><div>Total RDV</div><div class="stat-number" id="statTotal">0</div></div>
+<div class="stat-card"><div>Honorés</div><div class="stat-number" id="statDone">0</div></div>
+<div class="stat-card"><div>En attente / à venir</div><div class="stat-number" id="statPending">0</div></div>
+<div class="stat-card"><div>Reportés</div><div class="stat-number" id="statPostponed">0</div></div>
+</div>
+<div class="panel"><h3>Répartition des rendez-vous</h3><div id="statsChart" class="chart-bars"></div></div>
 </section>
 
 <section class="page" id="page-settings">
-  <div class="welcome"><h2>Paramètres</h2><p>Réglez les options de votre espace.</p></div>
-  <div class="panel"><h3>Rappels et alarmes</h3><p style="font-size:13px;color:#68778d;line-height:1.7">Le navigateur doit rester ouvert pour que les rappels fonctionnent.</p><button class="btn btn-primary" id="enableSound">Activer le son des alarmes</button><div id="soundStatus" class="notice">Le son n'est pas encore activé.</div><hr style="border:0;border-top:1px solid var(--border);margin:25px 0"><h3>Compte connecté</h3><p id="settingsEmail"></p></div>
+<div class="welcome"><h2>Paramètres</h2><p>Réglez les options de votre espace.</p></div>
+<div class="panel"><h3>Rappels et alarmes</h3><p style="font-size:13px;color:#68778d;line-height:1.7">Le navigateur doit rester ouvert pour que les rappels fonctionnent.</p><button class="btn btn-primary" id="enableSound">Activer le son des alarmes</button><div id="soundStatus" class="notice">Le son n'est pas encore activé.</div><hr style="border:0;border-top:1px solid var(--border);margin:25px 0"><h3>Compte connecté</h3><p id="settingsEmail"></p></div>
 </section>
-</div></main></div>
+</div>
+</main>
+</div>
 
 <div class="modal-overlay" id="modalOverlay"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Fiche client</h2><button class="close-modal" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
-
 <div class="alarm-overlay" id="alarmOverlay"><div class="alarm-box"><div style="font-size:42px">🔔</div><h2>Rappel de rendez-vous !</h2><p id="alarmDetails"></p><div class="modal-actions" style="justify-content:center"><button class="btn btn-success" id="completeBtn">RDV HONORÉ</button><button class="btn btn-primary" id="postponeBtn">REPORTER DE 10 MIN</button><button class="btn btn-light" id="closeAlarmBtn">Fermer</button></div></div></div>
 
 <script type="module">
@@ -267,6 +259,7 @@ const fmtDate=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleString("fr-FR",{date
 const activeClients=()=>clients.filter(c=>!c.archived);
 const activeAppointments=()=>appointments.filter(a=>a.status!=="Supprimé");
 const expertStatus=c=>c.expertStatus||"À rappeler";
+const heatingArray=c=>Array.isArray(c.chauffage)?c.chauffage:(c.chauffage?[c.chauffage]:[]);
 const expertRowClass=c=>({"OK":"client-row-ok","KO":"client-row-ko","NRP":"client-row-nrp","À rappeler":"client-row-pending"}[expertStatus(c)]||"client-row-pending");
 const expertSelectClass=s=>({"OK":"status-ok","KO":"status-ko","NRP":"status-nrp","À rappeler":"status-pending"}[s]||"status-pending");
 
@@ -297,55 +290,74 @@ function startListeners(){
  onSnapshot(collection(db,"appointments"),snap=>{appointments=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},err=>alert("Erreur de lecture des rendez-vous : "+err.message));
 }
 
+function selectedHeating(container){
+ return [...container.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
+}
+function updateHeatSummary(){
+ const chosen=selectedHeating($("heatOptions"));
+ $("heatSummary").textContent=chosen.length?chosen.join(" / "):"Choisir un ou plusieurs types de chauffage";
+}
+$("heatOptions").addEventListener("change",updateHeatSummary);
+
 $("appointmentForm").onsubmit=async e=>{
  e.preventDefault();const msg=$("formMessage");msg.textContent="Enregistrement en cours...";
- const c={nom:$("nom").value.trim(),prenom:$("prenom").value.trim(),contact:$("contact").value.trim(),email:$("email").value.trim(),adresse:$("adresse").value.trim(),chauffage:$("chauffage").value.trim(),rfr:$("rfr").value.trim(),superficie:$("superficie").value.trim(),commentaire:$("commentaire").value.trim(),taxStatus:$("taxStatus").value,expertStatus:$("expertStatus").value,expertNote:$("expertNote").value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.uid};
+ const c={
+  nom:$("nom").value.trim(),prenom:$("prenom").value.trim(),
+  contact:$("contact").value.trim(),email:$("email").value.trim(),
+  adresse:$("adresse").value.trim(),chauffage:selectedHeating($("heatOptions")),
+  rfr:$("rfr").value.trim(),superficie:$("superficie").value.trim(),
+  commentaire:$("commentaire").value.trim(),
+  taxStatus:"En attente",expertStatus:"À rappeler",expertNote:"",
+  createdAt:serverTimestamp(),createdBy:currentUser.uid
+ };
  try{
   const cr=await addDoc(collection(db,"clients"),c);
-  await addDoc(collection(db,"appointments"),{clientId:cr.id,clientName:fullName(c),contact:c.contact,dateTime:new Date($("dateTime").value).toISOString(),status:$("statut").value,createdAt:serverTimestamp(),createdBy:currentUser.uid});
-  $("appointmentForm").reset();msg.textContent="Fiche client et rendez-vous enregistrés.";msg.style.color="#16865f";
+  await addDoc(collection(db,"appointments"),{
+   clientId:cr.id,clientName:fullName(c),contact:c.contact,
+   dateTime:new Date($("dateTime").value).toISOString(),
+   status:"À venir",createdAt:serverTimestamp(),createdBy:currentUser.uid
+  });
+  $("appointmentForm").reset();updateHeatSummary();
+  msg.textContent="Fiche client et rendez-vous enregistrés.";msg.style.color="#16865f";
  }catch(err){console.error(err);msg.textContent="Erreur d'enregistrement. Vérifiez les règles Firestore.";msg.style.color="#c44b52"}
 };
+$("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0));
 
 function renderAll(){if(!currentUser)return;renderDashboard();renderClients();renderAgenda();renderHistory();renderStats()}
 function renderDashboard(){
  const now=new Date(),up=activeAppointments().filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
  $("totalClients").textContent=activeClients().length;$("upcomingCount").textContent=up.length;
- $("completedCount").textContent=appointments.filter(a=>a.status==="Honoré").length;$("postponedCount").textContent=appointments.filter(a=>a.status==="Reporté").length;
+ $("completedCount").textContent=appointments.filter(a=>a.status==="Honoré").length;
+ $("postponedCount").textContent=appointments.filter(a=>a.status==="Reporté").length;
  $("dashboardAppointments").innerHTML=up.length?`<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>${up.slice(0,6).map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Aucun rendez-vous à venir.</div>`;
 }
 function renderClients(){
- const q=($("clientSearch").value||"").toLowerCase(),rows=activeClients().filter(c=>`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q));
+ const q=($("clientSearch").value||"").toLowerCase();
+ const rows=activeClients().filter(c=>`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q));
  $("clientsTable").innerHTML=rows.length?rows.map(c=>{
   const s=expertStatus(c);
   return `<tr class="${expertRowClass(c)}">
    <td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td>
-   <td>${esc(c.contact||"—")}</td>
-   <td>${esc(c.adresse||"—")}</td>
+   <td>${esc(c.contact||"—")}</td><td>${esc(c.adresse||"—")}</td>
    <td>${esc(c.taxStatus||"En attente")}</td>
-   <td>
-    <select class="expert-status-select ${expertSelectClass(s)}" aria-label="Résultat du rappel expert" onchange="updateExpertStatus('${c.id}',this.value)">
-     <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
-     <option value="OK" ${s==="OK"?"selected":""}>OK</option>
-     <option value="KO" ${s==="KO"?"selected":""}>KO</option>
-     <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
-    </select>
-   </td>
+   <td><select class="expert-status-select ${expertSelectClass(s)}" onchange="updateExpertStatus('${c.id}',this.value)">
+    <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
+    <option value="OK" ${s==="OK"?"selected":""}>OK</option>
+    <option value="KO" ${s==="KO"?"selected":""}>KO</option>
+    <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
+   </select></td>
    <td><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button></td>
   </tr>`;
  }).join(""):`<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>`;
 }
 window.updateExpertStatus=async(id,value)=>{
  if(!["À rappeler","OK","KO","NRP"].includes(value))return;
- try{
-  await updateDoc(doc(db,"clients",id),{expertStatus:value,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid});
- }catch(err){
-  alert("Impossible d'enregistrer le résultat du rappel expert. Vérifiez votre connexion et les autorisations Firestore.");
-  renderClients();
- }
+ try{await updateDoc(doc(db,"clients",id),{expertStatus:value,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid})}
+ catch(err){alert("Impossible d'enregistrer le résultat du rappel expert.");renderClients()}
 };
 function renderAgenda(){
- const q=($("agendaSearch").value||"").toLowerCase(),rows=activeAppointments().filter(a=>!["Honoré","Annulé"].includes(a.status)&&`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q)).sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
+ const q=($("agendaSearch").value||"").toLowerCase();
+ const rows=activeAppointments().filter(a=>!["Honoré","Annulé"].includes(a.status)&&`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q)).sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
  $("agendaTable").innerHTML=rows.length?rows.map(a=>`<tr><td><strong>${esc(appointmentName(a))}</strong></td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.contact||clientFor(a).contact||"—")}</td><td>${esc(a.status||"À venir")}</td><td><button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button> <button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button> <button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun rendez-vous dans l'agenda.</td></tr>`;
 }
 function renderHistory(){
@@ -358,30 +370,24 @@ function renderStats(){
  const max=Math.max(done,pending,post,1);
  $("statsChart").innerHTML=[["Honorés",done],["En attente",pending],["Reportés",post]].map(([l,n])=>`<div class="bar-col"><strong>${n}</strong><div class="bar" style="height:${Math.max(3,n/max*100)}%"></div><small>${l}</small></div>`).join("");
 }
-$("clientSearch").oninput=renderClients;
-$("agendaSearch").oninput=renderAgenda;
+$("clientSearch").oninput=renderClients;$("agendaSearch").oninput=renderAgenda;
 
 window.closeModal=()=>{$("modalOverlay").classList.remove("show")};
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalOverlay").classList.add("show")}
 window.openClient=id=>{
  const c=clients.find(x=>x.id===id);if(!c)return;
- const related=appointments.filter(a=>a.clientId===id);
- const s=expertStatus(c);
+ const related=appointments.filter(a=>a.clientId===id),s=expertStatus(c);
  openModal("Fiche complète du client",`
  <div class="detail-section"><h3>Informations personnelles</h3><div class="detail-grid">
  ${detail("Nom",c.nom)}${detail("Prénom",c.prenom)}${detail("Contact",c.contact)}${detail("E-mail",c.email)}${detail("Adresse",c.adresse)}
  </div></div>
  <div class="detail-section"><h3>Logement et fiscalité</h3><div class="detail-grid">
- ${detail("Type de chauffage",c.chauffage)}${detail("Superficie",c.superficie)}${detail("RFR IMPOT",c.rfr)}${detail("Avis d'impôt",c.taxStatus||"En attente")}
+ ${detail("Type de chauffage",heatingArray(c).join(" / "))}${detail("Superficie",c.superficie)}${detail("RFR IMPOT",c.rfr)}${detail("Avis d'impôt",c.taxStatus||"En attente")}
  </div></div>
  <div class="detail-section"><h3>Suivi du rappel expert</h3>
- <div class="field"><label>Résultat du rappel expert</label>
- <select id="modalExpertStatus" class="expert-status-select ${expertSelectClass(s)}">
+ <div class="field"><label>Résultat du rappel expert</label><select id="modalExpertStatus" class="expert-status-select ${expertSelectClass(s)}">
  <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
- <option value="OK" ${s==="OK"?"selected":""}>OK</option>
- <option value="KO" ${s==="KO"?"selected":""}>KO</option>
- <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
- </select></div>
+ <option value="OK" ${s==="OK"?"selected":""}>OK</option><option value="KO" ${s==="KO"?"selected":""}>KO</option><option value="NRP" ${s==="NRP"?"selected":""}>NRP</option></select></div>
  <div class="field" style="margin-top:12px"><label>Note après rappel de l'expert</label><textarea id="modalExpertNote" placeholder="Compte rendu du rappel, observations, prochaine action...">${esc(c.expertNote||"")}</textarea></div>
  <button class="btn btn-primary btn-small" style="margin-top:10px" onclick="saveExpertDetails('${id}')">Enregistrer le suivi expert</button>
  </div>
@@ -393,19 +399,24 @@ window.openClient=id=>{
 };
 window.saveExpertDetails=async id=>{
  const status=$("modalExpertStatus").value,note=$("modalExpertNote").value.trim();
- try{
-  await updateDoc(doc(db,"clients",id),{expertStatus:status,expertNote:note,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid});
-  openClient(id);
- }catch(e){alert("Impossible d'enregistrer le suivi expert.")}
+ try{await updateDoc(doc(db,"clients",id),{expertStatus:status,expertNote:note,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid});openClient(id)}
+ catch(e){alert("Impossible d'enregistrer le suivi expert.")}
 };
 function detail(label,value){return `<div class="detail-item"><small>${esc(label)}</small><strong>${esc(value||"—")}</strong></div>`}
 
 window.editClient=id=>{
  const c=clients.find(x=>x.id===id);if(!c)return;
+ const selected=heatingArray(c);
+ const heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
  openModal("Modifier la fiche client",`
  <form id="editClientForm"><div class="form-grid">
- ${editField("Nom","nom",c.nom)}${editField("Prénom","prenom",c.prenom)}${editField("Contact","contact",c.contact)}${editField("E-mail","email",c.email)}
- ${editField("Adresse","adresse",c.adresse,true)}${editField("Type de chauffage","chauffage",c.chauffage)}${editField("RFR IMPOT","rfr",c.rfr)}${editField("Superficie","superficie",c.superficie)}
+ ${editField("Nom","nom",c.nom)}${editField("Prénom","prenom",c.prenom)}
+ ${editField("Contact","contact",c.contact)}${editField("E-mail","email",c.email)}
+ ${editField("Adresse","adresse",c.adresse,true)}
+ <div class="field full"><label>Type de chauffage — plusieurs choix possibles</label>
+ <details class="heat-dropdown" open><summary>Choisir un ou plusieurs types de chauffage</summary>
+ <div class="heat-options">${heatChoices.map(h=>`<label><input type="checkbox" name="chauffage" value="${h}" ${selected.includes(h)?"checked":""}> ${h}</label>`).join("")}</div></details></div>
+ ${editField("RFR IMPOT","rfr",c.rfr)}${editField("Superficie","superficie",c.superficie)}
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
  <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
  ${editArea("Commentaire agent","commentaire",c.commentaire)}
@@ -413,6 +424,7 @@ window.editClient=id=>{
  </div><div class="form-actions"><button class="btn btn-primary">Enregistrer les modifications</button><button type="button" class="btn btn-light" onclick="openClient('${id}')">Annuler</button></div></form>`);
  $("editClientForm").onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.target),data=Object.fromEntries(f.entries());
+  data.chauffage=[...e.target.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
   try{await updateDoc(doc(db,"clients",id),data);openClient(id)}
   catch(err){alert("Modification impossible. Vérifiez les autorisations Firestore.")}
  };
