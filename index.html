@@ -3,371 +3,583 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RDV Manager DMija</title>
 <style>
+:root {
+  --navy:#14243d;
+  --navy2:#203957;
+  --blue:#3978d6;
+  --bg:#f3f6fb;
+  --white:#fff;
+  --text:#243247;
+  --muted:#8290a5;
+  --border:#e7ecf3;
+  --green:#19a477;
+  --orange:#e99a35;
+  --red:#dc5b62;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#253047}
-header{background:#17365d;color:white;padding:20px}
-header h1{margin:0;font-size:23px}
-header p{margin:7px 0 0;color:#dce8f5}
-main{max-width:1100px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #0000000d}
-h2{font-size:19px;margin-top:0}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 13px;border:1px solid #ccd3df;border-radius:6px;font-size:14px}
-textarea{min-height:75px}
-button{border:0;border-radius:6px;padding:11px 16px;background:#1769aa;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#64748b}
-button.danger{background:#b42318}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.item{border:1px solid #e0e5ed;padding:13px;border-radius:8px;margin:10px 0}
-.item strong{color:#17365d}
-.small{font-size:13px;color:#657184}
-.hidden{display:none!important}
-#message{padding:10px;border-radius:6px;margin-bottom:12px}
-#error{color:#b42318}
-#alarm{background:#fff0ed;border:2px solid #d92d20}
-@media(max-width:650px){.grid{grid-template-columns:1fr}header h1{font-size:20px}}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#14243d,#315780)}
+.login-card{background:white;width:100%;max-width:410px;padding:36px;border-radius:18px;box-shadow:0 20px 60px #07162955}
+.login-logo{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.login-card p{color:var(--muted);margin-bottom:25px}
+#app{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;z-index:5}
+.brand{padding:0 12px 28px;border-bottom:1px solid #ffffff20}
+.brand-name{font-size:20px;font-weight:800;letter-spacing:.2px}
+.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
+.menu-label{font-size:10px;color:#8296b1;font-weight:bold;letter-spacing:1.5px;padding:25px 12px 10px}
+.nav-btn{width:100%;border:0;background:transparent;color:#c2cede;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;font-size:14px;display:flex;align-items:center;gap:12px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:white}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 10px 0;color:#a9bad0;font-size:12px;line-height:1.7}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
+.page-title{font-size:20px;font-weight:750}
+.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188}
+.avatar{width:36px;height:36px;border-radius:50%;background:#e8effa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.content{padding:30px 34px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.welcome{margin-bottom:25px}
+.welcome h2{margin:0 0 7px;font-size:22px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:22px 0}
+.stat-card,.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.stat-icon{width:38px;height:38px;border-radius:10px;background:#edf3fd;display:grid;place-items:center;font-size:18px}
+.stat-number{font-size:29px;font-weight:800;margin-top:14px;color:var(--navy)}
+.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
+.dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.panel-head h3{font-size:15px;margin:0}
+.panel-head span{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:650}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:#2868c5}
+.btn-light{background:#edf2f8;color:#42536b}
+.btn-success{background:#e5f6ef;color:#16865f}
+.btn-danger{background:#fff0f0;color:#c44b52}
+.btn-small{padding:7px 10px;font-size:11px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:#536176}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:11px 12px;background:white;color:var(--text);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3978d615}
+.field textarea{min-height:80px;resize:vertical}
+.form-actions{display:flex;gap:10px;margin-top:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#8794a7;background:#f8fafd;padding:12px}
+td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#edf2f8;color:#66758b}
+.status.À\ venir,.status.En\ attente{background:#fff4e5;color:#b97820}
+.status.Honoré,.status.Confirmé{background:#e5f6ef;color:#16865f}
+.status.Reporté{background:#edf3fd;color:#3978d6}
+.status.Annulé{background:#fff0f0;color:#c44b52}
+.search{max-width:300px;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap}
+.reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px 18px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}
+.reminder-banner.show{display:flex}
+.reminder-banner strong{color:#a94d1c}
+.alarm-overlay{display:none;position:fixed;inset:0;background:#101b2dcc;z-index:20;align-items:center;justify-content:center;padding:20px}
+.alarm-overlay.show{display:flex}
+.alarm-box{background:white;border-radius:16px;padding:30px;max-width:450px;width:100%;text-align:center;box-shadow:0 20px 70px #0005}
+.alarm-bell{font-size:42px;margin-bottom:12px}
+.alarm-box h2{margin:5px 0 10px;color:var(--navy)}
+.alarm-box p{color:#637188;font-size:14px;line-height:1.6}
+.alarm-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+.mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--navy)}
+.chart-bars{display:flex;align-items:end;gap:12px;height:150px;padding:15px 5px 0}
+.bar-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.bar{width:70%;max-width:45px;background:#4c83d4;border-radius:5px 5px 0 0;min-height:3px}
+.bar-label{font-size:10px;color:var(--muted)}
+@media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .mobile-menu{display:block}
+ .topbar{padding:0 17px}
+ .content{padding:20px 15px}
+ .stats-grid{gap:10px}
+ .stat-card{padding:14px}
+ .stat-number{font-size:23px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+}
 </style>
 </head>
 <body>
 
-<header>
-<h1>RDV Manager DMija</h1>
-<p>Gestion partagée des clients et rendez-vous</p>
-</header>
-
-<main>
-<section id="login" class="card">
-<h2>Connexion</h2>
-<p class="small">Connectez-vous avec votre compte autorisé.</p>
-<label>Adresse e-mail</label>
-<input id="email" type="email" placeholder="Votre adresse e-mail">
-<label>Mot de passe</label>
-<input id="password" type="password" placeholder="Votre mot de passe">
-<button id="loginBtn">Se connecter</button>
-<p id="error"></p>
-</section>
-
-<section id="app" class="hidden">
-<div class="card">
-<div class="grid">
-<div>
-<strong id="userEmail"></strong>
-<p class="small">Espace partagé DMija</p>
-</div>
-<div style="text-align:right">
-<button class="secondary" id="soundBtn">Activer le son</button>
-<button class="danger" id="logoutBtn">Déconnexion</button>
-</div>
-</div>
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">RDV Manager DMija</div>
+    <p>Connectez-vous à votre espace de gestion.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Adresse e-mail</label>
+        <input id="loginEmail" type="email" required placeholder="Votre adresse e-mail">
+      </div>
+      <div class="field" style="margin-top:15px">
+        <label>Mot de passe</label>
+        <input id="loginPassword" type="password" required placeholder="Votre mot de passe">
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:22px" type="submit">Se connecter</button>
+      <div id="loginMessage" class="notice"></div>
+    </form>
+  </div>
 </div>
 
-<div id="alarm" class="card hidden">
-<h2>ALERTE RENDEZ-VOUS</h2>
-<p id="alarmText"></p>
-<button id="doneBtn">RDV HONORÉ</button>
-<button id="postponeBtn" class="secondary">REPORTER DE 10 MIN</button>
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-name">RDV Manager</div>
+      <div class="brand-sub">DMIJA · GESTION CLIENTS</div>
+    </div>
+    <div class="menu-label">MENU PRINCIPAL</div>
+    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Tableau de bord</button>
+    <button class="nav-btn" data-page="add"><span class="nav-icon">＋</span>Ajouter RDV</button>
+    <button class="nav-btn" data-page="clients"><span class="nav-icon">♙</span>Fiches clients</button>
+    <button class="nav-btn" data-page="agenda"><span class="nav-icon">▣</span>Agenda des RDV</button>
+    <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span>Historique RDV</button>
+    <div class="menu-label">SUIVI</div>
+    <button class="nav-btn" data-page="stats"><span class="nav-icon">▥</span>Statistiques</button>
+    <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Paramètres</button>
+    <div class="sidebar-bottom">
+      <div>RDV Manager DMija</div>
+      <div>Version 2.0 · Espace partagé</div>
+      <button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:13px">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <div class="page-title" id="pageTitle">Tableau de bord</div>
+          <div class="top-sub">Espace de gestion des clients et rendez-vous</div>
+        </div>
+      </div>
+      <div class="user-area"><div class="avatar">DM</div><span id="userEmail">Utilisateur</span></div>
+    </header>
+
+    <div class="content">
+      <div class="reminder-banner" id="reminderBanner">
+        <div><strong>🔔 Rendez-vous à rappeler</strong><div id="reminderText" style="font-size:12px;margin-top:5px"></div></div>
+        <button class="btn btn-primary btn-small" id="showAlarm">Voir le rappel</button>
+      </div>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top">Total clients <span class="stat-icon">♙</span></div><div class="stat-number" id="totalClients">0</div><div class="stat-note">Fiches enregistrées</div></div>
+          <div class="stat-card"><div class="stat-top">Rendez-vous à venir <span class="stat-icon">▣</span></div><div class="stat-number" id="upcomingCount">0</div><div class="stat-note">Rendez-vous programmés</div></div>
+          <div class="stat-card"><div class="stat-top">RDV honorés <span class="stat-icon">✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-note">Rendez-vous réalisés</div></div>
+          <div class="stat-card"><div class="stat-top">RDV reportés <span class="stat-icon">◷</span></div><div class="stat-number" id="postponedCount">0</div><div class="stat-note">Rendez-vous reprogrammés</div></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Prochains rendez-vous</h3><button class="btn btn-light btn-small" onclick="showPage('agenda')">Voir l'agenda</button></div>
+            <div id="dashboardAppointments"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Actions rapides</h3></div>
+            <div class="quick-actions">
+              <button class="btn btn-primary" onclick="showPage('add')">＋ Ajouter un RDV</button>
+              <button class="btn btn-light" onclick="showPage('clients')">Voir les clients</button>
+              <button class="btn btn-light" onclick="showPage('stats')">Consulter les statistiques</button>
+            </div>
+            <p class="notice">Les données sont partagées entre les utilisateurs autorisés de votre application.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-add">
+        <div class="welcome"><h2>Ajouter un rendez-vous</h2><p>Créez une fiche client et programmez son rendez-vous.</p></div>
+        <div class="panel">
+          <form id="appointmentForm">
+            <h3 style="margin:0 0 18px;font-size:15px">Informations du client</h3>
+            <div class="form-grid">
+              <div class="field"><label>Nom *</label><input id="nom" required></div>
+              <div class="field"><label>Prénom *</label><input id="prenom" required></div>
+              <div class="field"><label>Contact téléphonique</label><input id="contact"></div>
+              <div class="field"><label>Adresse e-mail</label><input id="email" type="email"></div>
+              <div class="field full"><label>Adresse</label><input id="adresse"></div>
+              <div class="field"><label>Type de chauffage</label><input id="chauffage"></div>
+              <div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
+              <div class="field"><label>Superficie</label><input id="superficie"></div>
+              <div class="field"><label>Statut du rendez-vous</label><select id="statut"><option value="À venir">À venir</option><option value="Confirmé">Confirmé</option><option value="En attente">En attente</option></select></div>
+              <div class="field"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
+              <div class="field full"><label>Commentaire agent</label><textarea id="commentaire"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Enregistrer le rendez-vous</button><button class="btn btn-light" type="reset">Effacer</button></div>
+            <div id="formMessage" class="notice"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="page" id="page-clients">
+        <div class="welcome"><h2>Fiches clients</h2><p>Retrouvez les clients enregistrés dans votre espace partagé.</p></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Liste des clients</h3><input class="search" id="clientSearch" placeholder="Rechercher un client..."></div>
+          <div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Chauffage</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-agenda">
+        <div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez les rendez-vous programmés.</p></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Rendez-vous</h3><input class="search" id="agendaSearch" placeholder="Rechercher..."></div>
+          <div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="agendaTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="welcome"><h2>Historique des rendez-vous</h2><p>Consultez les rendez-vous terminés, reportés ou annulés.</p></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Contact</th><th>Statut</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-stats">
+        <div class="welcome"><h2>Statistiques</h2><p>Suivez l'évolution de vos rendez-vous.</p></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top">Total RDV</div><div class="stat-number" id="statTotal">0</div></div>
+          <div class="stat-card"><div class="stat-top">Honorés</div><div class="stat-number" id="statDone">0</div></div>
+          <div class="stat-card"><div class="stat-top">En attente / à venir</div><div class="stat-number" id="statPending">0</div></div>
+          <div class="stat-card"><div class="stat-top">Reportés</div><div class="stat-number" id="statPostponed">0</div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Répartition des rendez-vous</h3></div><div id="statsChart" class="chart-bars"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="welcome"><h2>Paramètres</h2><p>Réglez les options de votre espace de travail.</p></div>
+        <div class="panel">
+          <h3 style="margin-top:0">Rappels et alarmes</h3>
+          <p style="font-size:13px;color:#68778d;line-height:1.7">Activez le son pour entendre les alertes de rendez-vous. Le navigateur doit rester ouvert sur cette application pour que la vérification des rappels fonctionne.</p>
+          <button class="btn btn-primary" id="enableSound">Activer le son des alarmes</button>
+          <div id="soundStatus" class="notice">Le son n'est pas encore activé.</div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+          <h3>Compte connecté</h3>
+          <p id="settingsEmail" style="font-size:13px;color:#68778d"></p>
+          <p class="notice">Pour ajouter un collaborateur, son compte doit être créé dans Firebase Authentication et autorisé dans les règles de sécurité Firestore.</p>
+        </div>
+      </section>
+    </div>
+  </main>
 </div>
 
-<div class="card">
-<h2>Ajouter une fiche client</h2>
-<div class="grid">
-<div><label>Nom</label><input id="nom" placeholder="Nom"></div>
-<div><label>Prénom</label><input id="prenom" placeholder="Prénom"></div>
-<div><label>Adresse</label><input id="adresse" placeholder="Adresse"></div>
-<div><label>Contact</label><input id="contact" placeholder="Téléphone"></div>
-<div><label>Adresse e-mail</label><input id="clientEmail" type="email" placeholder="E-mail du client"></div>
-<div><label>Type de chauffage</label><input id="chauffage" placeholder="Type de chauffage"></div>
-<div><label>RFR IMPOT</label><input id="rfr" placeholder="RFR IMPOT"></div>
-<div><label>Superficie</label><input id="superficie" placeholder="Superficie"></div>
+<div class="alarm-overlay" id="alarmOverlay">
+  <div class="alarm-box">
+    <div class="alarm-bell">🔔</div>
+    <h2>Rappel de rendez-vous !</h2>
+    <p id="alarmDetails"></p>
+    <div class="alarm-actions">
+      <button class="btn btn-success" id="completeBtn">RDV HONORÉ</button>
+      <button class="btn btn-primary" id="postponeBtn">REPORTER DE 10 MIN</button>
+      <button class="btn btn-light" id="closeAlarmBtn">Fermer</button>
+    </div>
+  </div>
 </div>
-<label>Commentaire agent</label>
-<textarea id="commentaire" placeholder="Observations..."></textarea>
-<button id="addClientBtn">Enregistrer le client</button>
-</div>
-
-<div class="card">
-<h2>Programmer un rendez-vous</h2>
-<label>Client</label>
-<select id="clientSelect"><option value="">Sélectionner un client</option></select>
-<label>Date et heure du rendez-vous</label>
-<input id="dateTime" type="datetime-local">
-<button id="addAppointmentBtn">Programmer le rendez-vous</button>
-</div>
-
-<div class="card">
-<h2>Rendez-vous programmés</h2>
-<div id="appointments"><p class="small">Chargement...</p></div>
-</div>
-
-<div class="card">
-<h2>Fiches clients</h2>
-<input id="clientSearch" placeholder="Rechercher un client...">
-<div id="clients"><p class="small">Chargement...</p></div>
-</div>
-</section>
-</main>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,onSnapshot,query,orderBy,updateDoc,doc,serverTimestamp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, updateDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyBMQt6yhmR3ueOBu4tD1CBL2rpA8SaH9Sk",
- authDomain:"rdv-manager-dmija.firebaseapp.com",
- projectId:"rdv-manager-dmija",
- storageBucket:"rdv-manager-dmija.firebasestorage.app",
- messagingSenderId:"332375983877",
- appId:"1:332375983877:web:fcfcce85caffaf8721596c"
+const firebaseConfig = {
+  apiKey: "AIzaSyBMQt6yhmR3ueOBu4tD1CBL2rpA8SaH9Sk",
+  authDomain: "rdv-manager-dmija.firebaseapp.com",
+  projectId: "rdv-manager-dmija",
+  storageBucket: "rdv-manager-dmija.firebasestorage.app",
+  messagingSenderId: "332375983877",
+  appId: "1:332375983877:web:fcfcce85caffaf8721596c",
+  measurementId: "G-ZPYGN8T0K6"
 };
 
-const appFirebase=initializeApp(firebaseConfig);
-const auth=getAuth(appFirebase);
-const db=getFirestore(appFirebase);
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
 
-const $=id=>document.getElementById(id);
-let currentUser=null,clientsData=[],appointmentsData=[];
-let stopClients=null,stopAppointments=null;
-let activeAlarm=null,audioContext=null,soundEnabled=false,alarmTimer=null;
+let currentUser = null;
+let clients = [];
+let appointments = [];
+let activeAlarm = null;
+let soundEnabled = false;
+let audioContext = null;
+let alarmedIds = new Set();
 
-$("loginBtn").onclick=async()=>{
- $("error").textContent="";
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){
-  $("error").textContent="Connexion impossible. Vérifiez votre e-mail et votre mot de passe.";
- }
+const $ = id => document.getElementById(id);
+const fullName = c => `${c.prenom || ""} ${c.nom || ""}`.trim() || c.name || c.clientName || "Client";
+const appointmentName = a => a.clientName || fullName(clients.find(c => c.id === a.clientId) || {});
+const appointmentDate = a => a.dateTime || a.datetime || a.date || "";
+const dateValue = a => {
+  const d = new Date(appointmentDate(a));
+  return isNaN(d.getTime()) ? null : d;
 };
+const fmtDate = value => {
+  const d = value instanceof Date ? value : new Date(value);
+  return isNaN(d.getTime()) ? "Date non définie" : d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+};
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statusClass = s => ["À venir","En attente","Confirmé","Honoré","Reporté","Annulé"].includes(s) ? s : "À venir";
 
-$("logoutBtn").onclick=()=>signOut(auth);
-
-onAuthStateChanged(auth,user=>{
- currentUser=user;
- $("login").classList.toggle("hidden",!!user);
- $("app").classList.toggle("hidden",!user);
- if(user){
-  $("userEmail").textContent=user.email;
-  startData();
- }else{
-  stopData();
- }
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginMessage").textContent = "Connexion en cours...";
+  try {
+    await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+  } catch(err) {
+    $("loginMessage").textContent = "Connexion impossible : vérifiez votre adresse e-mail et votre mot de passe.";
+  }
 });
 
-function stopData(){
- if(stopClients)stopClients();
- if(stopAppointments)stopAppointments();
- stopClients=null;stopAppointments=null;
-}
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  if(user) {
+    $("loginScreen").style.display = "none";
+    $("app").style.display = "block";
+    $("userEmail").textContent = user.email || "Utilisateur";
+    $("settingsEmail").textContent = user.email || "";
+    startDataListeners();
+  } else {
+    $("app").style.display = "none";
+    $("loginScreen").style.display = "flex";
+  }
+});
 
-function startData(){
- stopData();
- stopClients=onSnapshot(collection(db,"clients"),snap=>{
-  clientsData=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderClients();renderClientSelect();
- },showError);
+$("logoutBtn").addEventListener("click", () => signOut(auth));
+$("mobileMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
 
- stopAppointments=onSnapshot(
-  query(collection(db,"appointments"),orderBy("dateTime")),
-  snap=>{
-   appointmentsData=snap.docs.map(d=>({id:d.id,...d.data()}));
-   renderAppointments();checkAlarm();
-  },showError
- );
-}
-
-function showError(e){
- console.error(e);
- alert("Une erreur est survenue. Vérifiez les règles Firestore et votre connexion.");
-}
-
-$("addClientBtn").onclick=async()=>{
- const data={
-  nom:$("nom").value.trim(),
-  prenom:$("prenom").value.trim(),
-  adresse:$("adresse").value.trim(),
-  contact:$("contact").value.trim(),
-  email:$("clientEmail").value.trim(),
-  chauffage:$("chauffage").value.trim(),
-  rfr:$("rfr").value.trim(),
-  superficie:$("superficie").value.trim(),
-  commentaire:$("commentaire").value.trim(),
-  createdAt:serverTimestamp()
- };
- if(!data.nom&&!data.prenom){alert("Indiquez au moins le nom ou le prénom.");return;}
- try{
-  await addDoc(collection(db,"clients"),data);
-  ["nom","prenom","adresse","contact","clientEmail","chauffage","rfr","superficie","commentaire"].forEach(id=>$(id).value="");
-  alert("Fiche client enregistrée.");
- }catch(e){showError(e);}
+const pageNames = {
+  dashboard:"Tableau de bord",add:"Ajouter RDV",clients:"Fiches clients",
+  agenda:"Agenda des RDV",history:"Historique RDV",stats:"Statistiques",settings:"Paramètres"
 };
+window.showPage = page => {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  $("page-"+page).classList.add("active");
+  document.querySelectorAll(".nav-btn[data-page]").forEach(b => b.classList.toggle("active",b.dataset.page===page));
+  $("pageTitle").textContent = pageNames[page];
+  $("sidebar").classList.remove("open");
+  renderAll();
+};
+document.querySelectorAll(".nav-btn[data-page]").forEach(b => b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-function renderClientSelect(){
- const select=$("clientSelect");
- const previous=select.value;
- select.innerHTML='<option value="">Sélectionner un client</option>';
- clientsData.forEach(c=>{
-  const option=document.createElement("option");
-  option.value=c.id;
-  option.textContent=[c.nom,c.prenom].filter(Boolean).join(" ");
-  select.appendChild(option);
- });
- if(clientsData.some(c=>c.id===previous))select.value=previous;
+function startDataListeners(){
+  onSnapshot(collection(db,"clients"),snap=>{
+    clients = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderAll();
+  },err=>console.error("Erreur clients :",err));
+  onSnapshot(collection(db,"appointments"),snap=>{
+    appointments = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderAll();
+  },err=>console.error("Erreur rendez-vous :",err));
 }
 
-$("addAppointmentBtn").onclick=async()=>{
- const client=clientsData.find(c=>c.id===$("clientSelect").value);
- const dateTime=$("dateTime").value;
- if(!client){alert("Sélectionnez un client.");return;}
- if(!dateTime){alert("Indiquez la date et l'heure.");return;}
- if(new Date(dateTime).getTime()<=Date.now()){alert("Choisissez une date future.");return;}
- try{
-  await addDoc(collection(db,"appointments"),{
-   clientId:client.id,
-   clientName:[client.nom,client.prenom].filter(Boolean).join(" "),
-   dateTime,
-   status:"EN ATTENTE",
-   createdAt:serverTimestamp()
-  });
-  $("dateTime").value="";
-  alert("Rendez-vous programmé.");
- }catch(e){showError(e);}
-};
+$("appointmentForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentUser) return;
+  const message = $("formMessage");
+  message.textContent = "Enregistrement en cours...";
+  const client = {
+    nom:$("nom").value.trim(),
+    prenom:$("prenom").value.trim(),
+    contact:$("contact").value.trim(),
+    email:$("email").value.trim(),
+    adresse:$("adresse").value.trim(),
+    chauffage:$("chauffage").value.trim(),
+    rfr:$("rfr").value.trim(),
+    superficie:$("superficie").value.trim(),
+    commentaire:$("commentaire").value.trim(),
+    createdAt:serverTimestamp(),
+    createdBy:currentUser.uid
+  };
+  try{
+    const clientRef = await addDoc(collection(db,"clients"),client);
+    const appointment = {
+      clientId:clientRef.id,
+      clientName:`${client.prenom} ${client.nom}`.trim(),
+      contact:client.contact,
+      dateTime:new Date($("dateTime").value).toISOString(),
+      status:$("statut").value,
+      createdAt:serverTimestamp(),
+      createdBy:currentUser.uid
+    };
+    await addDoc(collection(db,"appointments"),appointment);
+    $("appointmentForm").reset();
+    message.textContent = "Rendez-vous et fiche client enregistrés avec succès.";
+    message.style.color = "#16865f";
+  }catch(err){
+    console.error(err);
+    message.textContent = "Erreur d'enregistrement. Vérifiez les règles Firestore et votre connexion.";
+    message.style.color = "#c44b52";
+  }
+});
+
+function renderAll(){
+  if(!currentUser) return;
+  renderDashboard();
+  renderClients();
+  renderAgenda();
+  renderHistory();
+  renderStats();
+}
+
+function renderDashboard(){
+  const now = new Date();
+  const upcoming = appointments.filter(a=>{
+    const d=dateValue(a);
+    return d && d>=now && !["Honoré","Annulé"].includes(a.status);
+  }).sort((a,b)=>dateValue(a)-dateValue(b));
+  $("totalClients").textContent=clients.length;
+  $("upcomingCount").textContent=upcoming.length;
+  $("completedCount").textContent=appointments.filter(a=>a.status==="Honoré").length;
+  $("postponedCount").textContent=appointments.filter(a=>a.status==="Reporté").length;
+  $("dashboardAppointments").innerHTML=upcoming.length ? `
+    <div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>
+    ${upcoming.slice(0,6).map(a=>`<tr><td><strong>${esc(appointmentName(a))}</strong></td><td>${esc(fmtDate(dateValue(a)))}</td><td><span class="status ${esc(statusClass(a.status))}">${esc(a.status||"À venir")}</span></td></tr>`).join("")}
+    </tbody></table></div>` : `<div class="empty">Aucun rendez-vous à venir.</div>`;
+}
 
 function renderClients(){
- const search=$("clientSearch").value.toLowerCase();
- const target=$("clients");
- target.innerHTML="";
- const filtered=clientsData.filter(c=>
-  [c.nom,c.prenom,c.contact,c.adresse].join(" ").toLowerCase().includes(search)
- );
- if(!filtered.length){target.innerHTML='<p class="small">Aucun client trouvé.</p>';return;}
- filtered.forEach(c=>{
-  const el=document.createElement("div");el.className="item";
-  const title=document.createElement("strong");
-  title.textContent=[c.nom,c.prenom].filter(Boolean).join(" ");
-  el.appendChild(title);
-  const details=document.createElement("p");
-  details.className="small";
-  details.textContent=[
-   "Adresse : "+(c.adresse||"—"),
-   "Contact : "+(c.contact||"—"),
-   "E-mail : "+(c.email||"—"),
-   "Chauffage : "+(c.chauffage||"—"),
-   "RFR : "+(c.rfr||"—"),
-   "Superficie : "+(c.superficie||"—"),
-   "Commentaire : "+(c.commentaire||"—")
-  ].join(" | ");
-  el.appendChild(details);
-  target.appendChild(el);
- });
-}
-$("clientSearch").oninput=renderClients;
-
-function renderAppointments(){
- const target=$("appointments");
- target.innerHTML="";
- const list=appointmentsData.filter(a=>a.status!=="RDV HONORÉ");
- if(!list.length){target.innerHTML='<p class="small">Aucun rendez-vous en attente.</p>';return;}
- list.forEach(a=>{
-  const el=document.createElement("div");el.className="item";
-  const title=document.createElement("strong");
-  title.textContent=a.clientName||"Client";
-  const details=document.createElement("p");
-  details.className="small";
-  details.textContent=new Date(a.dateTime).toLocaleString("fr-FR")+" — "+a.status;
-  const button=document.createElement("button");
-  button.className="secondary";
-  button.textContent="Ouvrir la fiche";
-  button.onclick=()=>{
-   const c=clientsData.find(x=>x.id===a.clientId);
-   if(c){
-    $("clientSearch").value=[c.nom,c.prenom].filter(Boolean).join(" ");
-    renderClients();
-    $("clients").scrollIntoView({behavior:"smooth"});
-   }
-  };
-  el.append(title,details,button);
-  target.appendChild(el);
- });
+  const q=($("clientSearch").value||"").toLowerCase();
+  const filtered=clients.filter(c=>`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q));
+  $("clientsTable").innerHTML=filtered.length?filtered.map(c=>`
+    <tr><td><strong>${esc(fullName(c))}</strong><br><span style="color:#8a96a8">${esc(c.email||"")}</span></td>
+    <td>${esc(c.contact||"—")}</td><td>${esc(c.adresse||"—")}</td><td>${esc(c.chauffage||"—")}</td>
+    <td><button class="btn btn-light btn-small" data-client="${c.id}">Voir la fiche</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun client trouvé.</td></tr>`;
+  document.querySelectorAll("[data-client]").forEach(b=>b.addEventListener("click",()=>showClient(b.dataset.client)));
 }
 
-$("soundBtn").onclick=async()=>{
- try{
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio){alert("Son non disponible sur ce navigateur.");return;}
-  audioContext=new Audio();
-  await audioContext.resume();
-  soundEnabled=true;
-  $("soundBtn").textContent="Son activé";
-  beep();
- }catch(e){alert("Impossible d'activer le son.");}
-};
-
-function beep(){
- if(!soundEnabled||!audioContext)return;
- const oscillator=audioContext.createOscillator();
- const gain=audioContext.createGain();
- oscillator.frequency.value=880;
- gain.gain.value=.12;
- oscillator.connect(gain);
- gain.connect(audioContext.destination);
- oscillator.start();
- oscillator.stop(audioContext.currentTime+.35);
+function showClient(id){
+  const c=clients.find(x=>x.id===id);
+  if(!c)return;
+  const related=appointments.filter(a=>a.clientId===id);
+  alert(`FICHE CLIENT\n\nNom : ${fullName(c)}\nContact : ${c.contact||"—"}\nE-mail : ${c.email||"—"}\nAdresse : ${c.adresse||"—"}\nType de chauffage : ${c.chauffage||"—"}\nRFR IMPOT : ${c.rfr||"—"}\nSuperficie : ${c.superficie||"—"}\nCommentaire : ${c.commentaire||"—"}\n\nNombre de rendez-vous : ${related.length}`);
 }
 
-function checkAlarm(){
- const now=Date.now();
- const due=appointmentsData.find(a=>
-  a.status==="EN ATTENTE"&&new Date(a.dateTime).getTime()<=now
- );
- if(due){
-  if(activeAlarm!==due.id){
-   activeAlarm=due.id;
-   $("alarm").classList.remove("hidden");
-   $("alarmText").textContent="Rendez-vous avec "+(due.clientName||"le client")+".";
+function renderAgenda(){
+  const q=($("agendaSearch").value||"").toLowerCase();
+  const rows=appointments.filter(a=>!["Honoré","Annulé"].includes(a.status))
+    .filter(a=>`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q))
+    .sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
+  $("agendaTable").innerHTML=rows.length?rows.map(a=>`
+    <tr><td><strong>${esc(appointmentName(a))}</strong></td><td>${esc(fmtDate(dateValue(a)))}</td>
+    <td>${esc(a.contact||clients.find(c=>c.id===a.clientId)?.contact||"—")}</td>
+    <td><span class="status ${esc(statusClass(a.status))}">${esc(a.status||"À venir")}</span></td>
+    <td><button class="btn btn-success btn-small" data-done="${a.id}">RDV HONORÉ</button> <button class="btn btn-light btn-small" data-postpone="${a.id}">Reporter 10 min</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun rendez-vous dans l'agenda.</td></tr>`;
+  document.querySelectorAll("[data-done]").forEach(b=>b.addEventListener("click",()=>changeStatus(b.dataset.done,"Honoré")));
+  document.querySelectorAll("[data-postpone]").forEach(b=>b.addEventListener("click",()=>postpone(b.dataset.postpone)));
+}
+
+function renderHistory(){
+  const rows=appointments.filter(a=>["Honoré","Reporté","Annulé"].includes(a.status)).sort((a,b)=>(dateValue(b)||0)-(dateValue(a)||0));
+  $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.contact||"—")}</td><td><span class="status ${esc(statusClass(a.status))}">${esc(a.status)}</span></td></tr>`).join(""):`<tr><td colspan="4" class="empty">L'historique est vide.</td></tr>`;
+}
+
+function renderStats(){
+  const done=appointments.filter(a=>a.status==="Honoré").length;
+  const postponed=appointments.filter(a=>a.status==="Reporté").length;
+  const pending=appointments.filter(a=>!["Honoré","Reporté","Annulé"].includes(a.status)).length;
+  $("statTotal").textContent=appointments.length;
+  $("statDone").textContent=done;
+  $("statPending").textContent=pending;
+  $("statPostponed").textContent=postponed;
+  const max=Math.max(done,pending,postponed,1);
+  const bars=[["Honorés",done],["En attente",pending],["Reportés",postponed]];
+  $("statsChart").innerHTML=bars.map(([label,n])=>`<div class="bar-col"><strong style="font-size:12px">${n}</strong><div class="bar" style="height:${Math.max(3,n/max*100)}%"></div><div class="bar-label">${label}</div></div>`).join("");
+}
+
+async function changeStatus(id,status){
+  try{await updateDoc(doc(db,"appointments",id),{status});}
+  catch(e){alert("Impossible de modifier le rendez-vous. Vérifiez les autorisations.");}
+}
+async function postpone(id){
+  const a=appointments.find(x=>x.id===id);
+  if(!a)return;
+  const old=dateValue(a);
+  const next=old?new Date(old.getTime()+10*60000):new Date(Date.now()+10*60000);
+  try{
+    await updateDoc(doc(db,"appointments",id),{dateTime:next.toISOString(),status:"Reporté"});
+    activeAlarm=null;
+    $("alarmOverlay").classList.remove("show");
+  }catch(e){alert("Impossible de reporter ce rendez-vous.");}
+}
+
+$("clientSearch").addEventListener("input",renderClients);
+$("agendaSearch").addEventListener("input",renderAgenda);
+
+function enableSound(){
+  try{
+    audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+    audioContext.resume();
+    soundEnabled=true;
+    $("soundStatus").textContent="Le son des alarmes est activé sur cet appareil.";
+    $("soundStatus").style.color="#16865f";
+    playBeep();
+  }catch(e){
+    $("soundStatus").textContent="Le navigateur ne permet pas d'activer le son.";
   }
-  if(soundEnabled&&!alarmTimer){
-   beep();
-   alarmTimer=setInterval(beep,1800);
-  }
- }else if(!due){
-  activeAlarm=null;
-  $("alarm").classList.add("hidden");
-  if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}
- }
 }
+function playBeep(){
+  if(!soundEnabled||!audioContext)return;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type="sine";osc.frequency.value=880;
+  gain.gain.value=.12;
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+.35);
+}
+$("enableSound").addEventListener("click",enableSound);
 
-$("doneBtn").onclick=async()=>{
- const id=activeAlarm;
- if(!id)return;
- try{
-  await updateDoc(doc(db,"appointments",id),{status:"RDV HONORÉ"});
+function checkAlarms(){
+  const now=Date.now();
+  const due=appointments.find(a=>{
+    const d=dateValue(a);
+    return d && d.getTime()<=now && !["Honoré","Annulé"].includes(a.status) && !alarmedIds.has(a.id);
+  });
+  if(due){
+    activeAlarm=due;
+    alarmedIds.add(due.id);
+    $("reminderBanner").classList.add("show");
+    $("reminderText").textContent=`${appointmentName(due)} · ${fmtDate(dateValue(due))}`;
+    $("alarmDetails").innerHTML=`<strong>${esc(appointmentName(due))}</strong><br>${esc(due.contact||"")}<br>${esc(fmtDate(dateValue(due)))}`;
+    $("alarmOverlay").classList.add("show");
+  }
+  if(activeAlarm && $("alarmOverlay").classList.contains("show")){
+    playBeep();
+  }
+}
+setInterval(checkAlarms,3000);
+
+$("showAlarm").addEventListener("click",()=>{
+  if(activeAlarm)$("alarmOverlay").classList.add("show");
+});
+$("completeBtn").addEventListener("click",async()=>{
+  if(activeAlarm)await changeStatus(activeAlarm.id,"Honoré");
   activeAlarm=null;
-  $("alarm").classList.add("hidden");
-  if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}
- }catch(e){showError(e);}
-};
-
-$("postponeBtn").onclick=async()=>{
- const id=activeAlarm;
- const appointment=appointmentsData.find(a=>a.id===id);
- if(!appointment)return;
- try{
-  const newDate=new Date(new Date(appointment.dateTime).getTime()+10*60000);
-  const local=new Date(newDate.getTime()-newDate.getTimezoneOffset()*60000).toISOString().slice(0,16);
-  await updateDoc(doc(db,"appointments",id),{dateTime:local});
+  $("alarmOverlay").classList.remove("show");
+  $("reminderBanner").classList.remove("show");
+});
+$("postponeBtn").addEventListener("click",async()=>{
+  if(activeAlarm)await postpone(activeAlarm.id);
+  $("reminderBanner").classList.remove("show");
+});
+$("closeAlarmBtn").addEventListener("click",()=>{
+  $("alarmOverlay").classList.remove("show");
   activeAlarm=null;
-  $("alarm").classList.add("hidden");
-  if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null;}
- }catch(e){showError(e);}
-};
-
-setInterval(checkAlarm,1000);
+});
 </script>
 </body>
 </html>
