@@ -7,52 +7,110 @@
 <title>RDV Manager DMija</title>
 <style>
 :root{--navy:#14243d;--blue:#3978d6;--bg:#f3f6fb;--white:#fff;--text:#243247;--muted:#8290a5;--border:#e7ecf3;--green:#19a477;--orange:#e99a35;--red:#dc5b62}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#14243d,#315780)}
 .login-card{background:white;width:100%;max-width:410px;padding:36px;border-radius:18px}
-.login-card h2{color:var(--navy)}.login-card p{color:var(--muted)}
+.login-card h2{color:var(--navy)}
+.login-card p{color:var(--muted)}
 #app{display:none;min-height:100vh}
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;z-index:5}
-.brand{padding:0 12px 28px;border-bottom:1px solid #ffffff20}.brand-name{font-size:20px;font-weight:800}.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
+.brand{padding:0 12px 28px;border-bottom:1px solid #ffffff20}
+.brand-name{font-size:20px;font-weight:800}
+.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
 .menu-label{font-size:10px;color:#8296b1;font-weight:bold;letter-spacing:1.5px;padding:25px 12px 10px}
 .nav-btn{width:100%;border:0;background:transparent;color:#c2cede;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;font-size:14px}
 .nav-btn:hover,.nav-btn.active{background:#ffffff18;color:white}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 10px 0;color:#a9bad0;font-size:12px}
-.main{margin-left:250px;min-height:100vh}.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
-.page-title{font-size:20px;font-weight:750}.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188}.avatar{width:36px;height:36px;border-radius:50%;background:#e8effa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
-.content{padding:30px 34px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}
-.welcome{margin-bottom:25px}.welcome h2{margin:0 0 7px;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
+.page-title{font-size:20px;font-weight:750}
+.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188}
+.avatar{width:36px;height:36px;border-radius:50%;background:#e8effa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.content{padding:30px 34px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.welcome{margin-bottom:25px}
+.welcome h2{margin:0 0 7px;font-size:22px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:22px 0}
 .stat-card,.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
-.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:38px;height:38px;border-radius:10px;background:#edf3fd;display:grid;place-items:center}
-.stat-number{font-size:29px;font-weight:800;margin-top:14px;color:var(--navy)}.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.stat-icon{width:38px;height:38px;border-radius:10px;background:#edf3fd;display:grid;place-items:center}
+.stat-number{font-size:29px;font-weight:800;margin-top:14px;color:var(--navy)}
+.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
 .dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-head h3{font-size:15px;margin:0}.panel-head span{font-size:12px;color:var(--muted)}
-.btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:650}.btn-primary{background:var(--blue);color:white}.btn-light{background:#edf2f8;color:#42536b}.btn-success{background:#e5f6ef;color:#16865f}.btn-danger{background:#fff0f0;color:#c44b52}.btn-small{padding:7px 10px;font-size:11px}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
-.field label{font-size:12px;font-weight:700;color:#536176}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:11px 12px;background:white;color:var(--text);outline:none}
-.field textarea{min-height:85px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-head h3{font-size:15px;margin:0}
+.panel-head span{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:650}
+.btn-primary{background:var(--blue);color:white}
+.btn-light{background:#edf2f8;color:#42536b}
+.btn-success{background:#e5f6ef;color:#16865f}
+.btn-danger{background:#fff0f0;color:#c44b52}
+.btn-small{padding:7px 10px;font-size:11px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:#536176}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:11px 12px;background:white;color:var(--text);outline:none}
+.field textarea{min-height:85px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
 .form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
 th{text-align:left;font-size:11px;text-transform:uppercase;color:#8794a7;background:#f8fafd;padding:12px}
 td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#edf2f8;color:#66758b}
-.status.À\ venir,.status.En\ attente,.status.Mail\ envoyé{background:#fff4e5;color:#b97820}.status.Honoré,.status.Reçu,.status.Confirmé{background:#e5f6ef;color:#16865f}.status.Reporté{background:#edf3fd;color:#3978d6}.status.Annulé,.status.Supprimé{background:#fff0f0;color:#c44b52}
+.status.À\ venir,.status.En\ attente,.status.Mail\ envoyé{background:#fff4e5;color:#b97820}
+.status.Honoré,.status.Reçu,.status.Confirmé{background:#e5f6ef;color:#16865f}
+.status.Reporté{background:#edf3fd;color:#3978d6}
+.status.Annulé,.status.Supprimé{background:#fff0f0;color:#c44b52}
+
+/* Couleurs des lignes selon le résultat du rappel expert */
+.client-row-ok{background:#dcfce7}
+.client-row-ko{background:#fee2e2}
+.client-row-nrp{background:#dbeafe}
+.client-row-pending{background:#ffffff}
+.client-row-ok:hover{background:#bbf7d0}
+.client-row-ko:hover{background:#fecaca}
+.client-row-nrp:hover{background:#bfdbfe}
+.client-row-pending:hover{background:#f8fafc}
+.expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
+.expert-status-select.status-ok{background:#dcfce7;color:#166534;border-color:#86efac}
+.expert-status-select.status-ko{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.expert-status-select.status-nrp{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.expert-status-select.status-pending{background:white;color:#475569}
+.expert-saving{font-size:10px;color:#3978d6;margin-top:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 17px;font-size:11px;color:#536176}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-color{width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
 .search{max-width:300px;width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
 .empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
-.quick-actions{display:flex;gap:10px;flex-wrap:wrap}.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
-.reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}.reminder-banner.show{display:flex}
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+.reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}
+.reminder-banner.show{display:flex}
 .alarm-overlay,.modal-overlay{display:none;position:fixed;inset:0;background:#101b2dcc;z-index:20;align-items:center;justify-content:center;padding:18px}
 .alarm-overlay.show,.modal-overlay.show{display:flex}
 .alarm-box,.modal-box{background:white;border-radius:16px;padding:26px;width:100%;max-width:850px;max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0005}
-.alarm-box{max-width:450px;text-align:center}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding-bottom:15px;margin-bottom:20px}
-.modal-head h2{font-size:19px;margin:0;color:var(--navy)}.close-modal{border:0;background:#edf2f8;border-radius:8px;padding:8px 12px;font-size:18px}
-.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.detail-item{background:#f7f9fc;border-radius:9px;padding:12px}.detail-item small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:6px}.detail-item strong{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.detail-section{margin:22px 0}.detail-section h3{font-size:14px;margin-bottom:12px;color:var(--navy)}
+.alarm-box{max-width:450px;text-align:center}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding-bottom:15px;margin-bottom:20px}
+.modal-head h2{font-size:19px;margin:0;color:var(--navy)}
+.close-modal{border:0;background:#edf2f8;border-radius:8px;padding:8px 12px;font-size:18px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.detail-item{background:#f7f9fc;border-radius:9px;padding:12px}
+.detail-item small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;margin-bottom:6px}
+.detail-item strong{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-section{margin:22px 0}
+.detail-section h3{font-size:14px;margin-bottom:12px;color:var(--navy)}
 .modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.chart-bars{display:flex;align-items:end;gap:12px;height:150px;padding:15px 5px 0}.bar-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:70%;max-width:45px;background:#4c83d4;border-radius:5px 5px 0 0;min-height:3px}
+.chart-bars{display:flex;align-items:end;gap:12px;height:150px;padding:15px 5px 0}
+.bar-col{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.bar{width:70%;max-width:45px;background:#4c83d4;border-radius:5px 5px 0 0;min-height:3px}
 .mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--navy)}
 @media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid{gap:10px}.stat-card{padding:14px}.modal-box{padding:17px}}
@@ -84,7 +142,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
   <div class="menu-label">SUIVI</div>
   <button class="nav-btn" data-page="stats">▥　Statistiques</button>
   <button class="nav-btn" data-page="settings">⚙　Paramètres</button>
-  <div class="sidebar-bottom">RDV Manager DMija<br>Version 3.0 · Espace partagé
+  <div class="sidebar-bottom">RDV Manager DMija<br>Version 3.1 · Espace partagé
     <button id="logoutBtn" class="nav-btn" style="margin-top:12px;padding-left:0">↪ Déconnexion</button>
   </div>
 </aside>
@@ -125,6 +183,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
       <div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
       <div class="field"><label>Superficie</label><input id="superficie"></div>
       <div class="field"><label>Statut de l'avis d'impôt</label><select id="taxStatus"><option>En attente</option><option>Mail envoyé</option><option>Reçu</option></select></div>
+      <div class="field"><label>Résultat du rappel expert</label><select id="expertStatus"><option value="À rappeler">Pas encore rappelé</option><option value="OK">OK</option><option value="KO">KO</option><option value="NRP">NRP</option></select></div>
       <div class="field"><label>Statut du rendez-vous</label><select id="statut"><option>À venir</option><option>Confirmé</option><option>En attente</option></select></div>
       <div class="field"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
       <div class="field full"><label>Commentaire agent</label><textarea id="commentaire"></textarea></div>
@@ -135,9 +194,17 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 </section>
 
 <section class="page" id="page-clients">
-  <div class="welcome"><h2>Fiches clients</h2><p>Consultez et gérez les dossiers clients.</p></div>
-  <div class="panel"><div class="panel-head"><h3>Liste des clients</h3><input class="search" id="clientSearch" placeholder="Rechercher un client..."></div>
-  <div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Avis d'impôt</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div></div>
+  <div class="welcome"><h2>Fiches clients</h2><p>Consultez et gérez les dossiers clients. La couleur de chaque ligne indique le résultat du rappel expert.</p></div>
+  <div class="panel">
+    <div class="panel-head"><h3>Liste des clients</h3><input class="search" id="clientSearch" placeholder="Rechercher un client..."></div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-color" style="background:#dcfce7"></span> Vert : RDV OK</span>
+      <span class="legend-item"><span class="legend-color" style="background:#fee2e2"></span> Rouge : RDV KO</span>
+      <span class="legend-item"><span class="legend-color" style="background:#dbeafe"></span> Bleu : NRP</span>
+      <span class="legend-item"><span class="legend-color" style="background:#fff"></span> Blanc : Pas encore rappelé</span>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+  </div>
 </section>
 
 <section class="page" id="page-agenda">
@@ -188,7 +255,7 @@ const firebaseConfig={
 };
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
 let currentUser=null,clients=[],appointments=[],activeAlarm=null,soundEnabled=false,audioContext=null;
-let alarmedIds=new Set(),editingClientId=null,editingAppointmentId=null;
+let alarmedIds=new Set();
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fullName=c=>`${c.prenom||""} ${c.nom||""}`.trim()||c.name||"Client";
@@ -199,6 +266,9 @@ const dateValue=a=>{let d=new Date(appointmentDate(a));return isNaN(d)?null:d};
 const fmtDate=d=>d&&!isNaN(new Date(d))?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Date non définie";
 const activeClients=()=>clients.filter(c=>!c.archived);
 const activeAppointments=()=>appointments.filter(a=>a.status!=="Supprimé");
+const expertStatus=c=>c.expertStatus||"À rappeler";
+const expertRowClass=c=>({"OK":"client-row-ok","KO":"client-row-ko","NRP":"client-row-nrp","À rappeler":"client-row-pending"}[expertStatus(c)]||"client-row-pending");
+const expertSelectClass=s=>({"OK":"status-ok","KO":"status-ko","NRP":"status-nrp","À rappeler":"status-pending"}[s]||"status-pending");
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginMessage").textContent="Connexion en cours...";
@@ -229,7 +299,7 @@ function startListeners(){
 
 $("appointmentForm").onsubmit=async e=>{
  e.preventDefault();const msg=$("formMessage");msg.textContent="Enregistrement en cours...";
- const c={nom:$("nom").value.trim(),prenom:$("prenom").value.trim(),contact:$("contact").value.trim(),email:$("email").value.trim(),adresse:$("adresse").value.trim(),chauffage:$("chauffage").value.trim(),rfr:$("rfr").value.trim(),superficie:$("superficie").value.trim(),commentaire:$("commentaire").value.trim(),taxStatus:$("taxStatus").value,expertNote:$("expertNote").value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.uid};
+ const c={nom:$("nom").value.trim(),prenom:$("prenom").value.trim(),contact:$("contact").value.trim(),email:$("email").value.trim(),adresse:$("adresse").value.trim(),chauffage:$("chauffage").value.trim(),rfr:$("rfr").value.trim(),superficie:$("superficie").value.trim(),commentaire:$("commentaire").value.trim(),taxStatus:$("taxStatus").value,expertStatus:$("expertStatus").value,expertNote:$("expertNote").value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.uid};
  try{
   const cr=await addDoc(collection(db,"clients"),c);
   await addDoc(collection(db,"appointments"),{clientId:cr.id,clientName:fullName(c),contact:c.contact,dateTime:new Date($("dateTime").value).toISOString(),status:$("statut").value,createdAt:serverTimestamp(),createdBy:currentUser.uid});
@@ -246,8 +316,34 @@ function renderDashboard(){
 }
 function renderClients(){
  const q=($("clientSearch").value||"").toLowerCase(),rows=activeClients().filter(c=>`${fullName(c)} ${c.contact||""} ${c.adresse||""}`.toLowerCase().includes(q));
- $("clientsTable").innerHTML=rows.length?rows.map(c=>`<tr><td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td><td>${esc(c.contact||"—")}</td><td>${esc(c.adresse||"—")}</td><td>${esc(c.taxStatus||"En attente")}</td><td><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun client trouvé.</td></tr>`;
+ $("clientsTable").innerHTML=rows.length?rows.map(c=>{
+  const s=expertStatus(c);
+  return `<tr class="${expertRowClass(c)}">
+   <td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td>
+   <td>${esc(c.contact||"—")}</td>
+   <td>${esc(c.adresse||"—")}</td>
+   <td>${esc(c.taxStatus||"En attente")}</td>
+   <td>
+    <select class="expert-status-select ${expertSelectClass(s)}" aria-label="Résultat du rappel expert" onchange="updateExpertStatus('${c.id}',this.value)">
+     <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
+     <option value="OK" ${s==="OK"?"selected":""}>OK</option>
+     <option value="KO" ${s==="KO"?"selected":""}>KO</option>
+     <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
+    </select>
+   </td>
+   <td><button class="btn btn-primary btn-small" onclick="openClient('${c.id}')">Voir la fiche</button></td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>`;
 }
+window.updateExpertStatus=async(id,value)=>{
+ if(!["À rappeler","OK","KO","NRP"].includes(value))return;
+ try{
+  await updateDoc(doc(db,"clients",id),{expertStatus:value,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid});
+ }catch(err){
+  alert("Impossible d'enregistrer le résultat du rappel expert. Vérifiez votre connexion et les autorisations Firestore.");
+  renderClients();
+ }
+};
 function renderAgenda(){
  const q=($("agendaSearch").value||"").toLowerCase(),rows=activeAppointments().filter(a=>!["Honoré","Annulé"].includes(a.status)&&`${appointmentName(a)} ${a.contact||""}`.toLowerCase().includes(q)).sort((a,b)=>(dateValue(a)||0)-(dateValue(b)||0));
  $("agendaTable").innerHTML=rows.length?rows.map(a=>`<tr><td><strong>${esc(appointmentName(a))}</strong></td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.contact||clientFor(a).contact||"—")}</td><td>${esc(a.status||"À venir")}</td><td><button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button> <button class="btn btn-success btn-small" onclick="markDone('${a.id}')">Honoré</button> <button class="btn btn-danger btn-small" onclick="deleteAppointment('${a.id}')">Supprimer</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun rendez-vous dans l'agenda.</td></tr>`;
@@ -262,13 +358,15 @@ function renderStats(){
  const max=Math.max(done,pending,post,1);
  $("statsChart").innerHTML=[["Honorés",done],["En attente",pending],["Reportés",post]].map(([l,n])=>`<div class="bar-col"><strong>${n}</strong><div class="bar" style="height:${Math.max(3,n/max*100)}%"></div><small>${l}</small></div>`).join("");
 }
-$("clientSearch").oninput=renderClients;$("agendaSearch").oninput=renderAgenda;
+$("clientSearch").oninput=renderClients;
+$("agendaSearch").oninput=renderAgenda;
 
-window.closeModal=()=>{$("modalOverlay").classList.remove("show");editingClientId=null;editingAppointmentId=null};
+window.closeModal=()=>{$("modalOverlay").classList.remove("show")};
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalOverlay").classList.add("show")}
 window.openClient=id=>{
  const c=clients.find(x=>x.id===id);if(!c)return;
  const related=appointments.filter(a=>a.clientId===id);
+ const s=expertStatus(c);
  openModal("Fiche complète du client",`
  <div class="detail-section"><h3>Informations personnelles</h3><div class="detail-grid">
  ${detail("Nom",c.nom)}${detail("Prénom",c.prenom)}${detail("Contact",c.contact)}${detail("E-mail",c.email)}${detail("Adresse",c.adresse)}
@@ -276,28 +374,46 @@ window.openClient=id=>{
  <div class="detail-section"><h3>Logement et fiscalité</h3><div class="detail-grid">
  ${detail("Type de chauffage",c.chauffage)}${detail("Superficie",c.superficie)}${detail("RFR IMPOT",c.rfr)}${detail("Avis d'impôt",c.taxStatus||"En attente")}
  </div></div>
- <div class="detail-section"><h3>Commentaires et suivi expert</h3><div class="detail-grid">
- ${detail("Commentaire agent",c.commentaire)}${detail("Note après rappel de l'expert",c.expertNote)}
- </div></div>
+ <div class="detail-section"><h3>Suivi du rappel expert</h3>
+ <div class="field"><label>Résultat du rappel expert</label>
+ <select id="modalExpertStatus" class="expert-status-select ${expertSelectClass(s)}">
+ <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
+ <option value="OK" ${s==="OK"?"selected":""}>OK</option>
+ <option value="KO" ${s==="KO"?"selected":""}>KO</option>
+ <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
+ </select></div>
+ <div class="field" style="margin-top:12px"><label>Note après rappel de l'expert</label><textarea id="modalExpertNote" placeholder="Compte rendu du rappel, observations, prochaine action...">${esc(c.expertNote||"")}</textarea></div>
+ <button class="btn btn-primary btn-small" style="margin-top:10px" onclick="saveExpertDetails('${id}')">Enregistrer le suivi expert</button>
+ </div>
+ <div class="detail-section"><h3>Commentaire agent</h3>${detail("Commentaire",c.commentaire)}</div>
  <div class="detail-section"><h3>Historique des rendez-vous</h3>
  ${related.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Statut</th><th>Action</th></tr></thead><tbody>${related.map(a=>`<tr><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td><td>${a.status!=="Supprimé"?`<button class="btn btn-light btn-small" onclick="editAppointment('${a.id}')">Modifier</button>`:"Archivé"}</td></tr>`).join("")}</tbody></table></div>`:"<p>Aucun rendez-vous enregistré.</p>"}
  </div>
  <div class="modal-actions"><button class="btn btn-primary" onclick="editClient('${id}')">Modifier la fiche</button><button class="btn btn-danger" onclick="deleteClient('${id}')">Supprimer la fiche client</button><button class="btn btn-light" onclick="closeModal()">Fermer</button></div>`);
 };
+window.saveExpertDetails=async id=>{
+ const status=$("modalExpertStatus").value,note=$("modalExpertNote").value.trim();
+ try{
+  await updateDoc(doc(db,"clients",id),{expertStatus:status,expertNote:note,expertStatusUpdatedAt:serverTimestamp(),expertStatusUpdatedBy:currentUser.uid});
+  openClient(id);
+ }catch(e){alert("Impossible d'enregistrer le suivi expert.")}
+};
 function detail(label,value){return `<div class="detail-item"><small>${esc(label)}</small><strong>${esc(value||"—")}</strong></div>`}
 
 window.editClient=id=>{
- const c=clients.find(x=>x.id===id);if(!c)return;editingClientId=id;
+ const c=clients.find(x=>x.id===id);if(!c)return;
  openModal("Modifier la fiche client",`
  <form id="editClientForm"><div class="form-grid">
  ${editField("Nom","nom",c.nom)}${editField("Prénom","prenom",c.prenom)}${editField("Contact","contact",c.contact)}${editField("E-mail","email",c.email)}
  ${editField("Adresse","adresse",c.adresse,true)}${editField("Type de chauffage","chauffage",c.chauffage)}${editField("RFR IMPOT","rfr",c.rfr)}${editField("Superficie","superficie",c.superficie)}
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
- ${editArea("Commentaire agent","commentaire",c.commentaire)}${editArea("Note après rappel de l'expert","expertNote",c.expertNote)}
+ <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
+ ${editArea("Commentaire agent","commentaire",c.commentaire)}
+ ${editArea("Note après rappel de l'expert","expertNote",c.expertNote)}
  </div><div class="form-actions"><button class="btn btn-primary">Enregistrer les modifications</button><button type="button" class="btn btn-light" onclick="openClient('${id}')">Annuler</button></div></form>`);
  $("editClientForm").onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.target),data=Object.fromEntries(f.entries());
-  try{await updateDoc(doc(db,"clients",id),data);closeModal();setTimeout(()=>openClient(id),350)}
+  try{await updateDoc(doc(db,"clients",id),data);openClient(id)}
   catch(err){alert("Modification impossible. Vérifiez les autorisations Firestore.")}
  };
 };
@@ -305,7 +421,7 @@ function editField(label,name,value,full=false){return `<div class="field ${full
 function editArea(label,name,value){return `<div class="field full"><label>${label}</label><textarea name="${name}">${esc(value||"")}</textarea></div>`}
 
 window.editAppointment=id=>{
- const a=appointments.find(x=>x.id===id);if(!a)return;editingAppointmentId=id;
+ const a=appointments.find(x=>x.id===id);if(!a)return;
  const dt=dateValue(a),local=dt?new Date(dt.getTime()-dt.getTimezoneOffset()*60000).toISOString().slice(0,16):"";
  openModal("Modifier le rendez-vous",`
  <form id="editAppointmentForm"><div class="form-grid">
@@ -350,7 +466,7 @@ function beep(){
 }
 $("enableSound").onclick=enableSound;
 function checkAlarms(){
- const now=Date.now(),due=activeAppointments().find(a=>{const d=dateValue(a);return d&&d.getTime()<=now&&!["Honoré","Annulé"].includes(a.status)&&!alarmedIds.has(a.id)});
+ const now=Date.now(),due=activeAppointments().find(a=>{const d=dateValue(a);return d&&d.getTime()<=now&&!["Honoré","Annulé","Supprimé"].includes(a.status)&&!alarmedIds.has(a.id)});
  if(due){activeAlarm=due;alarmedIds.add(due.id);$("reminderBanner").classList.add("show");$("reminderText").textContent=appointmentName(due)+" · "+fmtDate(dateValue(due));$("alarmDetails").innerHTML=`<strong>${esc(appointmentName(due))}</strong><br>${esc(due.contact||"")}<br>${esc(fmtDate(dateValue(due)))}`;$("alarmOverlay").classList.add("show")}
  if(activeAlarm&&$("alarmOverlay").classList.contains("show"))beep();
 }
