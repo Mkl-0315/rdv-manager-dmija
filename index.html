@@ -567,7 +567,28 @@ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>showPa
 // ======================================
 // FIRESTORE LISTENERS
 // ======================================
+// ======================================
+// AFFICHAGE DES UTILISATEURS
+// ======================================
 
+function renderAuthorizedUsers(){
+
+ if(!isAdmin())return;
+
+ $("usersManagementList").innerHTML = authorizedUsers.length
+  ? authorizedUsers.map(u=>`
+    <div class="panel" style="margin-bottom:10px">
+      <strong>${esc(u.email||u.id)}</strong>
+      <p style="font-size:13px;color:#68778d">
+        UID : ${esc(u.id)}
+      </p>
+      <span class="badge">
+        ${u.active===true?"Compte actif":"Compte désactivé"}
+      </span>
+    </div>
+  `).join("")
+  : "<p>Aucun collaborateur enregistré.</p>";
+}
 function startListeners(){
  onSnapshot(collection(db,"clients"),snap=>{
   clients=snap.docs.map(d=>({id:d.id,...d.data()}));
