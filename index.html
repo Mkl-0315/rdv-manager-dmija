@@ -1895,6 +1895,7 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
 // ======================================
 
 function renderClients(){
+   console.log("RENDER CLIENTS EST EXECUTE");
  const q=($("clientSearch").value||"").toLowerCase();
 
  const rows=activeClients().filter(c=>{
