@@ -438,7 +438,51 @@ function isAdmin(){
 }
 
 let currentUser=null,clients=[],appointments=[],authorizedUsers=[],userProfiles={},activeAlarm=null,soundEnabled=false,audioContext=null;
-let alarmedIds=new Set(),agendaStatusFilter="all",clientStatusFilter="all";
+
+// AUTORISATIONS INDIVIDUELLES DES COLLABORATEURS
+
+const PERMISSIONS = [
+  { id:"dashboard", label:"Accéder au tableau de bord", group:"Menus" },
+
+  { id:"clientsMenu", label:"Accéder au menu Clients", group:"Menus" },
+  { id:"viewClients", label:"Consulter les fiches clients", group:"Clients" },
+  { id:"addClients", label:"Ajouter des fiches clients", group:"Clients" },
+  { id:"editClients", label:"Modifier les fiches clients", group:"Clients" },
+  { id:"deleteClients", label:"Supprimer les fiches clients", group:"Clients" },
+
+  { id:"appointmentsMenu", label:"Accéder au menu Rendez-vous", group:"Menus" },
+  { id:"viewAppointments", label:"Consulter les rendez-vous", group:"Rendez-vous" },
+  { id:"addAppointments", label:"Programmer des rendez-vous", group:"Rendez-vous" },
+  { id:"editAppointments", label:"Modifier les rendez-vous", group:"Rendez-vous" },
+  { id:"deleteAppointments", label:"Supprimer les rendez-vous", group:"Rendez-vous" },
+
+  { id:"historyMenu", label:"Accéder au menu Historique", group:"Menus" },
+  { id:"viewHistory", label:"Consulter l'historique des rendez-vous", group:"Historique" },
+
+  { id:"statsMenu", label:"Accéder au menu Statistiques", group:"Menus" },
+  { id:"viewStats", label:"Consulter les statistiques", group:"Statistiques" },
+
+  { id:"settingsMenu", label:"Accéder au menu Paramètres", group:"Menus" },
+  { id:"viewSettings", label:"Consulter les paramètres généraux", group:"Paramètres" }
+];
+
+// Toutes les autorisations sont désactivées par défaut
+function defaultPermissions(){
+  return Object.fromEntries(
+    PERMISSIONS.map(permission => [permission.id, false])
+  );
+}
+
+// Vérifier les autorisations de l'utilisateur connecté
+function hasPermission(permissionId){
+  if(isAdmin()) return true;
+
+  return currentUserPermissions?.[permissionId] === true;
+}
+
+let currentUserPermissions = defaultPermissions();
+
+    let alarmedIds=new Set(),agendaStatusFilter="all",clientStatusFilter="all";
 
 let myPseudo="";
 let myPresenceId=null;
