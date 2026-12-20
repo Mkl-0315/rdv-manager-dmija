@@ -509,6 +509,9 @@ onAuthStateChanged(auth,async user=>{
 
  currentUser=user;
 
+    $("userManagementPanel").style.display =
+ isAdmin() ? "block" : "none";
+    
  if(user){
   $("loginScreen").style.display="none";
   $("app").style.display="block";
