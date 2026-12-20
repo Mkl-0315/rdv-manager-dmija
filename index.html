@@ -599,6 +599,14 @@ function startListeners(){
   appointments=snap.docs.map(d=>({id:d.id,...d.data()}));
   renderAll();
  },err=>alert("Erreur de lecture des rendez-vous : "+err.message));
+
+ // Chargement des utilisateurs : administrateur uniquement
+ if(isAdmin()){
+  onSnapshot(collection(db,"authorizedUsers"),snap=>{
+   authorizedUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderAuthorizedUsers();
+  },err=>alert("Erreur de lecture des utilisateurs : "+err.message));
+ }
 }
 
 
