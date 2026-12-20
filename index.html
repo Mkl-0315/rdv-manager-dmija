@@ -381,6 +381,20 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
 <h3>Compte connecté</h3><p id="settingsEmail"></p>
 </div>
+    <!-- GESTION DES UTILISATEURS : ADMIN UNIQUEMENT -->
+<div class="panel" id="userManagementPanel" style="display:none;margin-top:18px">
+
+  <h3>Gestion des utilisateurs</h3>
+
+  <p class="notice">
+    Gérez les collaborateurs et leurs autorisations d'accès au CRM.
+  </p>
+
+  <div id="usersManagementList">
+    Chargement des utilisateurs...
+  </div>
+
+</div>
 </section>
 </div>
 </main>
