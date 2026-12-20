@@ -644,6 +644,7 @@ const pageNames={
 
 
 
+
 function applyMenuPermissions(){
 
  const menus = [
@@ -702,6 +703,7 @@ window.showPage=page=>{
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
  b.onclick=()=>window.showPage(b.dataset.page);
 });
+
 
 // ======================================
 // FIRESTORE LISTENERS
