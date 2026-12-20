@@ -93,13 +93,34 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
 .quick-actions{display:flex;gap:10px;flex-wrap:wrap}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
-.client-row-ok,.appointment-row-ok{background:#e5f7ed}
-.client-row-ko,.appointment-row-ko{background:#ffeded}
-.client-row-nrp,.appointment-row-nrp{background:#e8efff}
 .client-row-pending,.appointment-row-pending{background:#fff}
-.client-row-ok:hover,.appointment-row-ok:hover{background:#bbf7d0}
-.client-row-ko:hover,.appointment-row-ko:hover{background:#fecaca}
-.client-row-nrp:hover,.appointment-row-nrp:hover{background:#bfdbfe}
+/* Couleurs renforcées des lignes des fiches clients et rendez-vous */
+
+.client-row-ok,.appointment-row-ok{
+    background:#86D98A;
+}
+
+.client-row-ko,.appointment-row-ko{
+    background:#FF8585;
+}
+
+.client-row-nrp,.appointment-row-nrp{
+    background:#80AFFF;
+}
+
+/* Couleurs au survol */
+
+.client-row-ok:hover,.appointment-row-ok:hover{
+    background:#66CC6A;
+}
+
+.client-row-ko:hover,.appointment-row-ko:hover{
+    background:#FF6666;
+}
+
+.client-row-nrp:hover,.appointment-row-nrp:hover{
+    background:#6699FF;
+}
 .client-row-pending:hover,.appointment-row-pending:hover{background:#f8fafc}
 .expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
 .status-ok{background:#e5f7ed;color:#008000;border-color:#008000}
