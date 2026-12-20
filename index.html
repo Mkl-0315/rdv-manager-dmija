@@ -722,9 +722,11 @@ if(isAdmin()){
 // PROFIL UTILISATEUR
 // ======================================
 
+
 async function loadMyProfile(){
  if(!currentUser)return;
 
+ // 1. Chargement du pseudo
  try{
   const ref=doc(db,"users",currentUser.uid);
   const snap=await getDoc(ref);
@@ -733,15 +735,45 @@ async function loadMyProfile(){
    ?snap.data().pseudo
    :(currentUser.email||"Utilisateur").split("@")[0];
 
-  $("profilePseudo").value=myPseudo;
-  updateUserDisplay();
  }catch(err){
   console.error("Chargement du profil :",err);
   myPseudo=(currentUser.email||"Utilisateur").split("@")[0];
-  $("profilePseudo").value=myPseudo;
-  updateUserDisplay();
+ }
+
+ $("profilePseudo").value=myPseudo;
+ updateUserDisplay();
+
+ // 2. Chargement des autorisations
+ if(isAdmin()){
+  currentUserPermissions=Object.fromEntries(
+   PERMISSIONS.map(p=>[p.id,true])
+  );
+  return;
+ }
+
+ try{
+  const accessRef=doc(db,"authorizedUsers",currentUser.uid);
+  const accessSnap=await getDoc(accessRef);
+
+  if(accessSnap.exists()){
+   const savedPermissions=accessSnap.data().permissions||{};
+
+   currentUserPermissions={
+    ...defaultPermissions(),
+    ...savedPermissions
+   };
+  }else{
+   currentUserPermissions=defaultPermissions();
+  }
+
+ }catch(err){
+  console.error("Chargement des autorisations :",err);
+  currentUserPermissions=defaultPermissions();
+
+  alert("Impossible de charger vos autorisations. Contactez l'administrateur.");
  }
 }
+
 
 function updateUserDisplay(){
  const name=myPseudo||"Utilisateur";
