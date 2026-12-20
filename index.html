@@ -189,17 +189,40 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 </head>
 <body>
 
+
 <div id="loginScreen">
-<div class="login-card">
-<h2>RDV Manager DMija</h2><p>Connectez-vous à votre espace de gestion.</p>
-<form id="loginForm">
-<div class="field"><label>Adresse e-mail</label><input id="loginEmail" type="email" required></div>
-<div class="field" style="margin-top:15px"><label>Mot de passe</label><input id="loginPassword" type="password" required></div>
-<button class="btn btn-primary" style="width:100%;margin-top:22px">Se connecter</button>
-<div id="loginMessage" class="notice"></div>
-</form>
+  <div class="login-card">
+
+    <img
+      src="assets/mija-logo.png"
+      alt="Logo MiJa"
+      style="display:block;width:180px;max-width:80%;height:auto;margin:0 auto 15px;"
+    >
+
+    <h2>RDV Manager</h2>
+    <p>Connectez-vous à votre espace de gestion.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Adresse e-mail</label>
+        <input id="loginEmail" type="email" required>
+      </div>
+
+      <div class="field" style="margin-top:15px">
+        <label>Mot de passe</label>
+        <input id="loginPassword" type="password" required>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;margin-top:22px">
+        Se connecter
+      </button>
+
+      <div id="loginMessage" class="notice"></div>
+    </form>
+
+  </div>
 </div>
-</div>
+
 
 <div id="app">
 <aside class="sidebar" id="sidebar">
