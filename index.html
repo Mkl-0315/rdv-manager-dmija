@@ -1325,11 +1325,16 @@ async function saveUserPermissions(uid){
 }
 
 function startListeners(){
- onSnapshot(collection(db,"clients"),snap=>{
+onSnapshot(collection(db,"clients"),snap=>{
   clients=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderAll();
- },err=>alert("Erreur de lecture des clients : "+err.message));
 
+  renderClients();
+  renderDashboard();
+  renderAgenda();
+  renderHistory();
+  renderStats();
+
+},err=>alert("Erreur de lecture des clients : "+err.message));
  onSnapshot(collection(db,"appointments"),snap=>{
   appointments=snap.docs.map(d=>({id:d.id,...d.data()}));
   renderAll();
