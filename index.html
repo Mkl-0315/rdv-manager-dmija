@@ -2231,8 +2231,23 @@ await updateDoc(doc(db,"clients",id),{
     updatedBy:currentUser.uid
 });
 
-   await releaseCurrentLock();
-   openClient(id);
+await releaseCurrentLock();
+
+const updatedClient = await getDoc(doc(db,"clients",id));
+
+if(updatedClient.exists()){
+  const index = clients.findIndex(x=>x.id===id);
+
+  if(index !== -1){
+    clients[index] = {
+      id: updatedClient.id,
+      ...updatedClient.data()
+    };
+  }
+}
+
+renderAll();
+openClient(id);
 
   }catch(err){
    console.error(err);
