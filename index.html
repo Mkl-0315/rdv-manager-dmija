@@ -643,6 +643,7 @@ const pageNames={
 };
 
 
+
 function applyMenuPermissions(){
 
  const menus = [
@@ -660,6 +661,8 @@ function applyMenuPermissions(){
      ? ""
      : "none";
   }
+ });
+
 }
 
 window.showPage=page=>{
@@ -696,9 +699,9 @@ window.showPage=page=>{
  setActivity(pageNames[page]);
 };
 
-
-document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-
+document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+ b.onclick=()=>window.showPage(b.dataset.page);
+});
 
 // ======================================
 // FIRESTORE LISTENERS
