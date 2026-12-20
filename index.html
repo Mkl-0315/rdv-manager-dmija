@@ -257,6 +257,16 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 <label><input type="checkbox" name="chauffage" value="CHAUDIÈRE À BOIS"> CHAUDIÈRE À BOIS</label>
 <label><input type="checkbox" name="chauffage" value="ÉLECTRICITÉ"> ÉLECTRICITÉ</label>
 </div></details></div>
+ <div class="field full">
+<label>Travaux à faire — plusieurs choix possibles</label>
+<details class="heat-dropdown">
+<summary id="workSummary">Choisir les travaux à faire</summary>
+<div class="heat-options" id="workOptions">
+<label><input type="checkbox" name="travauxAFaire" value="PAC"> PAC</label>
+<label><input type="checkbox" name="travauxAFaire" value="ISO"> ISO</label>
+</div>
+</details>
+</div>
 <div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
 <div class="field"><label>Superficie</label><input id="superficie"></div>
 <div class="field full"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
@@ -849,6 +859,25 @@ async function releaseCurrentLock(){
 function selectedHeating(container){
  return [...container.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
 }
+ // Sélection des travaux à faire
+function selectedWorkItems(container){
+ return [...container.querySelectorAll('input[name="travauxAFaire"]:checked')].map(x=>x.value);
+}
+
+function worksArray(c){
+ return Array.isArray(c.travauxAFaire)
+  ? c.travauxAFaire
+  : (c.travauxAFaire ? [c.travauxAFaire] : []);
+}
+
+function updateWorkSummary(){
+ const chosen=selectedWorkItems($("workOptions"));
+ $("workSummary").textContent=chosen.length
+  ? chosen.join(" / ")
+  : "Choisir les travaux à faire";
+}
+
+$("workOptions").addEventListener("change",updateWorkSummary);
 
 function updateHeatSummary(){
  const chosen=selectedHeating($("heatOptions"));
@@ -871,6 +900,7 @@ $("appointmentForm").onsubmit=async e=>{
   email:$("email").value.trim(),
   adresse:$("adresse").value.trim(),
   chauffage:selectedHeating($("heatOptions")),
+  travauxAFaire:selectedWorkItems($("workOptions")),
   rfr:$("rfr").value.trim(),
   superficie:$("superficie").value.trim(),
   commentaire:$("commentaire").value.trim(),
@@ -894,7 +924,7 @@ $("appointmentForm").onsubmit=async e=>{
    createdBy:currentUser.uid
   });
 
-  $("appointmentForm").reset();
+  $("appointmentForm").reset();updateWorkSummary();
   updateHeatSummary();
 
   msg.textContent="Fiche client et rendez-vous enregistrés.";
