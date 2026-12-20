@@ -1257,6 +1257,7 @@ window.openClient=id=>{
   <h3>Logement et fiscalité</h3>
   <div class="detail-grid">
    ${detail("Type de chauffage",heatingArray(c).join(" / "))}
+   ${detail("Travaux à faire",worksArray(c).join(" / "))}
    ${detail("Superficie",c.superficie)}
    ${detail("RFR IMPOT",c.rfr)}
    ${detail("Avis d'impôt",c.taxStatus||"En attente")}
@@ -1304,6 +1305,7 @@ window.editClient=async id=>{
 
  const selected=heatingArray(c);
  const heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
+ const chosenWorks=worksArray(c);
 
  openModal("Modifier la fiche client",`
  <form id="editClientForm">
@@ -1320,6 +1322,16 @@ window.editClient=async id=>{
  <div class="heat-options">${heatChoices.map(h=>`<label><input type="checkbox" name="chauffage" value="${h}" ${selected.includes(h)?"checked":""}> ${h}</label>`).join("")}</div>
  </details>
  </div>
+ <div class="field full">
+<label>Travaux à faire — plusieurs choix possibles</label>
+<details class="heat-dropdown" open>
+<summary>Choisir les travaux à faire</summary>
+<div class="heat-options">
+<label><input type="checkbox" name="travauxAFaire" value="PAC" ${chosenWorks.includes("PAC")?"checked":""}> PAC</label>
+<label><input type="checkbox" name="travauxAFaire" value="ISO" ${chosenWorks.includes("ISO")?"checked":""}> ISO</label>
+</div>
+</details>
+</div>
  ${editField("RFR IMPOT","rfr",c.rfr)}
  ${editField("Superficie","superficie",c.superficie)}
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
@@ -1345,6 +1357,7 @@ window.editClient=async id=>{
   const data=Object.fromEntries(f.entries());
 
   data.chauffage=[...e.target.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
+  data.travauxAFaire=[...e.target.querySelectorAll('input[name="travauxAFaire"]:checked')].map(x=>x.value);
 
   try{
    await updateDoc(doc(db,"clients",id),{
