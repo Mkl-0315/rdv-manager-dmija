@@ -874,31 +874,39 @@ async function loadMyProfile(){
   currentUserPermissions=Object.fromEntries(
    PERMISSIONS.map(p=>[p.id,true])
   );
+
+  applyMenuPermissions();
   return;
- }
+}
 
  try{
   const accessRef=doc(db,"authorizedUsers",currentUser.uid);
   const accessSnap=await getDoc(accessRef);
 
-  if(accessSnap.exists()){
+
+if(accessSnap.exists()){
    const savedPermissions=accessSnap.data().permissions||{};
 
    currentUserPermissions={
     ...defaultPermissions(),
     ...savedPermissions
    };
-  }else{
-   currentUserPermissions=defaultPermissions();
-  }
 
- }catch(err){
+}else{
+   currentUserPermissions=defaultPermissions();
+}
+
+applyMenuPermissions();
+
+}catch(err){
   console.error("Chargement des autorisations :",err);
   currentUserPermissions=defaultPermissions();
+  applyMenuPermissions();
 
   alert("Impossible de charger vos autorisations. Contactez l'administrateur.");
- }
 }
+}
+
 
 
 function updateUserDisplay(){
