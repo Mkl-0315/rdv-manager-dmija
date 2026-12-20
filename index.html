@@ -500,6 +500,7 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 
 onAuthStateChanged(auth,async user=>{
+
  const previousUser=currentUser;
 
  if(!user&&previousUser){
@@ -507,12 +508,56 @@ onAuthStateChanged(auth,async user=>{
   await stopPresence();
  }
 
+ if(user){
+
+  currentUser=user;
+
+  // Vérification du statut : les administrateurs sont exemptés
+  if(!isAdmin()){
+
+   try{
+    const accessRef=doc(db,"authorizedUsers",user.uid);
+    const accessSnap=await getDoc(accessRef);
+
+    if(!accessSnap.exists() || accessSnap.data().active!==true){
+
+     currentUser=null;
+
+     $("app").style.display="none";
+     $("userManagementPanel").style.display="none";
+     $("loginScreen").style.display="flex";
+
+     alert("Votre accès au CRM a été désactivé par l'administrateur. Contactez votre administrateur.");
+
+     await signOut(auth);
+     return;
+    }
+
+   }catch(err){
+
+    console.error("Vérification de l'accès :",err);
+
+    currentUser=null;
+
+    $("app").style.display="none";
+    $("userManagementPanel").style.display="none";
+    $("loginScreen").style.display="flex";
+
+    alert("Impossible de vérifier votre autorisation d'accès. Veuillez réessayer.");
+
+    await signOut(auth);
+    return;
+   }
+  }
+ }
+
  currentUser=user;
 
-    $("userManagementPanel").style.display =
- isAdmin() ? "block" : "none";
-    
+ $("userManagementPanel").style.display =
+  isAdmin() ? "block" : "none";
+
  if(user){
+
   $("loginScreen").style.display="none";
   $("app").style.display="block";
   $("userEmail").textContent=user.email||"Utilisateur";
@@ -522,7 +567,9 @@ onAuthStateChanged(auth,async user=>{
   startListeners();
   await startPresence();
   setActivity("Tableau de bord");
+
  }else{
+
   $("app").style.display="none";
   $("loginScreen").style.display="flex";
  }
