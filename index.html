@@ -602,7 +602,8 @@ onAuthStateChanged(auth,async user=>{
  if(user){
 
   currentUser=user;
-
+console.log("ADMIN :",isAdmin(),"EMAIL :",currentUser?.email);
+     
   // Vérification du statut : les administrateurs sont exemptés
   if(!isAdmin()){
 
