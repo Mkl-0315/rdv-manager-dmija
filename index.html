@@ -576,17 +576,23 @@ function renderAuthorizedUsers(){
  if(!isAdmin())return;
 
  $("usersManagementList").innerHTML = authorizedUsers.length
-  ? authorizedUsers.map(u=>`
-    <div class="panel" style="margin-bottom:10px">
-      <strong>${esc(u.email||u.id)}</strong>
-      <p style="font-size:13px;color:#68778d">
-        UID : ${esc(u.id)}
-      </p>
-      <span class="badge">
-        ${u.active===true?"Compte actif":"Compte désactivé"}
-      </span>
-    </div>
-  `).join("")
+  ? authorizedUsers.map(u=>{
+
+    const profile = userProfiles[u.id] || {};
+    const pseudo = profile.pseudo || "Pseudo non renseigné";
+
+    return `
+      <div class="panel" style="margin-bottom:10px">
+        <strong>${esc(pseudo)}</strong>
+        <p style="font-size:13px;color:#68778d">
+          ${esc(u.email || "")}
+        </p>
+        <span class="badge">
+          ${u.active===true?"Compte actif":"Compte désactivé"}
+        </span>
+      </div>
+    `;
+  }).join("")
   : "<p>Aucun collaborateur enregistré.</p>";
 }
 function startListeners(){
