@@ -2160,6 +2160,10 @@ window.editClient=async id=>{
  const selected=heatingArray(c);
  const heatChoices=["FIOUL","GAZ","CHAUDIÈRE À BOIS","ÉLECTRICITÉ"];
  const chosenWorks=worksArray(c);
+   const creationDate=createdValue(c);
+const creationDateInput=creationDate
+ ? `${creationDate.getFullYear()}-${String(creationDate.getMonth()+1).padStart(2,"0")}-${String(creationDate.getDate()).padStart(2,"0")}`
+ : "";
 
  openModal("Modifier la fiche client",`
  <form id="editClientForm">
@@ -2188,6 +2192,10 @@ window.editClient=async id=>{
 </div>
  ${editField("RFR IMPOT","rfr",c.rfr)}
  ${editField("Superficie","superficie",c.superficie)}
+ <div class="field">
+ <label>Date de création</label>
+ <input type="date" name="createdAt" value="${creationDateInput}" required>
+</div>
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
  <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
  ${editArea("Commentaire agent","commentaire",c.commentaire)}
@@ -2209,16 +2217,19 @@ window.editClient=async id=>{
 
   const f=new FormData(e.target);
   const data=Object.fromEntries(f.entries());
+    const selectedCreationDate=data.createdAt;
+delete data.createdAt;
 
   data.chauffage=[...e.target.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
   data.travauxAFaire=[...e.target.querySelectorAll('input[name="travauxAFaire"]:checked')].map(x=>x.value);
 
   try{
-   await updateDoc(doc(db,"clients",id),{
+await updateDoc(doc(db,"clients",id),{
     ...data,
+    createdAt:new Date(`${selectedCreationDate}T12:00:00`),
     updatedAt:serverTimestamp(),
     updatedBy:currentUser.uid
-   });
+});
 
    await releaseCurrentLock();
    openClient(id);
