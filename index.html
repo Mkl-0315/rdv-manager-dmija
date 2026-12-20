@@ -1904,7 +1904,9 @@ function renderClients(){
  });
 
  $("clientsTable").innerHTML=rows.length?rows.map(c=>{
-  const s=expertStatus(c);
+const s=expertStatus(c);
+
+console.log("DATE CLIENT :", fullName(c), c.createdAt, c.creationDate, c.created_at);
 
   return `<tr class="${expertRowClass(c)}">
    <td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td>
