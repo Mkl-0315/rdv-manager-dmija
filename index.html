@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RDV Manager DMija</title>
 <style>
-:root{--navy:#14243d;--blue:#3978d6;--bg:#f3f6fb;--text:#243247;--muted:#8290a5;--border:#e7ecf3}
+:root{--navy:#0047AB;--blue:#0047AB;--bg:#f3f6fb;--text:#243247;--muted:#8290a5;--border:#e7ecf3}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -41,8 +41,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .dashboard-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:15px 0}
 .kpi-card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;border-top:4px solid var(--blue)}
 .kpi-card.production{background:#e8f1ff;border:1px solid #c9dcfb;border-top:4px solid #3978d6}
-.kpi-card.ok{background:#e5f7ed;border:1px solid #bce8ce;border-top:4px solid #22a06b}
-.kpi-card.ko{background:#ffeded;border:1px solid #f5caca;border-top:4px solid #dc5656}
+.kpi-card.ok{background:#e5f7ed;border:1px solid #bce8ce;border-top:4px solid #008000}
+.kpi-card.ko{background:#ffeded;border:1px solid #f5caca;border-top:4px solid #FF0000}
 .kpi-card.tax{background:#f2ebff;border:1px solid #ddccfa;border-top:4px solid #8b69c7}
 .kpi-label{font-size:13px;color:#65738a;font-weight:700}
 .kpi-number{font-size:30px;font-weight:800;color:var(--navy);margin-top:12px}
@@ -93,18 +93,18 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
 .quick-actions{display:flex;gap:10px;flex-wrap:wrap}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
-.client-row-ok,.appointment-row-ok{background:#dcfce7}
-.client-row-ko,.appointment-row-ko{background:#fee2e2}
-.client-row-nrp,.appointment-row-nrp{background:#dbeafe}
+.client-row-ok,.appointment-row-ok{background:#e5f7ed}
+.client-row-ko,.appointment-row-ko{background:#ffeded}
+.client-row-nrp,.appointment-row-nrp{background:#e8efff}
 .client-row-pending,.appointment-row-pending{background:#fff}
 .client-row-ok:hover,.appointment-row-ok:hover{background:#bbf7d0}
 .client-row-ko:hover,.appointment-row-ko:hover{background:#fecaca}
 .client-row-nrp:hover,.appointment-row-nrp:hover{background:#bfdbfe}
 .client-row-pending:hover,.appointment-row-pending:hover{background:#f8fafc}
 .expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
-.status-ok{background:#dcfce7;color:#166534;border-color:#86efac}
-.status-ko{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
-.status-nrp{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.status-ok{background:#e5f7ed;color:#008000;border-color:#008000}
+.status-ko{background:#ffeded;color:#FF0000;border-color:#FF0000}
+.status-nrp{background:#e8efff;color:#0047AB;border-color:#0047AB}
 .status-pending{background:white;color:#475569}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 17px;font-size:11px;color:#536176}
 .legend-item{display:flex;align-items:center;gap:6px}
@@ -112,9 +112,9 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}
 .filter-btn{border:1px solid #dce3ed;border-radius:8px;background:white;color:#536176;padding:9px 13px;font-size:12px;font-weight:700}
 .filter-btn.active{outline:2px solid var(--blue);border-color:var(--blue);color:var(--blue)}
-.filter-btn.f-ok{background:#dcfce7;color:#166534}
-.filter-btn.f-ko{background:#fee2e2;color:#991b1b}
-.filter-btn.f-nrp{background:#dbeafe;color:#1e40af}
+.filter-btn.f-ok{background:#e5f7ed;color:#008000}
+.filter-btn.f-ko{background:#ffeded;color:#FF0000}
+.filter-btn.f-nrp{background:#e8efff;color:#0047AB}
 .filter-btn.f-pending{background:white;color:#475569}
 .reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}
 .reminder-banner.show{display:flex}
