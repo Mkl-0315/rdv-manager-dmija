@@ -1078,6 +1078,7 @@ function renderClients(){
    <td><strong>${esc(fullName(c))}</strong><br><small>${esc(c.email||"")}</small></td>
    <td>${esc(c.contact||"—")}</td>
    <td>${esc(c.adresse||"—")}</td>
+   <td>${esc(worksArray(c).join(" / ")||"—")}</td>
    <td>${esc(fmtDateOnly(createdValue(c)))}</td>
    <td>${esc(c.taxStatus||"En attente")}</td>
    <td><select class="expert-status-select ${expertSelectClass(s)}" onchange="updateExpertStatus('${c.id}',this.value)">
