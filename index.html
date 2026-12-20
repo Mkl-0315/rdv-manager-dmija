@@ -642,15 +642,60 @@ const pageNames={
  settings:"Paramètres"
 };
 
+
+function applyMenuPermissions(){
+
+ const menus = [
+  {id:"menuHistory", permission:"historyMenu"},
+  {id:"menuStats", permission:"statsMenu"},
+  {id:"menuSettings", permission:"settingsMenu"}
+ ];
+
+ menus.forEach(menu=>{
+  const element=$(menu.id);
+
+  if(element){
+   element.style.display =
+    (isAdmin() || currentUserPermissions[menu.permission]===true)
+     ? ""
+     : "none";
+  }
+}
+
 window.showPage=page=>{
+
+ const protectedPages = {
+  history:"historyMenu",
+  stats:"statsMenu",
+  settings:"settingsMenu"
+ };
+
+ const requiredPermission=protectedPages[page];
+
+ if(
+  requiredPermission &&
+  !isAdmin() &&
+  currentUserPermissions[requiredPermission]!==true
+ ){
+  alert("Vous n'avez pas l'autorisation d'accéder à cette page.");
+  return;
+ }
+
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
  $("page-"+page).classList.add("active");
- document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>
+  b.classList.toggle("active",b.dataset.page===page)
+ );
+
  $("pageTitle").textContent=pageNames[page];
  $("sidebar").classList.remove("open");
+
  renderAll();
  setActivity(pageNames[page]);
 };
+
 
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
