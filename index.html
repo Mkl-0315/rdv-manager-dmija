@@ -9,15 +9,104 @@
 :root{--navy:#0047AB;--blue:#0047AB;--bg:#f3f6fb;--text:#243247;--muted:#8290a5;--border:#e7ecf3}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#14243d,#315780)}
-.login-card{background:white;width:100%;max-width:410px;padding:36px;border-radius:18px}
-.login-card h2{color:var(--navy)}.login-card p{color:var(--muted)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+/* ======================================
+   DESIGN MIJA - ÉCRAN DE CONNEXION
+====================================== */
+
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 220, 210, 0.16), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(0, 150, 190, 0.18), transparent 40%),
+    linear-gradient(135deg, #071522, #102b3b, #06121e);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px;
+  box-sizing: border-box;
+  text-align: center;
+  background: rgba(12, 31, 45, 0.94);
+  border: 1px solid rgba(44, 230, 220, 0.35);
+  border-radius: 20px;
+  box-shadow:
+    0 0 25px rgba(0, 220, 210, 0.12),
+    0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.login-logo {
+  display: block;
+  width: 180px;
+  max-width: 80%;
+  height: auto;
+  margin: 0 auto 15px;
+  filter: drop-shadow(0 0 12px rgba(0, 230, 220, 0.3));
+}
+
+.login-card h2 {
+  color: #e7ffff;
+  font-size: 28px;
+  margin: 8px 0;
+  letter-spacing: 1px;
+}
+
+.login-card p {
+  color: #a9c4ce;
+  margin-bottom: 28px;
+}
+
+.login-card label {
+  display: block;
+  color: #c8e9ed;
+  text-align: left;
+}
+
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #102c3d;
+  color: white;
+  border: 1px solid #31576a;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #24d6ce;
+  box-shadow: 0 0 8px rgba(36, 214, 206, 0.25);
+}
+
+.login-card .btn-primary {
+  background: linear-gradient(135deg, #16bdb5, #087f91);
+  border: none;
+  color: white;
+  border-radius: 9px;
+  font-weight: bold;
+  padding: 13px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(22, 189, 181, 0.2);
+}
+
+/* ======================================
+   APPLICATION ET MENU LATERAL
+====================================== */
+
 #app{display:none;min-height:100vh}
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;z-index:5}
 .brand{padding:0 12px 28px;border-bottom:1px solid #ffffff20}
-.brand-name{font-size:20px;font-weight:800}.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
-    
+.brand-name{font-size:20px;font-weight:800}
+.brand-sub{font-size:11px;color:#a9bad0;margin-top:6px;letter-spacing:1.5px}
+
 .brand-header{
   display:flex;
   align-items:center;
@@ -38,12 +127,21 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .creator-signature{font-size:11px;color:#d4dfed;margin-top:5px;margin-bottom:5px;font-weight:600}
 .main{margin-left:250px;min-height:100vh}
 .topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}
-.page-title{font-size:20px;font-weight:750}.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.page-title{font-size:20px;font-weight:750}
+.top-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .user-area{display:flex;align-items:center;gap:12px;font-size:13px;color:#637188;position:relative}
 .avatar{width:36px;height:36px;border-radius:50%;background:#e8effa;color:var(--blue);display:grid;place-items:center;font-weight:bold}
 .content{padding:30px 34px;max-width:1500px;margin:auto}
-.page{display:none}.page.active{display:block}
-.welcome{margin-bottom:25px}.welcome h2{margin:0 0 7px;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.page{display:none}
+.page.active{display:block}
+
+/* ======================================
+   ACCUEIL ET TABLEAU DE BORD
+====================================== */
+
+.welcome{margin-bottom:25px}
+.welcome h2{margin:0 0 7px;font-size:22px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:22px 0}
 .stat-card,.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px}
 .stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
@@ -64,6 +162,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .kpi-card.today{background:#fff8df;border:1px solid #f2dfa1;border-left:5px solid #e5ad28;margin:15px 0 22px;padding:17px 20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .today-label{font-size:14px;font-weight:700;color:#775719}
 .today-number{font-size:28px;font-weight:800;color:#9a6b0b}
+
+/* ======================================
+   GRAPHIQUES
+====================================== */
+
 .month-chart{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin:18px 0 22px}
 .month-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .month-chart-head h3{font-size:15px;margin:0}
@@ -80,13 +183,21 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
 .panel-head h3{font-size:15px;margin:0}
+
+/* ======================================
+   BOUTONS ET FORMULAIRES
+====================================== */
+
 .btn{border:0;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:650}
-.btn-primary{background:var(--blue);color:white}.btn-light{background:#edf2f8;color:#42536b}
-.btn-success{background:#e5f6ef;color:#16865f}.btn-danger{background:#fff0f0;color:#c44b52}
+.btn-primary{background:var(--blue);color:white}
+.btn-light{background:#edf2f8;color:#42536b}
+.btn-success{background:#e5f6ef;color:#16865f}
+.btn-danger{background:#fff0f0;color:#c44b52}
 .btn-small{padding:7px 10px;font-size:11px}
 .trash-btn{width:34px;height:30px;padding:4px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
 .field label{font-size:12px;font-weight:700;color:#536176}
 .field input,.field select,.field textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:11px 12px;background:white;color:var(--text);outline:none}
 .field textarea{min-height:85px;resize:vertical}
@@ -98,6 +209,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .heat-options{padding:8px 12px 12px;border-top:1px solid var(--border);display:grid;gap:10px}
 .heat-options label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:normal;color:var(--text);cursor:pointer}
 .heat-options input{width:auto}
+
+/* ======================================
+   TABLEAUX ET STATUTS
+====================================== */
+
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:700px}
 th{text-align:left;font-size:11px;text-transform:uppercase;color:#8794a7;background:#f8fafd;padding:12px}
@@ -108,6 +224,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .quick-actions{display:flex;gap:10px;flex-wrap:wrap}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
 .client-row-pending,.appointment-row-pending{background:#fff}
+
 /* Couleurs renforcées des lignes des fiches clients et rendez-vous */
 
 .client-row-ok,.appointment-row-ok{
@@ -135,6 +252,7 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .client-row-nrp:hover,.appointment-row-nrp:hover{
     background:#6699FF;
 }
+
 .client-row-pending:hover,.appointment-row-pending:hover{background:#f8fafc}
 .expert-status-select{font-size:12px;font-weight:700;padding:8px;border-radius:7px;border:1px solid #cbd5e1;min-width:145px;cursor:pointer}
 .status-ok{background:#e5f7ed;color:#008000;border-color:#008000}
@@ -151,6 +269,11 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .filter-btn.f-ko{background:#ffeded;color:#FF0000}
 .filter-btn.f-nrp{background:#e8efff;color:#0047AB}
 .filter-btn.f-pending{background:white;color:#475569}
+
+/* ======================================
+   RAPPELS ET FENÊTRES
+====================================== */
+
 .reminder-banner{display:none;background:#fff2e8;border:1px solid #ffd5b7;border-radius:12px;padding:15px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:12px}
 .reminder-banner.show{display:flex}
 .alarm-overlay,.modal-overlay{display:none;position:fixed;inset:0;background:#101b2dcc;z-index:20;align-items:center;justify-content:center;padding:18px}
@@ -176,7 +299,10 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .bar{width:70%;max-width:45px;background:#4c83d4;border-radius:5px 5px 0 0;min-height:3px}
 .mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--navy)}
 
-/* PROFIL ET COLLABORATEURS */
+/* ======================================
+   PROFIL ET COLLABORATEURS
+====================================== */
+
 .online-indicator{border:1px solid #dce8e1;background:#f0faf4;color:#16865f;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:5px}
 .presence-popover{display:none;position:absolute;right:0;top:48px;width:290px;max-height:380px;overflow:auto;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 35px #14243d25;padding:15px;z-index:30}
@@ -188,17 +314,51 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .profile-box{max-width:550px}
 .lock-warning{background:#fff6e5;border:1px solid #f1d18a;color:#76540b;border-radius:9px;padding:12px;margin:12px 0;font-size:12px;line-height:1.6}
 
-@media(max-width:1000px){.stats-grid,.dashboard-kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 15px}.content{padding:20px 14px}.form-grid,.detail-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid,.dashboard-kpis{gap:10px}.stat-card,.kpi-card{padding:14px}.modal-box{padding:17px}.detail-section{padding:15px}.user-area{gap:6px}.user-area>span{max-width:75px;overflow:hidden;text-overflow:ellipsis}.online-indicator{padding:6px 8px;font-size:10px}.avatar{width:31px;height:31px}}
-@media(max-width:420px){.dashboard-kpis{grid-template-columns:1fr 1fr}.kpi-number{font-size:25px}.kpi-card{padding:12px}}
- /* Masquer les boutons d'archivage et de suppression
-   pour les utilisateurs qui ne sont pas administrateurs */
+/* ======================================
+   ADAPTATION AUX MOBILES
+====================================== */
+
+@media(max-width:1000px){
+  .stats-grid,.dashboard-kpis{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:700px){
+  .sidebar{transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .mobile-menu{display:block}
+  .topbar{padding:0 15px}
+  .content{padding:20px 14px}
+  .form-grid,.detail-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .stats-grid,.dashboard-kpis{gap:10px}
+  .stat-card,.kpi-card{padding:14px}
+  .modal-box{padding:17px}
+  .detail-section{padding:15px}
+  .user-area{gap:6px}
+  .user-area>span{max-width:75px;overflow:hidden;text-overflow:ellipsis}
+  .online-indicator{padding:6px 8px;font-size:10px}
+  .avatar{width:31px;height:31px}
+}
+
+@media(max-width:420px){
+  .dashboard-kpis{grid-template-columns:1fr 1fr}
+  .kpi-number{font-size:25px}
+  .kpi-card{padding:12px}
+}
+
+/* ======================================
+   SECURITE - MASQUER LES BOUTONS
+   POUR LES UTILISATEURS NON ADMINISTRATEURS
+====================================== */
 
 body:not(.admin-user) .trash-btn,
 body:not(.admin-user) button[onclick^="deleteAppointment("],
 body:not(.admin-user) button[onclick^="deleteClient("] {
     display: none !important;
 }
+
 </style>
 </head>
 <body>
