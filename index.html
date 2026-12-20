@@ -437,7 +437,7 @@ function isAdmin(){
  return currentUser?.email?.toLowerCase() === ADMIN_EMAIL;
 }
 
-let currentUser=null,clients=[],appointments=[],activeAlarm=null,soundEnabled=false,audioContext=null;
+let currentUser=null,clients=[],appointments=[],authorizedUsers=[],activeAlarm=null,soundEnabled=false,audioContext=null;
 let alarmedIds=new Set(),agendaStatusFilter="all",clientStatusFilter="all";
 
 let myPseudo="";
