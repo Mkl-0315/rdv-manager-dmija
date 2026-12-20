@@ -662,6 +662,7 @@ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.onclick=()=>showPa
 // AFFICHAGE DES UTILISATEURS
 // ======================================
 
+
 function renderAuthorizedUsers(){
 
  if(!isAdmin())return;
@@ -671,21 +672,96 @@ function renderAuthorizedUsers(){
 
     const profile = userProfiles[u.id] || {};
     const pseudo = profile.pseudo || "Pseudo non renseigné";
+    const permissions = {
+      ...defaultPermissions(),
+      ...(u.permissions || {})
+    };
+
+    const groups = [...new Set(PERMISSIONS.map(p=>p.group))];
 
     return `
-      <div class="panel" style="margin-bottom:10px">
+      <div class="panel" style="margin-bottom:15px">
+
         <strong>${esc(pseudo)}</strong>
+
         <p style="font-size:13px;color:#68778d">
           ${esc(u.email || "")}
         </p>
-        <span class="badge">
-          ${u.active===true?"Compte actif":"Compte désactivé"}
-        </span>
+
+        <p>
+          <span class="badge">
+            ${u.active===true?"Compte actif":"Compte désactivé"}
+          </span>
+        </p>
+
+        <h4>Autorisations d'accès</h4>
+
+        ${groups.map(group=>`
+          <div style="margin-top:12px;padding:10px;border:1px solid #e1e7ef;border-radius:8px">
+
+            <strong>${esc(group)}</strong>
+
+            ${PERMISSIONS.filter(p=>p.group===group).map(p=>`
+              <label style="display:flex;align-items:center;gap:9px;margin-top:9px;font-size:14px">
+                <input
+                  type="checkbox"
+                  id="perm_${u.id}_${p.id}"
+                  ${permissions[p.id]===true?"checked":""}
+                  style="width:17px;height:17px"
+                >
+                ${esc(p.label)}
+              </label>
+            `).join("")}
+
+          </div>
+        `).join("")}
+
+        <button
+          type="button"
+          onclick="saveUserPermissions('${u.id}')"
+          style="margin-top:15px"
+        >
+          Enregistrer les autorisations
+        </button>
+
       </div>
     `;
   }).join("")
   : "<p>Aucun collaborateur enregistré.</p>";
 }
+
+async function saveUserPermissions(uid){
+
+ if(!isAdmin()){
+  alert("Accès réservé à l'administrateur.");
+  return;
+ }
+
+ const permissions={};
+
+ PERMISSIONS.forEach(p=>{
+  const checkbox=$("perm_"+uid+"_"+p.id);
+  permissions[p.id]=checkbox ? checkbox.checked : false;
+ });
+
+ try{
+
+  await updateDoc(doc(db,"authorizedUsers",uid),{
+   permissions:permissions,
+   permissionsUpdatedAt:serverTimestamp(),
+   permissionsUpdatedBy:currentUser.uid
+  });
+
+  alert("Les autorisations ont été enregistrées avec succès.");
+
+ }catch(err){
+
+  console.error("Enregistrement des autorisations :",err);
+  alert("Impossible d'enregistrer les autorisations : "+err.message);
+
+ }
+}
+
 function startListeners(){
  onSnapshot(collection(db,"clients"),snap=>{
   clients=snap.docs.map(d=>({id:d.id,...d.data()}));
