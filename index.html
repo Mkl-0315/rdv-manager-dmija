@@ -29,72 +29,307 @@ button{cursor:pointer}
     linear-gradient(135deg, #071522, #102b3b, #06121e);
 }
 
-.login-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 38px 32px;
+
+/* ===== ÉCRAN DE CONNEXION MIJA ===== */
+
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
   box-sizing: border-box;
-  text-align: center;
-  background: rgba(12, 31, 45, 0.94);
-  border: 1px solid rgba(44, 230, 220, 0.35);
-  border-radius: 20px;
-  box-shadow:
-    0 0 25px rgba(0, 220, 210, 0.12),
-    0 15px 45px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 224, 218, 0.18), transparent 48%),
+    linear-gradient(135deg, #06121d, #0b2734 48%, #03121c);
 }
 
-.login-logo {
-  display: block;
-  width: 180px;
-  max-width: 80%;
-  height: auto;
-  margin: 0 auto 15px;
-  filter: drop-shadow(0 0 12px rgba(0, 230, 220, 0.3));
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px 42px 35px;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(13, 34, 48, 0.98), rgba(3, 17, 28, 0.98));
+  border: 2px solid rgba(31, 220, 225, 0.8);
+  border-radius: 12px;
+  box-shadow:
+    0 0 12px rgba(0, 235, 235, 0.55),
+    0 0 35px rgba(0, 190, 220, 0.28),
+    inset 0 0 25px rgba(0, 190, 220, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Emblème MJ */
+
+.login-emblem {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 5px solid #55e6df;
+  background:
+    radial-gradient(circle at 35% 25%, #e8ffff, #45bcb8 25%, #07566a 62%, #031b2a 100%);
+  box-shadow:
+    0 0 12px #36e8e1,
+    0 0 30px rgba(0, 220, 230, 0.55),
+    inset 0 0 20px rgba(255, 255, 255, 0.55);
+}
+
+.login-emblem::before,
+.login-emblem::after {
+  content: "";
+  position: absolute;
+  border: 2px solid rgba(168, 255, 250, 0.8);
+  border-radius: 50%;
+}
+
+.login-emblem::before {
+  inset: 9px;
+}
+
+.login-emblem::after {
+  inset: -12px;
+  border-color: rgba(35, 218, 220, 0.35);
+}
+
+.emblem-letters {
+  color: #eaffff;
+  font-size: 53px;
+  font-weight: 900;
+  letter-spacing: -5px;
+  text-shadow:
+    2px 3px 2px #003c4b,
+    0 0 10px #fff;
+}
+
+.emblem-phone {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  width: 32px;
+  height: 32px;
+  color: #eaffff;
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+.emblem-phone svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Logo MiJa */
+
+.login-brand {
+  margin: 5px 0 0;
+  font-family: Georgia, serif;
+  font-size: 58px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  color: #c7f6f4;
+  background: linear-gradient(180deg, #ffffff 5%, #8edbd9 35%, #368f9a 65%, #e8ffff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 4px 2px #00151f);
 }
 
 .login-card h2 {
-  color: #e7ffff;
-  font-size: 28px;
-  margin: 8px 0;
+  margin: 8px 0 5px;
+  color: #ffffff;
+  font-size: 31px;
+  font-weight: 800;
   letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-.login-card p {
-  color: #a9c4ce;
-  margin-bottom: 28px;
+.login-card .login-subtitle {
+  margin: 0 0 22px;
+  color: #e0f6f8;
+  font-size: 15px;
+  font-style: italic;
 }
 
-.login-card label {
-  display: block;
-  color: #c8e9ed;
-  text-align: left;
+/* Ligne lumineuse */
+
+.login-divider {
+  height: 2px;
+  margin: 0 0 25px;
+  background: linear-gradient(90deg, transparent, #29f2ec, #ffffff, #29f2ec, transparent);
+  box-shadow: 0 0 10px #22e8e8;
 }
 
-.login-card input {
-  width: 100%;
-  box-sizing: border-box;
-  background: #102c3d;
+/* Champs de connexion */
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 17px;
+  height: 52px;
+  background: rgba(5, 27, 42, 0.9);
+  border: 1px solid #238b9b;
+  border-radius: 8px;
+  box-shadow: inset 0 0 10px rgba(0, 210, 220, 0.08);
+}
+
+.login-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  color: #5de5e4;
+  flex-shrink: 0;
+}
+
+.login-input-icon svg,
+.login-eye-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.login-card .login-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  padding: 0 10px 0 0;
   color: white;
-  border: 1px solid #31576a;
-  border-radius: 9px;
-  padding: 12px;
-}
-
-.login-card input:focus {
-  outline: none;
-  border-color: #24d6ce;
-  box-shadow: 0 0 8px rgba(36, 214, 206, 0.25);
-}
-
-.login-card .btn-primary {
-  background: linear-gradient(135deg, #16bdb5, #087f91);
+  background: transparent;
   border: none;
+  outline: none;
+  box-shadow: none;
+  font-size: 15px;
+}
+
+.login-card .login-input-wrap input::placeholder {
+  color: #a9c4ce;
+  opacity: 1;
+}
+
+.login-card .login-input-wrap:focus-within {
+  border-color: #51f5ef;
+  box-shadow: 0 0 12px rgba(36, 230, 225, 0.3);
+}
+
+.login-eye-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  color: #72cdd0;
+}
+
+/* Bouton de connexion */
+
+.login-submit {
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+  border: 1px solid #63f7ff;
+  border-radius: 8px;
   color: white;
-  border-radius: 9px;
+  background: linear-gradient(110deg, #0875dc, #08b9ed, #0875dc);
+  box-shadow:
+    0 0 12px rgba(0, 174, 255, 0.55),
+    inset 0 1px 3px rgba(255, 255, 255, 0.35);
+  font-size: 17px;
   font-weight: bold;
-  padding: 13px;
   cursor: pointer;
-  box-shadow: 0 0 14px rgba(22, 189, 181, 0.2);
+}
+
+.login-submit:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 20px rgba(0, 190, 255, 0.8);
+}
+
+.login-submit-icon {
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+/* Séparateur OU */
+
+.login-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 23px 0 18px;
+  color: #c7e9ec;
+}
+
+.login-or span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #438c99);
+}
+
+.login-or span:last-child {
+  background: linear-gradient(90deg, #438c99, transparent);
+}
+
+.login-or label {
+  color: #d8f4f5;
+  font-size: 13px;
+}
+
+/* Mot de passe oublié */
+
+.login-forgot {
+  display: inline-block;
+  color: #46e5df;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-forgot:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px #39e9e6;
+}
+
+/* Message de connexion */
+
+.login-card #loginMessage {
+  margin-top: 12px;
+  color: #ffffff;
+}
+
+/* Affichage mobile */
+
+@media (max-width: 520px) {
+  #loginScreen {
+    padding: 15px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .login-emblem {
+    width: 120px;
+    height: 120px;
+  }
+
+  .login-brand {
+    font-size: 48px;
+  }
+
+  .login-card h2 {
+    font-size: 26px;
+  }
 }
 
 /* ======================================
