@@ -1147,8 +1147,26 @@ console.log("ADMIN :",isAdmin(),"EMAIL :",currentUser?.email);
   await loadMyProfile();
   startListeners();
   await startPresence();
-  setActivity("Tableau de bord");
 
+  // Restaurer le dernier menu ouvert
+  const savedPage = localStorage.getItem("rdvManagerLastPage") || "dashboard";
+
+  const protectedPages = {
+    history: "historyMenu",
+    stats: "statsMenu",
+    settings: "settingsMenu"
+  };
+
+  const requiredPermission = protectedPages[savedPage];
+
+  const pageToOpen =
+    requiredPermission &&
+    !isAdmin() &&
+    currentUserPermissions[requiredPermission] !== true
+      ? "dashboard"
+      : ($("page-" + savedPage) ? savedPage : "dashboard");
+
+  window.showPage(pageToOpen);
  }else{
 
   $("app").style.display="none";
