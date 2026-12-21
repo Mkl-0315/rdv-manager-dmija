@@ -1542,6 +1542,7 @@ onSnapshot(collection(db,"clients"),snap=>{
   clients=snap.docs.map(d=>({id:d.id,...d.data()}));
 
   renderClients();
+renderInstallations();
   renderDashboard();
   renderAgenda();
   renderHistory();
