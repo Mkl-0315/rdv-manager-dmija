@@ -1938,8 +1938,9 @@ console.log("DATE CLIENT :", fullName(c), c.createdAt, c.creationDate, c.created
    <td>${esc(worksArray(c).join(" / ")||"—")}</td>
    <td>${esc(fmtDateOnly(createdValue(c)))}</td>
    <td>${esc(c.taxStatus||"En attente")}</td>
-   <td><select class="expert-status-select ${expertSelectClass(s)}" onchange="updateExpertStatus('${c.id}',this.value)">
+<td><select class="expert-status-select ${expertSelectClass(s)}" onchange="updateExpertStatus('${c.id}',this.value)">
     <option value="À rappeler" ${s==="À rappeler"?"selected":""}>Pas encore rappelé</option>
+    <option value="À RAPPELER" ${s==="À RAPPELER"?"selected":""}>À RAPPELER</option>
     <option value="OK" ${s==="OK"?"selected":""}>OK</option>
     <option value="KO" ${s==="KO"?"selected":""}>KO</option>
     <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
