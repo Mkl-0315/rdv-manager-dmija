@@ -2162,7 +2162,11 @@ function renderClients(){
   const q=($("clientSearch").value||"").toLowerCase();
 
   // Filtrer les clients
-  const rows=activeClients().filter(c=>{
+const rows=activeClients().filter(c=>{
+    // Ne pas afficher ici les clients déjà programmés en installation
+    if(c.quoteSigned==="Oui" && c.installationDate){
+      return false;
+    }
     const matchesSearch=
       `${fullName(c)} ${c.contact||""} ${c.adresse||""}`
       .toLowerCase().includes(q);
