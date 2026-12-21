@@ -2075,6 +2075,7 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
 // FICHES CLIENTS
 // ======================================
 
+
 function renderClients(){
   console.log("RENDER CLIENTS EST EXECUTE");
 
@@ -2101,7 +2102,6 @@ function renderClients(){
     const recordDate=
       createdValue({createdAt:c.recordCreatedAt})||date;
 
-    // Date sans l'heure, pour le regroupement
     const dayTime=date
       ? new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime()
       : -Infinity;
@@ -2114,12 +2114,10 @@ function renderClients(){
       index:index
     };
   }).sort((a,b)=>{
-    // D'abord les journées les plus récentes
     if(a.dayTime!==b.dayTime){
       return b.dayTime-a.dayTime;
     }
 
-    // Ensuite les fiches ajoutées le plus récemment
     return b.recordTime-a.recordTime||a.index-b.index;
   });
 
@@ -2210,6 +2208,23 @@ function renderClients(){
       Aucun client trouvé pour ce filtre.
     </td></tr>`;
 }
+
+
+// Enregistrer le résultat du rappel expert
+window.updateExpertStatus=async(id,value)=>{
+  if(!["À rappeler","À RAPPELER","OK","KO","NRP"].includes(value))return;
+
+  try{
+    await updateDoc(doc(db,"clients",id),{
+      expertStatus:value,
+      expertStatusUpdatedAt:serverTimestamp(),
+      expertStatusUpdatedBy:currentUser.uid
+    });
+  }catch(err){
+    alert("Impossible d'enregistrer le résultat du rappel expert.");
+    renderClients();
+  }
+};
 
 // ======================================
 // AGENDA
