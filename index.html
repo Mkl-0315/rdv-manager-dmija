@@ -1267,11 +1267,12 @@ console.log("ADMIN :",isAdmin(),"EMAIL :",currentUser?.email);
   // Restaurer le dernier menu ouvert
   const savedPage = localStorage.getItem("rdvManagerLastPage") || "dashboard";
 
-  const protectedPages = {
-    history: "historyMenu",
-    stats: "statsMenu",
-    settings: "settingsMenu"
-  };
+const protectedPages = {
+  installations:"installationsMenu",
+  history:"historyMenu",
+  stats:"statsMenu",
+  settings:"settingsMenu"
+};
 
   const requiredPermission = protectedPages[savedPage];
 
