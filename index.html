@@ -1344,8 +1344,8 @@ function renderAuthorizedUsers(){
   : "<p>Aucun collaborateur enregistré.</p>";
 }
 
-async function saveUserPermissions(uid){
-
+window.saveUserPermissions=async(uid)=>{
+   
  if(!isAdmin()){
   alert("Accès réservé à l'administrateur.");
   return;
