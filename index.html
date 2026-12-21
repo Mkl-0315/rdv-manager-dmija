@@ -2211,7 +2211,7 @@ const creationDateInput=creationDate
  <input type="date" name="createdAt" value="${creationDateInput}" required>
 </div>
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
- <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
+ <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","À RAPPELER","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
  ${editArea("Commentaire agent","commentaire",c.commentaire)}
  ${editArea("Note après rappel de l'expert","expertNote",c.expertNote)}
  </div>
