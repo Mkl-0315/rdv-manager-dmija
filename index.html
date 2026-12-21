@@ -2520,7 +2520,27 @@ const creationDateInput=creationDate
  <div class="field"><label>Statut de l'avis d'impôt</label><select name="taxStatus">${["En attente","Mail envoyé","Reçu"].map(s=>`<option ${((c.taxStatus||"En attente")===s)?"selected":""}>${s}</option>`).join("")}</select></div>
  <div class="field"><label>Résultat du rappel expert</label><select name="expertStatus">${["À rappeler","À RAPPELER","OK","KO","NRP"].map(s=>`<option value="${s}" ${(expertStatus(c)===s)?"selected":""}>${s==="À rappeler"?"Pas encore rappelé":s}</option>`).join("")}</select></div>
  ${editArea("Commentaire agent","commentaire",c.commentaire)}
- ${editArea("Note après rappel de l'expert","expertNote",c.expertNote)}
+${editArea("Note après rappel de l'expert","expertNote",c.expertNote)}
+
+<div class="field">
+  <label>Devis signé ?</label>
+  <select name="quoteSigned">
+    <option value="Oui" ${c.quoteSigned==="Oui"?"selected":""}>Oui</option>
+    <option value="Non" ${c.quoteSigned==="Non"?"selected":""}>Non</option>
+    <option value="En attente" ${(!c.quoteSigned || c.quoteSigned==="En attente")?"selected":""}>En attente</option>
+  </select>
+</div>
+
+<div class="field">
+  <label>Date d'installation</label>
+  <input type="date" name="installationDate" value="${esc(c.installationDate||"")}">
+</div>
+
+<div class="field">
+  <label>Commentaire installation</label>
+  <textarea name="installationComment" rows="3">${esc(c.installationComment||"")}</textarea>
+</div>
+
  </div>
  <div class="form-actions">
  <button class="btn btn-primary">Enregistrer les modifications</button>
