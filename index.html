@@ -2016,6 +2016,48 @@ $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0
 // AFFICHAGE GENERAL
 // ======================================
 
+function renderInstallations(){
+
+  const search = ($("installationSearch")?.value || "").toLowerCase();
+
+  const rows = clients
+    .filter(c =>
+      !c.archived &&
+      c.quoteSigned === "Oui" &&
+      c.installationDate
+    )
+    .filter(c => {
+      const text = [
+        fullName(c),
+        c.contact || "",
+        c.adresse || "",
+        c.installationDate || "",
+        c.installationComment || ""
+      ].join(" ").toLowerCase();
+
+      return text.includes(search);
+    })
+    .sort((a,b) =>
+      String(a.installationDate).localeCompare(String(b.installationDate))
+    );
+
+  $("installationsTable").innerHTML = rows.length
+    ? rows.map(c => `
+        <tr>
+          <td><strong>${esc(fullName(c))}</strong></td>
+          <td>${esc(c.contact || "—")}</td>
+          <td>${esc(c.adresse || "—")}</td>
+          <td>${esc(c.installationDate)}</td>
+          <td>${esc(c.installationComment || "—")}</td>
+        </tr>
+      `).join("")
+    : `<tr><td colspan="5" class="empty">Aucune installation programmée.</td></tr>`;
+
+  const searchInput = $("installationSearch");
+  if(searchInput){
+    searchInput.oninput = renderInstallations;
+  }
+}
 function renderAll(){
  if(!currentUser)return;
  renderDashboard();
