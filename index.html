@@ -1277,6 +1277,7 @@ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
 // ======================================
 
 
+
 function renderAuthorizedUsers(){
 
  if(!isAdmin())return;
@@ -1286,6 +1287,7 @@ function renderAuthorizedUsers(){
 
     const profile = userProfiles[u.id] || {};
     const pseudo = profile.pseudo || "Pseudo non renseigné";
+
     const permissions = {
       ...defaultPermissions(),
       ...(u.permissions || {})
@@ -1308,50 +1310,57 @@ function renderAuthorizedUsers(){
           </span>
         </p>
 
-<details style="margin-top:15px">
-  <summary style="cursor:pointer;font-weight:700;color:#2563eb">
-    Autorisations d'accès / Modifications
-  </summary>
-  <div style="padding-top:12px">
-  
-        <h4>Autorisations d'accès</h4>
+        <details style="margin-top:15px">
 
-        ${groups.map(group=>`
-          <div style="margin-top:12px;padding:10px;border:1px solid #e1e7ef;border-radius:8px">
+          <summary style="cursor:pointer;font-weight:700;color:#2563eb">
+            Autorisations d'accès / Modifications
+          </summary>
 
-            <strong>${esc(group)}</strong>
+          <div style="padding-top:12px">
 
-            ${PERMISSIONS.filter(p=>p.group===group).map(p=>`
-              <label style="display:flex;align-items:center;gap:9px;margin-top:9px;font-size:14px">
-                <input
-                  type="checkbox"
-                  id="perm_${u.id}_${p.id}"
-                  ${permissions[p.id]===true?"checked":""}
-                  style="width:17px;height:17px"
-                >
-                ${esc(p.label)}
-              </label>
+            <h4>Autorisations d'accès</h4>
+
+            ${groups.map(group=>`
+              <div style="margin-top:12px;padding:10px;border:1px solid #e1e7ef;border-radius:8px">
+
+                <strong>${esc(group)}</strong>
+
+                ${PERMISSIONS.filter(p=>p.group===group).map(p=>`
+                  <label style="display:flex;align-items:center;gap:9px;margin-top:9px;font-size:14px">
+
+                    <input
+                      type="checkbox"
+                      id="perm_${u.id}_${p.id}"
+                      ${permissions[p.id]===true?"checked":""}
+                      style="width:17px;height:17px"
+                    >
+
+                    ${esc(p.label)}
+
+                  </label>
+                `).join("")}
+
+              </div>
             `).join("")}
 
+            <button
+              type="button"
+              onclick="saveUserPermissions('${u.id}')"
+              style="margin-top:15px"
+            >
+              Enregistrer les autorisations
+            </button>
+
           </div>
-        `).join("")}
 
-        <button
-          type="button"
-          onclick="saveUserPermissions('${u.id}')"
-          style="margin-top:15px"
-        >
-Enregistrer les autorisations
-</button>
+        </details>
 
-  </div>
-</details>
-
-</div>
-`;
+      </div>
+    `;
   }).join("")
   : "<p>Aucun collaborateur enregistré.</p>";
 }
+
 
 window.saveUserPermissions=async(uid)=>{
    
