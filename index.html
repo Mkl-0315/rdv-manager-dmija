@@ -2501,7 +2501,33 @@ const creationDateInput=creationDate
 
   const f=new FormData(e.target);
   const data=Object.fromEntries(f.entries());
-    const selectedCreationDate=data.createdAt;
+const rawCreationDate = data.createdAt;
+
+let selectedCreationDate = "";
+
+if (rawCreationDate instanceof Date) {
+  selectedCreationDate = [
+    rawCreationDate.getFullYear(),
+    String(rawCreationDate.getMonth() + 1).padStart(2, "0"),
+    String(rawCreationDate.getDate()).padStart(2, "0")
+  ].join("-");
+} else if (rawCreationDate && typeof rawCreationDate.toDate === "function") {
+  const d = rawCreationDate.toDate();
+
+  selectedCreationDate = [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
+} else if (typeof rawCreationDate === "string") {
+  selectedCreationDate = rawCreationDate.slice(0, 10);
+}
+
+if (!selectedCreationDate) {
+  alert("Date de création invalide. Vérifie la date saisie.");
+  return;
+}
+
 delete data.createdAt;
 
   data.chauffage=[...e.target.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
