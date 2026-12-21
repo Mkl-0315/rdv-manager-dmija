@@ -607,6 +607,105 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
     display: none !important;
 }
 
+/* ==========================================
+   NOUVELLE PRESENTATION DES FICHES CLIENTS
+========================================== */
+
+/* Espacement entre les fiches */
+.table-wrap table {
+    border-collapse: separate !important;
+    border-spacing: 0 7px !important;
+}
+
+/* En-têtes */
+.table-wrap thead th {
+    background: #f4f6fa;
+    padding: 12px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Base des fiches */
+#clientsTable tr td {
+    padding: 13px 10px;
+    border-bottom: none !important;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+/* Fiche verte : OK */
+#clientsTable tr.client-row-ok td {
+    background: #e4f7ec !important;
+}
+
+/* Fiche rouge : KO */
+#clientsTable tr.client-row-ko td {
+    background: #fff0ed !important;
+}
+
+/* Fiche bleue : NRP */
+#clientsTable tr.client-row-nrp td {
+    background: #e5f6fa !important;
+}
+
+/* Fiche orange : A RAPPELER */
+#clientsTable tr.client-row-a-rappeler td {
+    background: #fff0e5 !important;
+}
+
+/* Fiche blanche : pas encore rappelé */
+#clientsTable tr.client-row-pending td {
+    background: #ffffff !important;
+}
+
+/* Bordure colorée à gauche */
+#clientsTable tr.client-row-ok td:first-child {
+    border-left: 3px solid #16b86a;
+}
+
+#clientsTable tr.client-row-ko td:first-child {
+    border-left: 3px solid #f06455;
+}
+
+#clientsTable tr.client-row-nrp td:first-child {
+    border-left: 3px solid #13a8c0;
+}
+
+#clientsTable tr.client-row-a-rappeler td:first-child {
+    border-left: 3px solid #FF7518;
+}
+
+#clientsTable tr.client-row-pending td:first-child {
+    border-left: 3px solid #d5dce5;
+}
+
+/* Coins arrondis des fiches */
+#clientsTable tr td:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+#clientsTable tr td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Menus déroulants arrondis */
+#clientsTable .expert-status-select {
+    border-radius: 20px !important;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Boutons d'action arrondis */
+#clientsTable .btn {
+    border-radius: 8px;
+}
+
+/* Survol des fiches */
+#clientsTable tr:hover td {
+    filter: brightness(0.97);
+}
+
    
 </style>
 </head>
