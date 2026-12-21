@@ -1052,8 +1052,14 @@ const activeAppointments=()=>appointments.filter(a=>a.status!=="Supprimé");
 const expertStatus=c=>c.expertStatus||"À rappeler";
 const appointmentExpertStatus=a=>expertStatus(clientFor(a));
 const heatingArray=c=>Array.isArray(c.chauffage)?c.chauffage:(c.chauffage?[c.chauffage]:[]);
-const expertRowClass=c=>({"OK":"client-row-ok","KO":"client-row-ko","NRP":"client-row-nrp","À rappeler":"client-row-pending"}[expertStatus(c)]||"client-row-pending");
-const appointmentRowClass=a=>({"OK":"appointment-row-ok","KO":"appointment-row-ko","NRP":"appointment-row-nrp","À rappeler":"appointment-row-pending"}[appointmentExpertStatus(a)]||"appointment-row-pending");
+const expertRowClass=c=>({
+  "OK":"client-row-ok",
+  "KO":"client-row-ko",
+  "NRP":"client-row-nrp",
+  "À rappeler":"client-row-pending",
+  "À RAPPELER":"client-row-a-rappeler"
+}[expertStatus(c)]||"client-row-pending");
+   const appointmentRowClass=a=>({"OK":"appointment-row-ok","KO":"appointment-row-ko","NRP":"appointment-row-nrp","À rappeler":"appointment-row-pending"}[appointmentExpertStatus(a)]||"appointment-row-pending");
 const expertSelectClass=s=>({
   "OK":"status-ok",
   "KO":"status-ko",
