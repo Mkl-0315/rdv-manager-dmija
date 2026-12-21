@@ -2075,14 +2075,15 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
 // FICHES CLIENTS
 // ======================================
 
-   function renderClients(){
+function renderClients(){
   console.log("RENDER CLIENTS EST EXECUTE");
 
   const q=($("clientSearch").value||"").toLowerCase();
 
-  // Filtrer les clients selon la recherche et le statut
+  // Filtrer les clients
   const rows=activeClients().filter(c=>{
-    const matchesSearch=`${fullName(c)} ${c.contact||""} ${c.adresse||""}`
+    const matchesSearch=
+      `${fullName(c)} ${c.contact||""} ${c.adresse||""}`
       .toLowerCase().includes(q);
 
     const matchesFilter=
@@ -2092,19 +2093,37 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
     return matchesSearch&&matchesFilter;
   });
 
-  // Récupérer les dates et classer les fiches
-  const sortedRows=rows.map((c,index)=>({
-    client:c,
-    date:createdValue(c),
-    index:index
-  })).sort((a,b)=>{
-    const dateA=a.date?a.date.getTime():-Infinity;
-    const dateB=b.date?b.date.getTime():-Infinity;
+  // Préparer les dates et les heures de création
+  const sortedRows=rows.map((c,index)=>{
+    const date=createdValue(c);
 
-    return dateB-dateA || a.index-b.index;
+    // Heure réelle d'ajout de la fiche
+    const recordDate=
+      createdValue({createdAt:c.recordCreatedAt})||date;
+
+    // Date sans l'heure, pour le regroupement
+    const dayTime=date
+      ? new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime()
+      : -Infinity;
+
+    return {
+      client:c,
+      date:date,
+      dayTime:dayTime,
+      recordTime:recordDate?recordDate.getTime():-Infinity,
+      index:index
+    };
+  }).sort((a,b)=>{
+    // D'abord les journées les plus récentes
+    if(a.dayTime!==b.dayTime){
+      return b.dayTime-a.dayTime;
+    }
+
+    // Ensuite les fiches ajoutées le plus récemment
+    return b.recordTime-a.recordTime||a.index-b.index;
   });
 
-  // Regrouper les fiches par journée
+  // Construire le tableau avec les séparateurs de dates
   let html="";
   let currentDate="";
 
@@ -2116,7 +2135,6 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
       ? `${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`
       : "date-inconnue";
 
-    // Ajouter un séparateur lorsqu'on change de journée
     if(dateKey!==currentDate){
       currentDate=dateKey;
 
@@ -2130,8 +2148,6 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
     }
 
     const s=expertStatus(c);
-
-    console.log("DATE CLIENT :",fullName(c),c.createdAt,c.creationDate,c.created_at);
 
     html+=`
       <tr class="${expertRowClass(c)}">
@@ -2194,36 +2210,6 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
       Aucun client trouvé pour ce filtre.
     </td></tr>`;
 }
-   
-window.updateExpertStatus=async(id,value)=>{
- if(!["À rappeler","À RAPPELER","OK","KO","NRP"].includes(value))return;
-
- try{
-  await updateDoc(doc(db,"clients",id),{
-   expertStatus:value,
-   expertStatusUpdatedAt:serverTimestamp(),
-   expertStatusUpdatedBy:currentUser.uid
-  });
- }catch(err){
-  alert("Impossible d'enregistrer le résultat du rappel expert.");
-  renderClients();
- }
-};
-window.updateExpertStatus=async(id,value)=>{
- if(!["À rappeler","À RAPPELER","OK","KO","NRP"].includes(value))return;
-
- try{
-  await updateDoc(doc(db,"clients",id),{
-   expertStatus:value,
-   expertStatusUpdatedAt:serverTimestamp(),
-   expertStatusUpdatedBy:currentUser.uid
-  });
- }catch(err){
-  alert("Impossible d'enregistrer le résultat du rappel expert.");
-  renderClients();
- }
-};
-
 
 // ======================================
 // AGENDA
