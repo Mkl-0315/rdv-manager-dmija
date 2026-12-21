@@ -1989,7 +1989,7 @@ console.log("DATE CLIENT :", fullName(c), c.createdAt, c.creationDate, c.created
 }
 
 window.updateExpertStatus=async(id,value)=>{
- if(!["À rappeler","OK","KO","NRP"].includes(value))return;
+ if(!["À rappeler","À RAPPELER","OK","KO","NRP"].includes(value))return;
 
  try{
   await updateDoc(doc(db,"clients",id),{
