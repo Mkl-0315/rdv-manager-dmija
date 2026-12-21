@@ -2509,6 +2509,7 @@ delete data.createdAt;
 await updateDoc(doc(db,"clients",id),{
     ...data,
     createdAt:new Date(`${selectedCreationDate}T12:00:00`),
+   recordCreatedAt:serverTimestamp(),
     updatedAt:serverTimestamp(),
     updatedBy:currentUser.uid
 });
