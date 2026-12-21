@@ -2065,6 +2065,126 @@ $("dashboardMonth").addEventListener("change",renderDashboard);
 // FICHES CLIENTS
 // ======================================
 
+   function renderClients(){
+  console.log("RENDER CLIENTS EST EXECUTE");
+
+  const q=($("clientSearch").value||"").toLowerCase();
+
+  // Filtrer les clients selon la recherche et le statut
+  const rows=activeClients().filter(c=>{
+    const matchesSearch=`${fullName(c)} ${c.contact||""} ${c.adresse||""}`
+      .toLowerCase().includes(q);
+
+    const matchesFilter=
+      clientStatusFilter==="all"||
+      expertStatus(c)===clientStatusFilter;
+
+    return matchesSearch&&matchesFilter;
+  });
+
+  // Récupérer les dates et classer les fiches
+  const sortedRows=rows.map((c,index)=>({
+    client:c,
+    date:createdValue(c),
+    index:index
+  })).sort((a,b)=>{
+    const dateA=a.date?a.date.getTime():-Infinity;
+    const dateB=b.date?b.date.getTime():-Infinity;
+
+    return dateB-dateA || a.index-b.index;
+  });
+
+  // Regrouper les fiches par journée
+  let html="";
+  let currentDate="";
+
+  sortedRows.forEach(item=>{
+    const c=item.client;
+    const date=item.date;
+
+    const dateKey=date
+      ? `${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`
+      : "date-inconnue";
+
+    // Ajouter un séparateur lorsqu'on change de journée
+    if(dateKey!==currentDate){
+      currentDate=dateKey;
+
+      html+=`
+        <tr class="client-date-group">
+          <td colspan="8">
+            ${date?fmtDateOnly(date):"Date non renseignée"}
+          </td>
+        </tr>
+      `;
+    }
+
+    const s=expertStatus(c);
+
+    console.log("DATE CLIENT :",fullName(c),c.createdAt,c.creationDate,c.created_at);
+
+    html+=`
+      <tr class="${expertRowClass(c)}">
+        <td>
+          <strong>${esc(fullName(c))}</strong><br>
+          <small>${esc(c.email||"")}</small>
+        </td>
+
+        <td>${esc(c.contact||"—")}</td>
+
+        <td>${esc(c.adresse||"—")}</td>
+
+        <td>${esc(worksArray(c).join(" / ")||"—")}</td>
+
+        <td>${esc(fmtDateOnly(date))}</td>
+
+        <td>${esc(c.taxStatus||"En attente")}</td>
+
+        <td>
+          <select class="expert-status-select ${expertSelectClass(s)}"
+            onchange="updateExpertStatus('${c.id}',this.value)">
+
+            <option value="À rappeler" ${s==="À rappeler"?"selected":""}>
+              Pas encore rappelé
+            </option>
+
+            <option value="À RAPPELER" ${s==="À RAPPELER"?"selected":""}>
+              À RAPPELER
+            </option>
+
+            <option value="OK" ${s==="OK"?"selected":""}>OK</option>
+
+            <option value="KO" ${s==="KO"?"selected":""}>KO</option>
+
+            <option value="NRP" ${s==="NRP"?"selected":""}>NRP</option>
+          </select>
+        </td>
+
+        <td>
+          <div class="quick-actions">
+            <button class="btn btn-primary btn-small"
+              onclick="openClient('${c.id}')">
+              Voir la fiche
+            </button>
+
+            <button class="btn btn-danger btn-small trash-btn"
+              title="Archiver cette fiche client"
+              aria-label="Archiver cette fiche client"
+              onclick="deleteClient('${c.id}')">
+              🗑
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+
+  $("clientsTable").innerHTML=html||
+    `<tr><td colspan="8" class="empty">
+      Aucun client trouvé pour ce filtre.
+    </td></tr>`;
+}
+   
 window.updateExpertStatus=async(id,value)=>{
  if(!["À rappeler","À RAPPELER","OK","KO","NRP"].includes(value))return;
 
