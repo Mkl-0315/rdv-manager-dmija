@@ -501,7 +501,12 @@ td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertic
 .status-ko{background:#ffeded;color:#FF0000;border-color:#FF0000}
 .status-nrp{background:#e8efff;color:#0047AB;border-color:#0047AB}
 .status-pending{background:white;color:#475569}
-.status-a-rappeler{background:#fff0e5;color:#FF7518;border-color:#FF7518}
+.status-a-rappeler {
+    background: #fff0e5 !important;
+    color: #FF7518 !important;
+    border: 1px solid #FF7518 !important;
+    font-weight: 700;
+}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 17px;font-size:11px;color:#536176}
 .legend-item{display:flex;align-items:center;gap:6px}
 .legend-color{width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
@@ -601,15 +606,7 @@ body:not(.admin-user) button[onclick^="deleteAppointment("],
 body:not(.admin-user) button[onclick^="deleteClient("] {
     display: none !important;
 }
-   .status-a-rappeler {
-  background-color: #FF7518 !important;
-  color: #fff !important;
-}
-.status-a-rappeler {
-  background-color: #FF7518 !important;
-  color: #fff !important;
-  border-color: #FF7518 !important;
-}
+
    
 </style>
 </head>
