@@ -2519,6 +2519,8 @@ await updateDoc(doc(db,"clients",id),{
 await releaseCurrentLock();
 
 const updatedClient = await getDoc(doc(db,"clients",id));
+     console.log("DATE APRÈS ENREGISTREMENT :", updatedClient.data().createdAt);
+console.log("DATE CHOISIE :", selectedCreationDate);
 
 if(updatedClient.exists()){
   const index = clients.findIndex(x=>x.id===id);
