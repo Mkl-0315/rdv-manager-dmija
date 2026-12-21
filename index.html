@@ -956,6 +956,36 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 </div>
 </section>
 
+<!-- PAGE INSTALLATIONS -->
+<section class="page" id="page-installations">
+  <div class="welcome">
+    <h2>Installations</h2>
+    <p>Retrouvez les clients ayant signé leur devis et dont la date d'installation est programmée.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Liste des installations</h3>
+      <input class="search" id="installationSearch" placeholder="Rechercher un client...">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom et prénom</th>
+            <th>Contact</th>
+            <th>Adresse</th>
+            <th>Date d'installation</th>
+            <th>Commentaire</th>
+          </tr>
+        </thead>
+        <tbody id="installationsTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="page-agenda">
 <div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez, modifiez ou supprimez vos rendez-vous. Les couleurs correspondent au résultat du rappel expert.</p></div>
 <div class="panel">
