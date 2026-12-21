@@ -1077,10 +1077,13 @@ let currentUser=null,clients=[],appointments=[],authorizedUsers=[],userProfiles=
 
 // AUTORISATIONS INDIVIDUELLES DES COLLABORATEURS
 
-const PERMISSIONS = [
+   const PERMISSIONS = [
   { id:"dashboard", label:"Accéder au tableau de bord", group:"Menus" },
 
   { id:"clientsMenu", label:"Accéder au menu Clients", group:"Menus" },
+  { id:"installationsMenu", label:"Accéder au menu Installations", group:"Menus" },
+
+  { id:"viewClients", label:"Consulter les fiches clients", group:"Clients" },
   { id:"viewClients", label:"Consulter les fiches clients", group:"Clients" },
   { id:"addClients", label:"Ajouter des fiches clients", group:"Clients" },
   { id:"editClients", label:"Modifier les fiches clients", group:"Clients" },
