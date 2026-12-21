@@ -1320,11 +1320,12 @@ const pageNames={
 
 function applyMenuPermissions(){
 
- const menus = [
+const menus = [
+  {id:"menuInstallations", permission:"installationsMenu"},
   {id:"menuHistory", permission:"historyMenu"},
   {id:"menuStats", permission:"statsMenu"},
   {id:"menuSettings", permission:"settingsMenu"}
- ];
+];
 
  menus.forEach(menu=>{
   const element=$(menu.id);
