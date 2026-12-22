@@ -1148,6 +1148,7 @@ function isAdmin(){
 
 let currentUser=null,clients=[],appointments=[],authorizedUsers=[],userProfiles={},activeAlarm=null,soundEnabled=false,audioContext=null;
 let unsubscribeListeners = [];
+let authInitialized = false;
 
 // AUTORISATIONS INDIVIDUELLES DES COLLABORATEURS
 
@@ -1271,6 +1272,16 @@ $("loginForm").addEventListener("submit",async e=>{
 onAuthStateChanged(auth,async user=>{
 
  const previousUser=currentUser;
+
+ if(!authInitialized){
+  authInitialized = true;
+
+  if(!user){
+   $("loginScreen").style.display="flex";
+   $("app").style.display="none";
+   return;
+  }
+ }
 
  if(!user&&previousUser){
   await releaseCurrentLock();
