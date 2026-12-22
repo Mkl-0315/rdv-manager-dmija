@@ -2189,6 +2189,100 @@ function renderDashboard(){
  const up=activeAppointments().filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
 
  $("dashboardAppointments").innerHTML=up.length?`<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>${up.slice(0,6).map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Aucun rendez-vous à venir.</div>`;
+ // INSTALLATIONS À VENIR
+ const todayKey = [
+   now.getFullYear(),
+   String(now.getMonth()+1).padStart(2,"0"),
+   String(now.getDate()).padStart(2,"0")
+ ].join("-");
+
+ const upcomingInstallations = clients
+   .filter(c =>
+     !c.archived &&
+     c.quoteSigned === "Oui" &&
+     c.installationDate &&
+     String(c.installationDate).slice(0,10) >= todayKey
+   )
+   .sort((a,b) =>
+     String(a.installationDate).localeCompare(String(b.installationDate))
+   );
+
+ // Compteur
+ $("upcomingInstallationsCount").textContent =
+   upcomingInstallations.length;
+
+ // Liste des clients et dates
+ $("upcomingInstallationsList").innerHTML =
+   upcomingInstallations.length
+   ? `<div class="table-wrap">
+       <table>
+         <thead>
+           <tr>
+             <th>Client</th>
+             <th>Date prévue d'installation</th>
+           </tr>
+         </thead>
+         <tbody>
+           ${upcomingInstallations.map(c => {
+             const parts = String(c.installationDate).slice(0,10).split("-");
+             const displayDate = parts.length === 3
+               ? `${parts[2]}/${parts[1]}/${parts[0]}`
+               : c.installationDate;
+
+             return `<tr>
+               <td>
+                 <span class="installation-emoji">⏳</span>
+                 <strong>${esc(fullName(c))}</strong>
+               </td>
+               <td>${esc(displayDate)}</td>
+             </tr>`;
+           }).join("")}
+         </tbody>
+       </table>
+     </div>`
+   : `<div class="empty">Aucune installation à venir.</div>`;
+
+ // Pourcentage par rapport aux avis d'impôt reçus
+ const installationPercent = tax > 0
+   ? upcomingInstallations.length / tax * 100
+   : 0;
+
+ $("installationTaxPercent").textContent =
+   tax > 0
+   ? `${installationPercent.toLocaleString("fr-FR",{maximumFractionDigits:2})} %`
+   : "Non calculable (0 avis reçu)";
+
+ $("installationTaxBar").style.width =
+   `${Math.min(100,installationPercent)}%`;
+
+ // Graphique comparatif
+ const chartMax = Math.max(
+   1,
+   upcomingInstallations.length,
+   tax
+ );
+
+ $("installationTaxChart").innerHTML = `
+   <div style="margin-bottom:14px">
+     <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px">
+       <span>⏳ Installations à venir</span>
+       <strong>${upcomingInstallations.length}</strong>
+     </div>
+     <div style="height:13px;background:#e8edf4;border-radius:20px;overflow:hidden">
+       <div style="height:100%;width:${upcomingInstallations.length/chartMax*100}%;background:#3978d6;border-radius:20px"></div>
+     </div>
+   </div>
+
+   <div>
+     <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px">
+       <span>Avis d'impôt reçus</span>
+       <strong>${tax}</strong>
+     </div>
+     <div style="height:13px;background:#e8edf4;border-radius:20px;overflow:hidden">
+       <div style="height:100%;width:${tax/chartMax*100}%;background:#22a06b;border-radius:20px"></div>
+     </div>
+   </div>
+ `;
 }
 
 $("dashboardMonth").addEventListener("change",renderDashboard);
