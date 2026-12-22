@@ -1357,7 +1357,9 @@ const protectedPages = {
       : ($("page-" + savedPage) ? savedPage : "dashboard");
 
   window.showPage(pageToOpen);
- }else{
+}else{
+
+  stopListeners();
 
   $("app").style.display="none";
   $("loginScreen").style.display="flex";
