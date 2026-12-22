@@ -1587,43 +1587,61 @@ function stopListeners(){
 
   unsubscribeListeners = [];
 }
-   function startListeners(){
-onSnapshot(collection(db,"clients"),snap=>{
-  clients=snap.docs.map(d=>({id:d.id,...d.data()}));
+function startListeners(){
 
-  renderClients();
-renderInstallations();
-  renderDashboard();
-  renderAgenda();
-  renderHistory();
-  renderStats();
+  // Arrêter les anciens écouteurs avant d'en créer de nouveaux
+  stopListeners();
 
-},err=>alert("Erreur de lecture des clients : "+err.message));
- onSnapshot(collection(db,"appointments"),snap=>{
-  appointments=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderAll();
- },err=>alert("Erreur de lecture des rendez-vous : "+err.message));
+  const stopClients = onSnapshot(collection(db,"clients"),snap=>{
+    clients=snap.docs.map(d=>({id:d.id,...d.data()}));
 
-// Chargement des utilisateurs : administrateur uniquement
-if(isAdmin()){
+    renderClients();
+    renderInstallations();
+    renderDashboard();
+    renderAgenda();
+    renderHistory();
+    renderStats();
 
-  onSnapshot(collection(db,"users"),snap=>{
-    userProfiles={};
+  },err=>alert("Erreur de lecture des clients : "+err.message));
 
-    snap.docs.forEach(d=>{
-      userProfiles[d.id]=d.data();
-    });
+  unsubscribeListeners.push(stopClients);
 
-    renderAuthorizedUsers();
-  },err=>alert("Erreur de lecture des profils : "+err.message));
 
-  onSnapshot(collection(db,"authorizedUsers"),snap=>{
-    authorizedUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
-    renderAuthorizedUsers();
-  },err=>alert("Erreur de lecture des utilisateurs : "+err.message));
+  const stopAppointments = onSnapshot(collection(db,"appointments"),snap=>{
+    appointments=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderAll();
+
+  },err=>alert("Erreur de lecture des rendez-vous : "+err.message));
+
+  unsubscribeListeners.push(stopAppointments);
+
+
+  // Chargement des utilisateurs : administrateur uniquement
+  if(isAdmin()){
+
+    const stopProfiles = onSnapshot(collection(db,"users"),snap=>{
+      userProfiles={};
+
+      snap.docs.forEach(d=>{
+        userProfiles[d.id]=d.data();
+      });
+
+      renderAuthorizedUsers();
+
+    },err=>alert("Erreur de lecture des profils : "+err.message));
+
+    unsubscribeListeners.push(stopProfiles);
+
+
+    const stopAuthorizedUsers = onSnapshot(collection(db,"authorizedUsers"),snap=>{
+      authorizedUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderAuthorizedUsers();
+
+    },err=>alert("Erreur de lecture des utilisateurs : "+err.message));
+
+    unsubscribeListeners.push(stopAuthorizedUsers);
+  }
 }
-}
-
 
 // ======================================
 // PROFIL UTILISATEUR
