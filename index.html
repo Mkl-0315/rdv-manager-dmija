@@ -1367,6 +1367,7 @@ const protectedPages = {
 $("logoutBtn").onclick=async()=>{
  await releaseCurrentLock();
  await stopPresence();
+ stopListeners();
  await signOut(auth);
 };
 
