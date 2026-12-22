@@ -716,6 +716,21 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
     border-left: 4px solid #5276a5;
     letter-spacing: 0.3px;
 }
+/* Animation douce de l'émoji installation */
+@keyframes installationLoading {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0);
+  }
+  50% {
+    transform: rotate(12deg) translateY(-3px);
+  }
+}
+
+.installation-emoji {
+  display: inline-block;
+  animation: installationLoading 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
    
 </style>
 </head>
