@@ -1337,10 +1337,11 @@ console.log("ADMIN :",isAdmin(),"EMAIL :",currentUser?.email);
  $("userManagementPanel").style.display =
   isAdmin() ? "block" : "none";
 
- if(user){
+if(user){
 
   $("loginScreen").style.display="none";
-  $("app").style.display="block";
+  $("app").style.display="none";
+
   $("userEmail").textContent=user.email||"Utilisateur";
   $("settingsEmail").textContent=user.email||"";
 
