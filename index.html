@@ -881,6 +881,33 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 <div class="kpi-card today"><div><div class="today-label">RDV créés aujourd'hui</div><div class="stat-note">Compteur journalier — renouvelé automatiquement chaque jour</div></div><div class="today-number" id="createdToday">0</div></div>
 <div class="month-chart">
 <div class="month-chart-head"><h3>Évolution mensuelle des rendez-vous</h3><span id="monthChartLabel" class="stat-note"></span></div>
+<div class="panel" style="margin-top:18px">
+  <div class="panel-head">
+    <h3>⏳ Installations à venir</h3>
+    <span class="stat-number" id="upcomingInstallationsCount">0</span>
+  </div>
+
+  <div id="upcomingInstallationsList">
+    <div class="empty">Aucune installation à venir.</div>
+  </div>
+
+  <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+
+  <h3>Installations / Avis d'impôt reçus</h3>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0">
+    <span>Pourcentage</span>
+    <strong id="installationTaxPercent">0 %</strong>
+  </div>
+
+  <div style="height:16px;background:#e8edf4;border-radius:20px;overflow:hidden">
+    <div id="installationTaxBar"
+         style="height:100%;width:0%;background:#22a06b;border-radius:20px;transition:width .5s">
+    </div>
+  </div>
+
+  <div id="installationTaxChart" style="margin-top:18px"></div>
+</div>
 <div class="chart-legend">
 <span><i class="chart-dot" style="background:#22a06b"></i> RDV OK</span>
 <span><i class="chart-dot" style="background:#dc5656"></i> RDV KO</span>
