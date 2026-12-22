@@ -1114,8 +1114,14 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut,
+ setPersistence,
+ browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";import {
  getFirestore,collection,addDoc,updateDoc,doc,onSnapshot,serverTimestamp,
  getDoc,setDoc,deleteDoc,runTransaction
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
