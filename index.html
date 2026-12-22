@@ -1137,10 +1137,12 @@ const firebaseConfig={
 };
 
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
-setPersistence(auth,browserLocalPersistence)
-  .catch(err=>{
-    console.error("Erreur de persistance Firebase :",err);
-  });
+try {
+  await setPersistence(auth,browserLocalPersistence);
+  console.log("Persistance Firebase activée.");
+} catch(err) {
+  console.error("Erreur de persistance Firebase :",err);
+}
  // Identification de l'administrateur
 onAuthStateChanged(auth, user => {
     const adminEmail = "mickaelnjaka@gmail.com";
