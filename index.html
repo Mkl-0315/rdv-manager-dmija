@@ -1580,7 +1580,14 @@ window.saveUserPermissions=async(uid)=>{
  }
 }
 
-function startListeners(){
+function stopListeners(){
+  unsubscribeListeners.forEach(unsubscribe => {
+    unsubscribe();
+  });
+
+  unsubscribeListeners = [];
+}
+   function startListeners(){
 onSnapshot(collection(db,"clients"),snap=>{
   clients=snap.docs.map(d=>({id:d.id,...d.data()}));
 
