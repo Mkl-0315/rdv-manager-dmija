@@ -1147,6 +1147,7 @@ function isAdmin(){
 }
 
 let currentUser=null,clients=[],appointments=[],authorizedUsers=[],userProfiles={},activeAlarm=null,soundEnabled=false,audioContext=null;
+let unsubscribeListeners = [];
 
 // AUTORISATIONS INDIVIDUELLES DES COLLABORATEURS
 
