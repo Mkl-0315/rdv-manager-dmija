@@ -1368,7 +1368,8 @@ const protectedPages = {
       ? "dashboard"
       : ($("page-" + savedPage) ? savedPage : "dashboard");
 
-  window.showPage(pageToOpen);
+window.showPage(pageToOpen);
+$("app").style.display="block";
 }else{
 
   stopListeners();
