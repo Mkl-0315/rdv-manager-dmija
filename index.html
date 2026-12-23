@@ -2811,17 +2811,178 @@ $("agendaFilters").addEventListener("click",e=>{
 // HISTORIQUE
 // ======================================
 
-function renderHistory(){
- const rows=appointments.filter(a=>["Honoré","Reporté","Annulé","Supprimé"].includes(a.status)).sort((a,b)=>(dateValue(b)||0)-(dateValue(a)||0));
 
- $("historyTable").innerHTML=rows.length?rows.map(a=>`<tr>
- <td>${esc(appointmentName(a))}</td>
- <td>${esc(fmtDate(dateValue(a)))}</td>
- <td>${esc(fmtDateOnly(createdValue(a)))}</td>
- <td>${esc(a.contact||"—")}</td>
-<td>${esc(a.historyType === "installation" ? "Installation supprimée" : a.status)}</td>
- </tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
+function renderHistory(){
+
+  const rows = appointments
+    .filter(a => ["Honoré","Reporté","Annulé","Supprimé"].includes(a.status))
+    .sort((a,b) => (dateValue(b)||0) - (dateValue(a)||0));
+
+  $("historyTable").innerHTML = rows.length
+    ? rows.map(a => `
+      <tr>
+        <td>${esc(appointmentName(a))}</td>
+        <td>${esc(fmtDate(dateValue(a)))}</td>
+        <td>${esc(fmtDateOnly(createdValue(a)))}</td>
+        <td>${esc(a.contact || "—")}</td>
+        <td>${esc(a.historyType === "installation" ? "Installation supprimée" : a.status)}</td>
+        <td style="white-space:nowrap;">
+
+          ${a.status === "Supprimé" ? `
+            <button
+              type="button"
+              data-action="recover"
+              data-id="${esc(a.id)}"
+              title="Récupérer"
+              style="width:30px;height:30px;padding:0;border:0;border-radius:6px;background:#dcfce7;color:#16a34a;font-size:18px;cursor:pointer;">
+              ↩
+            </button>
+          ` : ""}
+
+          <button
+            type="button"
+            data-action="permanent-delete"
+            data-id="${esc(a.id)}"
+            title="Supprimer définitivement"
+            style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#fee2e2;color:#dc2626;font-size:16px;cursor:pointer;">
+            🗑
+          </button>
+
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="6" class="empty">L'historique est vide.</td></tr>`;
+
+  document.querySelectorAll("#historyTable button").forEach(btn => {
+
+    btn.onclick = async () => {
+
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+
+      if(action === "recover"){
+        await recoverHistory(id);
+      }
+
+      if(action === "permanent-delete"){
+        await permanentlyDeleteHistory(id);
+      }
+
+    };
+
+  });
 }
+
+
+// RÉCUPÉRER UNE FICHE DE L'HISTORIQUE
+async function recoverHistory(id){
+
+  const a = appointments.find(x => x.id === id);
+  if(!a) return;
+
+  if(a.status !== "Supprimé"){
+    alert("Seules les fiches archivées peuvent être récupérées.");
+    return;
+  }
+
+  if(!confirm("Récupérer cette fiche et la remettre à son emplacement d'origine ?")) return;
+
+  try{
+
+    const historyRef = doc(db,"appointments",id);
+
+    await runTransaction(db, async transaction => {
+
+      const historySnap = await transaction.get(historyRef);
+
+      if(!historySnap.exists()){
+        throw new Error("Cette fiche n'existe plus dans Firebase.");
+      }
+
+      const data = historySnap.data();
+
+      if(data.historyType === "installation"){
+
+        const clientRef = doc(db,"clients",data.clientId);
+        const clientSnap = await transaction.get(clientRef);
+
+        if(!clientSnap.exists()){
+          throw new Error("Client introuvable. Installation non récupérée.");
+        }
+
+        transaction.update(clientRef,{
+          installationDeleted:false,
+          installationDeletedAt:null,
+          installationDeletedBy:null
+        });
+
+        // L'entrée temporaire d'historique est supprimée.
+        transaction.delete(historyRef);
+
+      }else{
+
+        // Réactiver le client uniquement s'il était archivé.
+        if(data.clientId){
+
+          const clientRef = doc(db,"clients",data.clientId);
+          const clientSnap = await transaction.get(clientRef);
+
+          if(clientSnap.exists() && clientSnap.data().archived === true){
+
+            transaction.update(clientRef,{
+              archived:false,
+              archivedAt:null,
+              archivedBy:null
+            });
+
+          }
+        }
+
+        // Restaurer le statut d'origine du rendez-vous.
+        transaction.update(historyRef,{
+          status:data.previousStatus || "À venir",
+          previousStatus:null,
+          deletedAt:null,
+          deletedBy:null
+        });
+
+      }
+
+    });
+
+    alert("Fiche récupérée avec succès.");
+
+  }catch(e){
+
+    console.error(e);
+    alert("Récupération impossible : " + e.message);
+
+  }
+}
+
+
+// SUPPRIMER DÉFINITIVEMENT UNE FICHE
+async function permanentlyDeleteHistory(id){
+
+  const a = appointments.find(x => x.id === id);
+  if(!a) return;
+
+  if(!confirm("ATTENTION ! Cette fiche sera définitivement supprimée de Firebase. Cette action est irréversible. Continuer ?")) return;
+
+  try{
+
+    await deleteDoc(doc(db,"appointments",id));
+
+    alert("Fiche supprimée définitivement de Firebase.");
+
+  }catch(e){
+
+    console.error(e);
+    alert("Suppression définitive impossible. Vérifiez les autorisations Firestore.");
+
+  }
+}
+
 
 
 // ======================================
