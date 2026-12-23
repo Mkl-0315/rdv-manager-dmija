@@ -2433,181 +2433,226 @@ function renderAll(){
  renderStats();
 }
 
+
 function renderDashboard(){
- const now=new Date();
- const monthInput=$("dashboardMonth");
+
+ const now = new Date();
+ const monthInput = $("dashboardMonth");
 
  if(!monthInput.value){
-  monthInput.value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+  monthInput.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
  }
 
- const [year,month]=monthInput.value.split("-").map(Number);
- const monthStart=new Date(year,month-1,1);
- const nextMonth=new Date(year,month,1);
+ const [year,month] = monthInput.value.split("-").map(Number);
+ const monthStart = new Date(year,month-1,1);
+ const nextMonth = new Date(year,month,1);
 
- const monthAppointments=activeAppointments().filter(a=>{
-  const d=createdValue(a);
-  return d&&d>=monthStart&&d<nextMonth;
+ // LES STATISTIQUES VIENNENT DES FICHES CLIENTS
+ // Une fiche client correspond à un RDV créé.
+ // On conserve les fiches archivées dans les statistiques.
+
+ const monthClients = clients.filter(c=>{
+  const d = createdValue(c);
+  return d && d >= monthStart && d < nextMonth;
  });
 
- const production=monthAppointments.length;
- const ok=monthAppointments.filter(a=>appointmentExpertStatus(a)==="OK").length;
- const ko=monthAppointments.filter(a=>appointmentExpertStatus(a)==="KO").length;
- const tax=monthAppointments.filter(a=>clientFor(a).taxStatus==="Reçu").length;
+ // PRODUCTION TOTALE
+ const production = monthClients.length;
 
- const percent=n=>production?`${(n/production*100).toLocaleString("fr-FR",{maximumFractionDigits:2})} % de la production`:"0 % de la production";
+ // RDV OK ET KO
+ const ok = monthClients.filter(c=>expertStatus(c)==="OK").length;
+ const ko = monthClients.filter(c=>expertStatus(c)==="KO").length;
 
- $("kpiProduction").textContent=production;
- $("kpiOK").textContent=ok;
- $("kpiOKPercent").textContent=percent(ok);
- $("kpiKO").textContent=ko;
- $("kpiKOPercent").textContent=percent(ko);
- $("kpiTax").textContent=tax;
- $("kpiTaxPercent").textContent=percent(tax);
+ // AVIS D'IMPÔT REÇUS UNIQUEMENT PARMI LES RDV OK
+ const tax = monthClients.filter(c=>
+  expertStatus(c)==="OK" && c.taxStatus==="Reçu"
+ ).length;
 
- const todayAppointments=activeAppointments().filter(a=>{
-  const d=createdValue(a);
-  return d&&sameDay(d,now);
+ const percent = n => production
+  ? `${(n/production*100).toLocaleString("fr-FR",{maximumFractionDigits:2})} % de la production`
+  : "0 % de la production";
+
+ $("kpiProduction").textContent = production;
+
+ $("kpiOK").textContent = ok;
+ $("kpiOKPercent").textContent = percent(ok);
+
+ $("kpiKO").textContent = ko;
+ $("kpiKOPercent").textContent = percent(ko);
+
+ $("kpiTax").textContent = tax;
+ $("kpiTaxPercent").textContent = ok
+  ? `${(tax/ok*100).toLocaleString("fr-FR",{maximumFractionDigits:2})} % des RDV OK`
+  : "0 % des RDV OK";
+
+ // RDV CRÉÉS AUJOURD'HUI
+ const todayClients = clients.filter(c=>{
+  const d = createdValue(c);
+  return d && sameDay(d,now);
  });
 
- $("createdToday").textContent=todayAppointments.length;
+ $("createdToday").textContent = todayClients.length;
 
- const daysInMonth=new Date(year,month,0).getDate();
- const daily=Array.from({length:daysInMonth},(_,i)=>({day:i+1,ok:0,ko:0,nrp:0,pending:0}));
+ // GRAPHIQUE MENSUEL BASÉ SUR LES FICHES CLIENTS
+ const daysInMonth = new Date(year,month,0).getDate();
 
- monthAppointments.forEach(a=>{
-  const d=createdValue(a);
-  if(!d)return;
+ const daily = Array.from(
+  {length:daysInMonth},
+  (_,i)=>({day:i+1,ok:0,ko:0,nrp:0,pending:0})
+ );
 
-  const slot=daily[d.getDate()-1];
-  const s=appointmentExpertStatus(a);
+ monthClients.forEach(c=>{
+  const d = createdValue(c);
+  if(!d) return;
 
-  if(s==="OK")slot.ok++;
-  else if(s==="KO")slot.ko++;
-  else if(s==="NRP")slot.nrp++;
+  const slot = daily[d.getDate()-1];
+  const s = expertStatus(c);
+
+  if(s==="OK") slot.ok++;
+  else if(s==="KO") slot.ko++;
+  else if(s==="NRP") slot.nrp++;
   else slot.pending++;
  });
 
- const maxDaily=Math.max(1,...daily.map(x=>x.ok+x.ko+x.nrp+x.pending));
+ const maxDaily = Math.max(
+  1,
+  ...daily.map(x=>x.ok+x.ko+x.nrp+x.pending)
+ );
 
- $("monthChartLabel").textContent=monthStart.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ $("monthChartLabel").textContent =
+  monthStart.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
 
- $("monthlyChart").innerHTML=production?`<div class="month-bars">${daily.map(x=>{
-  const total=x.ok+x.ko+x.nrp+x.pending;
-  const h=total?Math.max(5,total/maxDaily*145):0;
+ $("monthlyChart").innerHTML = production
+  ? `<div class="month-bars">${daily.map(x=>{
+     const total = x.ok+x.ko+x.nrp+x.pending;
+     const h = total ? Math.max(5,total/maxDaily*145) : 0;
 
-  return `<div class="month-day" title="Jour ${x.day} : ${total} RDV">
-   <div class="month-day-total">${total||""}</div>
-   <div class="month-stack" style="height:${h}px">
-    <div class="month-segment" style="height:${x.ok/Math.max(total,1)*100}%;background:#22a06b"></div>
-    <div class="month-segment" style="height:${x.ko/Math.max(total,1)*100}%;background:#dc5656"></div>
-    <div class="month-segment" style="height:${x.nrp/Math.max(total,1)*100}%;background:#3978d6"></div>
-    <div class="month-segment" style="height:${x.pending/Math.max(total,1)*100}%;background:#e5ad28"></div>
-   </div>
-   <div class="month-day-label">${x.day}</div>
-  </div>`;
- }).join("")}</div>`:`<div class="month-empty">Aucun rendez-vous créé pendant ce mois.</div>`;
+     return `<div class="month-day" title="Jour ${x.day} : ${total} RDV">
+      <div class="month-day-total">${total||""}</div>
+      <div class="month-stack" style="height:${h}px">
+       <div class="month-segment" style="height:${x.ok/Math.max(total,1)*100}%;background:#22a06b"></div>
+       <div class="month-segment" style="height:${x.ko/Math.max(total,1)*100}%;background:#dc5656"></div>
+       <div class="month-segment" style="height:${x.nrp/Math.max(total,1)*100}%;background:#3978d6"></div>
+       <div class="month-segment" style="height:${x.pending/Math.max(total,1)*100}%;background:#e5ad28"></div>
+      </div>
+      <div class="month-day-label">${x.day}</div>
+     </div>`;
+    }).join("")}</div>`
+  : `<div class="month-empty">Aucun rendez-vous créé pendant ce mois.</div>`;
 
- const up=activeAppointments().filter(a=>dateValue(a)>=now&&!["Honoré","Annulé"].includes(a.status)).sort((a,b)=>dateValue(a)-dateValue(b));
+ // PROCHAINS RENDEZ-VOUS
+ // Cette liste continue d'utiliser les rendez-vous de l'agenda.
+ const up = activeAppointments()
+  .filter(a=>dateValue(a)>=now && !["Honoré","Annulé"].includes(a.status))
+  .sort((a,b)=>dateValue(a)-dateValue(b));
 
- $("dashboardAppointments").innerHTML=up.length?`<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead><tbody>${up.slice(0,6).map(a=>`<tr><td>${esc(appointmentName(a))}</td><td>${esc(fmtDate(dateValue(a)))}</td><td>${esc(a.status||"À venir")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Aucun rendez-vous à venir.</div>`;
+ $("dashboardAppointments").innerHTML = up.length
+  ? `<div class="table-wrap"><table>
+     <thead><tr><th>Client</th><th>Date</th><th>Statut</th></tr></thead>
+     <tbody>${up.slice(0,6).map(a=>`
+      <tr>
+       <td>${esc(appointmentName(a))}</td>
+       <td>${esc(fmtDate(dateValue(a)))}</td>
+       <td>${esc(a.status||"À venir")}</td>
+      </tr>
+     `).join("")}</tbody>
+    </table></div>`
+  : `<div class="empty">Aucun rendez-vous à venir.</div>`;
+
  // INSTALLATIONS À VENIR
  const todayKey = [
-   now.getFullYear(),
-   String(now.getMonth()+1).padStart(2,"0"),
-   String(now.getDate()).padStart(2,"0")
+  now.getFullYear(),
+  String(now.getMonth()+1).padStart(2,"0"),
+  String(now.getDate()).padStart(2,"0")
  ].join("-");
 
  const upcomingInstallations = clients
-   .filter(c =>
-     !c.archived &&
-     c.quoteSigned === "Oui" &&
-     c.installationDate &&
-     String(c.installationDate).slice(0,10) >= todayKey
-   )
-   .sort((a,b) =>
-     String(a.installationDate).localeCompare(String(b.installationDate))
-   );
+  .filter(c=>
+   !c.archived &&
+   !c.installationDeleted &&
+   c.quoteSigned==="Oui" &&
+   c.installationDate &&
+   String(c.installationDate).slice(0,10)>=todayKey
+  )
+  .sort((a,b)=>
+   String(a.installationDate).localeCompare(String(b.installationDate))
+  );
 
- // Compteur
  $("upcomingInstallationsCount").textContent =
-   upcomingInstallations.length;
+  upcomingInstallations.length;
 
- // Liste des clients et dates
  $("upcomingInstallationsList").innerHTML =
-   upcomingInstallations.length
-   ? `<div class="table-wrap">
-       <table>
-         <thead>
-           <tr>
-             <th>Client</th>
-             <th>Date prévue d'installation</th>
-           </tr>
-         </thead>
-         <tbody>
-           ${upcomingInstallations.map(c => {
-             const parts = String(c.installationDate).slice(0,10).split("-");
-             const displayDate = parts.length === 3
-               ? `${parts[2]}/${parts[1]}/${parts[0]}`
-               : c.installationDate;
+  upcomingInstallations.length
+  ? `<div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>Client</th>
+         <th>Date prévue d'installation</th>
+        </tr>
+       </thead>
+       <tbody>
+        ${upcomingInstallations.map(c=>{
+         const parts = String(c.installationDate).slice(0,10).split("-");
+         const displayDate = parts.length===3
+          ? `${parts[2]}/${parts[1]}/${parts[0]}`
+          : c.installationDate;
 
-             return `<tr>
-               <td>
-                 <span class="installation-emoji">⏳</span>
-                 <strong>${esc(fullName(c))}</strong>
-               </td>
-               <td>${esc(displayDate)}</td>
-             </tr>`;
-           }).join("")}
-         </tbody>
-       </table>
+         return `<tr>
+          <td>
+           <span class="installation-emoji">⏳</span>
+           <strong>${esc(fullName(c))}</strong>
+          </td>
+          <td>${esc(displayDate)}</td>
+         </tr>`;
+        }).join("")}
+       </tbody>
+      </table>
      </div>`
-   : `<div class="empty">Aucune installation à venir.</div>`;
+  : `<div class="empty">Aucune installation à venir.</div>`;
 
- // Pourcentage par rapport aux avis d'impôt reçus
- const installationPercent = tax > 0
-   ? upcomingInstallations.length / tax * 100
-   : 0;
+ // INSTALLATIONS / AVIS D'IMPÔT REÇUS
+ const installationPercent = tax>0
+  ? upcomingInstallations.length/tax*100
+  : 0;
 
  $("installationTaxPercent").textContent =
-   tax > 0
+  tax>0
    ? `${installationPercent.toLocaleString("fr-FR",{maximumFractionDigits:2})} %`
    : "Non calculable (0 avis reçu)";
 
  $("installationTaxBar").style.width =
-   `${Math.min(100,installationPercent)}%`;
+  `${Math.min(100,installationPercent)}%`;
 
- // Graphique comparatif
  const chartMax = Math.max(
-   1,
-   upcomingInstallations.length,
-   tax
+  1,
+  upcomingInstallations.length,
+  tax
  );
 
  $("installationTaxChart").innerHTML = `
-   <div style="margin-bottom:14px">
-     <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px">
-       <span>⏳ Installations à venir</span>
-       <strong>${upcomingInstallations.length}</strong>
-     </div>
-     <div style="height:13px;background:#e8edf4;border-radius:20px;overflow:hidden">
-       <div style="height:100%;width:${upcomingInstallations.length/chartMax*100}%;background:#3978d6;border-radius:20px"></div>
-     </div>
+  <div style="margin-bottom:14px">
+   <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px">
+    <span>⏳ Installations à venir</span>
+    <strong>${upcomingInstallations.length}</strong>
    </div>
+   <div style="height:13px;background:#e8edf4;border-radius:20px;overflow:hidden">
+    <div style="height:100%;width:${upcomingInstallations.length/chartMax*100}%;background:#3978d6;border-radius:20px"></div>
+   </div>
+  </div>
 
-   <div>
-     <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px">
-       <span>Avis d'impôt reçus</span>
-       <strong>${tax}</strong>
-     </div>
-     <div style="height:13px;background:#e8edf4;border-radius:20px;overflow:hidden">
-       <div style="height:100%;width:${tax/chartMax*100}%;background:#22a06b;border-radius:20px"></div>
-     </div>
+  <div>
+   <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px">
+    <span>Avis d'impôt reçus parmi les RDV OK</span>
+    <strong>${tax}</strong>
    </div>
+   <div style="height:13px;background:#e8edf4;border-radius:20px;overflow:hidden">
+    <div style="height:100%;width:${tax/chartMax*100}%;background:#22a06b;border-radius:20px"></div>
+   </div>
+  </div>
  `;
 }
 
-$("dashboardMonth").addEventListener("change",renderDashboard);
 
 
 // ======================================
