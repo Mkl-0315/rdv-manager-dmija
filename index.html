@@ -1838,8 +1838,19 @@ myProfilePhoto = snap.exists() ? (snap.data().profilePhoto || "") : "";
   myPseudo=(currentUser.email||"Utilisateur").split("@")[0];
  }
 
- $("profilePseudo").value=myPseudo;
- updateUserDisplay();
+$("profilePseudo").value = myPseudo;
+
+const preview = $("profilePhotoPreview");
+
+if(myProfilePhoto){
+  preview.src = myProfilePhoto;
+  preview.style.display = "block";
+}else{
+  preview.removeAttribute("src");
+  preview.style.display = "none";
+}
+
+updateUserDisplay();
 
  // 2. Chargement des autorisations
  if(isAdmin()){
