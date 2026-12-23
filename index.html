@@ -1396,6 +1396,7 @@ const protectedPages = {
 
 window.showPage(pageToOpen);
 $("app").style.display="block";
+document.body.classList.add("auth-ready");
 
 startPresence().catch(err=>{
   console.error("Erreur de présence :",err);
