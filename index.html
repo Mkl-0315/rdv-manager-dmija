@@ -1894,9 +1894,22 @@ applyMenuPermissions();
 
 
 function updateUserDisplay(){
- const name=myPseudo||"Utilisateur";
- $("userAvatar").textContent=name.trim().slice(0,2).toUpperCase();
- $("userEmail").textContent=name;
+ const name = myPseudo || "Utilisateur";
+ const avatar = $("userAvatar");
+
+ if(myProfilePhoto){
+  avatar.innerHTML = `
+   <img
+    src="${myProfilePhoto}"
+    alt="Photo de profil"
+    style="width:100%;height:100%;border-radius:50%;object-fit:cover"
+   >
+  `;
+ }else{
+  avatar.textContent = name.trim().slice(0,2).toUpperCase();
+ }
+
+ $("userEmail").textContent = name;
 }
 
 $("profileForm").onsubmit=async e=>{
