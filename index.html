@@ -1299,15 +1299,16 @@ onAuthStateChanged(auth,async user=>{
 
  const previousUser=currentUser;
 
- if(!authInitialized){
+if(!authInitialized){
   authInitialized = true;
 
   if(!user){
+   document.body.classList.add("auth-ready");
    $("loginScreen").style.display="flex";
    $("app").style.display="none";
    return;
   }
- }
+}
 
  if(!user&&previousUser){
   await releaseCurrentLock();
