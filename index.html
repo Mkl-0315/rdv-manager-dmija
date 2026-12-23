@@ -2751,7 +2751,7 @@ function renderHistory(){
  <td>${esc(fmtDate(dateValue(a)))}</td>
  <td>${esc(fmtDateOnly(createdValue(a)))}</td>
  <td>${esc(a.contact||"—")}</td>
- <td>${esc(a.status)}</td>
+<td>${esc(a.historyType === "installation" ? "Installation supprimée" : a.status)}</td>
  </tr>`).join(""):`<tr><td colspan="5" class="empty">L'historique est vide.</td></tr>`;
 }
 
