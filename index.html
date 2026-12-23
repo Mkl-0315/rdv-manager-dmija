@@ -3789,25 +3789,71 @@ $("completeBtn").onclick=async()=>{
  $("reminderBanner").classList.remove("show");
 };
 
-$("postponeBtn").onclick=async()=>{
+$("postponeBtn").onclick=()=>{
  if(!activeAlarm)return;
 
- const d=dateValue(activeAlarm)||new Date();
- d.setMinutes(d.getMinutes()+10);
+ const a=activeAlarm;
+ const currentDate=dateValue(a)||new Date();
 
- try{
-  await updateDoc(doc(db,"appointments",activeAlarm.id),{
-   dateTime:d.toISOString(),
-   status:"Reporté"
-  });
+ openModal("Reporter le rendez-vous",`
+  <form id="rescheduleAlarmForm">
+   <div class="form-grid">
+    <div class="field full">
+     <label>Client</label>
+     <input value="${esc(appointmentName(a))}" disabled>
+    </div>
 
-  activeAlarm=null;
-  $("alarmOverlay").classList.remove("show");
-  $("reminderBanner").classList.remove("show");
+    <div class="field full">
+     <label>Nouvelle date et heure du rendez-vous</label>
+     <input
+      name="dateTime"
+      type="datetime-local"
+      value="${toLocalInput(currentDate)}"
+      required
+     >
+    </div>
+   </div>
 
- }catch(e){
-  alert("Impossible de reporter ce rendez-vous.");
- }
+   <div class="form-actions">
+    <button class="btn btn-primary">Enregistrer</button>
+    <button type="button" class="btn btn-light" id="cancelRescheduleAlarm">Annuler</button>
+   </div>
+  </form>
+ `);
+
+ $("cancelRescheduleAlarm").onclick=()=>{
+  closeModal();
+ };
+
+ $("rescheduleAlarmForm").onsubmit=async e=>{
+  e.preventDefault();
+
+  const f=new FormData(e.target);
+  const newDate=new Date(f.get("dateTime"));
+
+  if(isNaN(newDate)||newDate<=new Date()){
+   alert("Choisissez une date et une heure futures.");
+   return;
+  }
+
+  try{
+   await updateDoc(doc(db,"appointments",a.id),{
+    dateTime:newDate.toISOString(),
+    status:"Reporté",
+    updatedAt:serverTimestamp(),
+    updatedBy:currentUser.uid
+   });
+
+   activeAlarm=null;
+   $("alarmOverlay").classList.remove("show");
+   $("reminderBanner").classList.remove("show");
+   closeModal();
+
+  }catch(err){
+   console.error(err);
+   alert("Impossible de reporter ce rendez-vous.");
+  }
+ };
 };
 
 $("closeAlarmBtn").onclick=()=>{
