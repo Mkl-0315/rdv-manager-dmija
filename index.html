@@ -1157,15 +1157,67 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 <section class="page" id="page-settings">
 <div class="welcome"><h2>Paramètres</h2><p>Réglez les options de votre espace.</p></div>
 
+
 <div class="panel profile-box" style="margin-bottom:18px">
-<h3>Mon profil</h3>
-<p class="notice">Choisissez le pseudo qui sera visible par les autres collaborateurs.</p>
-<form id="profileForm">
-<div class="field"><label>Mon pseudo</label><input id="profilePseudo" minlength="2" maxlength="30" required placeholder="Exemple : Mickael"></div>
-<div class="form-actions"><button class="btn btn-primary">Enregistrer mon pseudo</button></div>
-<div id="profileMessage" class="notice"></div>
-</form>
+  <h3>Mon profil</h3>
+
+  <p class="notice">
+    Personnalisez votre profil visible par les autres collaborateurs.
+  </p>
+
+  <div style="display:flex;align-items:center;gap:18px;margin:18px 0;flex-wrap:wrap">
+
+    <img
+      id="profilePhotoPreview"
+      alt="Photo de profil"
+      style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:none;border:3px solid #dce5f0"
+    >
+
+    <div>
+      <button type="button" class="btn btn-primary" id="chooseProfilePhoto">
+        Choisir une photo
+      </button>
+
+      <input
+        type="file"
+        id="profilePhotoInput"
+        accept="image/*"
+        style="display:none"
+      >
+
+      <p style="font-size:12px;color:#68778d;margin-top:8px">
+        JPG, PNG ou autre image. Vous pourrez la modifier à tout moment.
+      </p>
+    </div>
+
+  </div>
+
+  <div id="photoMessage" class="notice"></div>
+
+  <form id="profileForm">
+
+    <div class="field">
+      <label>Mon pseudo</label>
+      <input
+        id="profilePseudo"
+        minlength="2"
+        maxlength="30"
+        required
+        placeholder="Exemple : Mickael"
+      >
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary">
+        Enregistrer mon pseudo
+      </button>
+    </div>
+
+    <div id="profileMessage" class="notice"></div>
+
+  </form>
 </div>
+
 
 <div class="panel">
 <h3>Rappels et alarmes</h3>
