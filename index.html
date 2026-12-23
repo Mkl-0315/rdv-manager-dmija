@@ -1359,9 +1359,8 @@ if(user){
   $("userEmail").textContent=user.email||"Utilisateur";
   $("settingsEmail").textContent=user.email||"";
 
-  await loadMyProfile();
-  startListeners();
-  await startPresence();
+await loadMyProfile();
+startListeners();
 
   // Restaurer le dernier menu ouvert
   const savedPage = localStorage.getItem("rdvManagerLastPage") || "dashboard";
@@ -1384,6 +1383,10 @@ const protectedPages = {
 
 window.showPage(pageToOpen);
 $("app").style.display="block";
+
+startPresence().catch(err=>{
+  console.error("Erreur de présence :",err);
+});
 }else{
 
   stopListeners();
