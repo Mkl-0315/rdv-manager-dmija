@@ -2515,26 +2515,24 @@ function renderDashboard(){
 
  $("createdToday").textContent = todayClients.length;
 
- // GRAPHIQUE MENSUEL BASÉ SUR LES FICHES CLIENTS
- const daysInMonth = new Date(year,month,0).getDate();
 
- const daily = Array.from(
-  {length:daysInMonth},
-  (_,i)=>({day:i+1,ok:0,ko:0,nrp:0,pending:0})
- );
+ // GRAPHIQUE BASÉ SUR TOUTES LES FICHES CLIENTS
+ const daily = [
+  {day:"RDV OK",ok:0,ko:0,nrp:0,pending:0},
+  {day:"RDV KO",ok:0,ko:0,nrp:0,pending:0},
+  {day:"NRP",ok:0,ko:0,nrp:0,pending:0},
+  {day:"En attente",ok:0,ko:0,nrp:0,pending:0}
+ ];
 
- monthClients.forEach(c=>{
-  const d = createdValue(c);
-  if(!d) return;
-
-  const slot = daily[d.getDate()-1];
+ dashboardClients.forEach(c=>{
   const s = expertStatus(c);
 
-  if(s==="OK") slot.ok++;
-  else if(s==="KO") slot.ko++;
-  else if(s==="NRP") slot.nrp++;
-  else slot.pending++;
+  if(s==="OK") daily[0].ok++;
+  else if(s==="KO") daily[1].ko++;
+  else if(s==="NRP") daily[2].nrp++;
+  else daily[3].pending++;
  });
+
 
  const maxDaily = Math.max(
   1,
