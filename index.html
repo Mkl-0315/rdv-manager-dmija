@@ -1827,6 +1827,7 @@ async function loadMyProfile(){
  try{
   const ref=doc(db,"users",currentUser.uid);
   const snap=await getDoc(ref);
+myProfilePhoto = snap.exists() ? (snap.data().profilePhoto || "") : "";
 
   myPseudo=snap.exists()&&snap.data().pseudo
    ?snap.data().pseudo
