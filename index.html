@@ -1042,6 +1042,7 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
     </div>
   </div>
 
+
   <!-- INSTALLATIONS TERMINÉES -->
   <div class="panel">
     <div class="panel-head">
@@ -1068,24 +1069,69 @@ body:not(.admin-user) button[onclick^="deleteClient("] {
 
 
 <section class="page" id="page-agenda">
-<div class="welcome"><h2>Agenda des rendez-vous</h2><p>Consultez, modifiez ou supprimez vos rendez-vous. Les couleurs correspondent au résultat du rappel expert.</p></div>
-<div class="panel">
-<div class="panel-head"><h3>Rendez-vous programmés</h3><input class="search" id="agendaSearch" placeholder="Rechercher..."></div>
-<div class="filter-bar" id="agendaFilters">
-<button class="filter-btn active" data-filter="all">Tous</button>
-<button class="filter-btn f-ok" data-filter="OK">Vert : OK</button>
-<button class="filter-btn f-ko" data-filter="KO">Rouge : KO</button>
-<button class="filter-btn f-nrp" data-filter="NRP">Bleu : NRP</button>
-<button class="filter-btn f-pending" data-filter="À rappeler">Blanc : À rappeler</button>
-</div>
-<div class="table-wrap"><table><thead><tr><th>Client</th><th>Date du RDV</th><th>Date de création</th><th>Contact</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="agendaTable"></tbody></table></div>
-</div>
+  <div class="welcome">
+    <h2>Agenda des rendez-vous</h2>
+    <p>Consultez, modifiez ou supprimez vos rendez-vous. Les couleurs correspondent au résultat du rappel expert.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Rendez-vous programmés</h3>
+      <input class="search" id="agendaSearch" placeholder="Rechercher...">
+    </div>
+
+    <div class="filter-bar" id="agendaFilters">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn f-ok" data-filter="OK">Vert : OK</button>
+      <button class="filter-btn f-ko" data-filter="KO">Rouge : KO</button>
+      <button class="filter-btn f-nrp" data-filter="NRP">Bleu : NRP</button>
+      <button class="filter-btn f-pending" data-filter="À rappeler">Blanc : À rappeler</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Date du RDV</th>
+            <th>Date de création</th>
+            <th>Contact</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="agendaTable"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
+
 <section class="page" id="page-history">
-<div class="welcome"><h2>Historique des rendez-vous</h2><p>Rendez-vous honorés, reportés, annulés ou archivés.</p></div>
-<div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Date et heure</th><th>Date de création</th><th>Contact</th><th>Statut</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+  <div class="welcome">
+    <h2>Historique des rendez-vous</h2>
+    <p>Rendez-vous honorés, reportés, annulés ou archivés.</p>
+  </div>
+
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Date et heure</th>
+            <th>Date de création</th>
+            <th>Contact</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
+
 
 <section class="page" id="page-stats">
 <div class="welcome"><h2>Statistiques</h2><p>Suivez l'évolution de vos rendez-vous selon leur date de création et leur date prévue.</p></div>
