@@ -2159,6 +2159,7 @@ $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0
 // AFFICHAGE GENERAL
 // ======================================
 
+
 function renderInstallations(){
 
   const search = ($("installationSearch")?.value || "").toLowerCase();
@@ -2166,6 +2167,7 @@ function renderInstallations(){
   const rows = clients
     .filter(c =>
       !c.archived &&
+      !c.installationDeleted &&
       c.quoteSigned === "Oui" &&
       c.installationDate
     )
@@ -2184,23 +2186,175 @@ function renderInstallations(){
       String(a.installationDate).localeCompare(String(b.installationDate))
     );
 
-  $("installationsTable").innerHTML = rows.length
-    ? rows.map(c => `
-        <tr>
-          <td><strong>${esc(fullName(c))}</strong></td>
-          <td>${esc(c.contact || "—")}</td>
-          <td>${esc(c.adresse || "—")}</td>
-          <td>${esc(c.installationDate)}</td>
-          <td>${esc(c.installationComment || "—")}</td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="5" class="empty">Aucune installation programmée.</td></tr>`;
+  const upcoming = rows.filter(c => c.installationStatus !== "Terminée");
+  const completed = rows.filter(c => c.installationStatus === "Terminée");
+
+  function makeRows(list){
+
+    if(!list.length){
+      return `<tr><td colspan="6" class="empty">Aucune installation.</td></tr>`;
+    }
+
+    return list.map(c => `
+      <tr>
+        <td><strong>${esc(fullName(c))}</strong></td>
+        <td>${esc(c.contact || "—")}</td>
+        <td>${esc(c.adresse || "—")}</td>
+        <td>${esc(c.installationDate)}</td>
+        <td>${esc(c.installationComment || "—")}</td>
+        <td>
+          <button type="button" data-action="edit" data-id="${esc(c.id)}">
+            Modifier
+          </button>
+          ${c.installationStatus !== "Terminée" ? `
+            <button type="button" data-action="complete" data-id="${esc(c.id)}">
+              Installation terminée
+            </button>
+          ` : ""}
+          <button type="button" data-action="delete" data-id="${esc(c.id)}">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  $("installationsTable").innerHTML = makeRows(upcoming);
+  $("completedInstallationsTable").innerHTML = makeRows(completed);
+
+  // Activer les commandes
+  document.querySelectorAll("#installationsTable button, #completedInstallationsTable button")
+    .forEach(btn => {
+
+      btn.onclick = async () => {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+
+        if(action === "edit") await editInstallation(id);
+        if(action === "complete") await completeInstallation(id);
+        if(action === "delete") await deleteInstallation(id);
+      };
+
+    });
 
   const searchInput = $("installationSearch");
   if(searchInput){
     searchInput.oninput = renderInstallations;
   }
 }
+
+
+// MODIFIER UNE INSTALLATION
+async function editInstallation(id){
+
+  const c = clients.find(x => x.id === id);
+  if(!c) return;
+
+  const date = prompt("Nouvelle date d'installation (AAAA-MM-JJ) :", c.installationDate || "");
+  if(date === null) return;
+
+  if(!date.trim()){
+    alert("La date d'installation est obligatoire.");
+    return;
+  }
+
+  const comment = prompt("Commentaire de l'installation :", c.installationComment || "");
+  if(comment === null) return;
+
+  try{
+    await updateDoc(doc(db,"clients",id),{
+      installationDate:date.trim(),
+      installationComment:comment.trim()
+    });
+
+    alert("Fiche d'installation modifiée.");
+
+  }catch(err){
+    console.error(err);
+    alert("Erreur lors de la modification.");
+  }
+}
+
+
+// MARQUER UNE INSTALLATION COMME TERMINÉE
+async function completeInstallation(id){
+
+  const c = clients.find(x => x.id === id);
+  if(!c) return;
+
+  if(!confirm("Confirmer que cette installation est terminée ?")) return;
+
+  try{
+    await updateDoc(doc(db,"clients",id),{
+      installationStatus:"Terminée",
+      installationCompletedAt:serverTimestamp(),
+      installationCompletedBy:currentUser.uid
+    });
+
+    alert("Installation marquée comme terminée.");
+
+  }catch(err){
+    console.error(err);
+    alert("Erreur lors de la validation.");
+  }
+}
+
+
+// SUPPRIMER UNIQUEMENT LA FICHE D'INSTALLATION
+async function deleteInstallation(id){
+
+  const c = clients.find(x => x.id === id);
+  if(!c) return;
+
+  if(!confirm("Supprimer cette fiche d'installation et l'envoyer dans Historique des RDV ? Le client et ses rendez-vous seront conservés.")) return;
+
+  try{
+
+    const historyRef = doc(collection(db,"appointments"));
+    const clientRef = doc(db,"clients",id);
+
+    const installationDate = String(c.installationDate).slice(0,10);
+    const historyDate = new Date(installationDate + "T12:00:00");
+
+    if(isNaN(historyDate.getTime())){
+      throw new Error("Date d'installation invalide.");
+    }
+
+    await runTransaction(db, async transaction => {
+
+      const clientSnap = await transaction.get(clientRef);
+
+      if(!clientSnap.exists()){
+        throw new Error("Client introuvable.");
+      }
+
+      transaction.update(clientRef,{
+        installationDeleted:true,
+        installationDeletedAt:serverTimestamp(),
+        installationDeletedBy:currentUser.uid
+      });
+
+      transaction.set(historyRef,{
+        clientId:id,
+        clientName:fullName(c),
+        contact:c.contact || "",
+        dateTime:historyDate.toISOString(),
+        status:"Supprimé",
+        historyType:"installation",
+        createdAt:serverTimestamp(),
+        createdBy:currentUser.uid
+      });
+
+    });
+
+    alert("Fiche d'installation supprimée et envoyée dans Historique des RDV.");
+
+  }catch(err){
+    console.error(err);
+    alert("Erreur lors de la suppression : " + err.message);
+  }
+}
+
 function renderAll(){
  if(!currentUser)return;
  renderDashboard();
