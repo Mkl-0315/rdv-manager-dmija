@@ -3088,7 +3088,7 @@ $("agendaFilters").addEventListener("click",e=>{
 function renderHistory(){
 
   const rows = appointments
-    .filter(a => ["Honoré","Reporté","Annulé","Supprimé"].includes(a.status))
+.filter(a => ["Honoré","Annulé","Supprimé"].includes(a.status))
     .sort((a,b) => (dateValue(b)||0) - (dateValue(a)||0));
 
   $("historyTable").innerHTML = rows.length
