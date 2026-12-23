@@ -2534,20 +2534,24 @@ function renderDashboard(){
  });
 
 
+
+ // MAXIMUM POUR DIMENSIONNER LES BARRES
  const maxDaily = Math.max(
   1,
   ...daily.map(x=>x.ok+x.ko+x.nrp+x.pending)
  );
 
+ // TITRE DU GRAPHIQUE
  $("monthChartLabel").textContent =
-  monthStart.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+  "Toutes les fiches clients";
 
- $("monthlyChart").innerHTML = production
+ // AFFICHAGE DES 4 CATÉGORIES
+ $("monthlyChart").innerHTML = dashboardClients.length
   ? `<div class="month-bars">${daily.map(x=>{
      const total = x.ok+x.ko+x.nrp+x.pending;
      const h = total ? Math.max(5,total/maxDaily*145) : 0;
 
-     return `<div class="month-day" title="Jour ${x.day} : ${total} RDV">
+     return `<div class="month-day" title="${x.day} : ${total} fiche(s)">
       <div class="month-day-total">${total||""}</div>
       <div class="month-stack" style="height:${h}px">
        <div class="month-segment" style="height:${x.ok/Math.max(total,1)*100}%;background:#22a06b"></div>
@@ -2558,7 +2562,8 @@ function renderDashboard(){
       <div class="month-day-label">${x.day}</div>
      </div>`;
     }).join("")}</div>`
-  : `<div class="month-empty">Aucun rendez-vous créé pendant ce mois.</div>`;
+  : `<div class="month-empty">Aucune fiche client disponible.</div>`;
+
 
  // PROCHAINS RENDEZ-VOUS
  // Cette liste continue d'utiliser les rendez-vous de l'agenda.
