@@ -3228,19 +3228,26 @@ window.markDone=async id=>{
  }
 };
 
+
 window.deleteAppointment=async id=>{
  if(!confirm("Archiver ce rendez-vous ? Il restera visible dans l'historique."))return;
 
+ const a=appointments.find(x=>x.id===id);
+ if(!a)return;
+
  try{
   await updateDoc(doc(db,"appointments",id),{
+   previousStatus:a.status,
    status:"Supprimé",
    deletedAt:serverTimestamp(),
    deletedBy:currentUser.uid
   });
  }catch(e){
+  console.error(e);
   alert("Archivage impossible. Vérifiez les autorisations Firestore.");
  }
 };
+
 
 window.deleteClient=async id=>{
  const c=clients.find(x=>x.id===id);
