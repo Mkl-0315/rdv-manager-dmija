@@ -2434,6 +2434,7 @@ function renderAll(){
 }
 
 
+
 function renderDashboard(){
 
  const now = new Date();
@@ -2447,23 +2448,44 @@ function renderDashboard(){
  const monthStart = new Date(year,month-1,1);
  const nextMonth = new Date(year,month,1);
 
- // LES STATISTIQUES VIENNENT DES FICHES CLIENTS
- // Une fiche client correspond à un RDV créé.
- // On conserve les fiches archivées dans les statistiques.
+ // LES STATISTIQUES MENSUELLES VIENNENT DES FICHES CLIENTS
+ // On conserve les fiches archivées dans les statistiques mensuelles.
 
  const monthClients = clients.filter(c=>{
   const d = createdValue(c);
   return d && d >= monthStart && d < nextMonth;
  });
 
- // PRODUCTION TOTALE
- const production = monthClients.length;
+ // FICHES CLIENTS ACTUELLEMENT AFFICHÉES DANS LE MENU
+ // On exclut les clients déjà programmés en installation.
 
- // RDV OK ET KO
- const ok = monthClients.filter(c=>expertStatus(c)==="OK").length;
- const ko = monthClients.filter(c=>expertStatus(c)==="KO").length;
+ const dashboardClients = clients.filter(c=>
+  !c.archived &&
+  !(c.quoteSigned==="Oui" && c.installationDate)
+ );
+
+ // PRODUCTION TOTALE
+ // Nombre de fiches clients actives du menu Fiches Clients.
+
+ const production = dashboardClients.length;
+
+ // RDV OK
+ // On conserve le calcul mensuel existant.
+
+ const ok = monthClients.filter(c=>
+  expertStatus(c)==="OK"
+ ).length;
+
+ // RDV KO
+ // Nombre exact de fiches KO parmi les fiches du menu Fiches Clients.
+
+ const ko = dashboardClients.filter(c=>
+  expertStatus(c)==="KO"
+ ).length;
 
  // AVIS D'IMPÔT REÇUS UNIQUEMENT PARMI LES RDV OK
+ // On conserve le calcul mensuel existant.
+
  const tax = monthClients.filter(c=>
   expertStatus(c)==="OK" && c.taxStatus==="Reçu"
  ).length;
@@ -2542,6 +2564,7 @@ function renderDashboard(){
 
  // PROCHAINS RENDEZ-VOUS
  // Cette liste continue d'utiliser les rendez-vous de l'agenda.
+
  const up = activeAppointments()
   .filter(a=>dateValue(a)>=now && !["Honoré","Annulé"].includes(a.status))
   .sort((a,b)=>dateValue(a)-dateValue(b));
@@ -2560,6 +2583,7 @@ function renderDashboard(){
   : `<div class="empty">Aucun rendez-vous à venir.</div>`;
 
  // INSTALLATIONS À VENIR
+
  const todayKey = [
   now.getFullYear(),
   String(now.getMonth()+1).padStart(2,"0"),
@@ -2612,6 +2636,7 @@ function renderDashboard(){
   : `<div class="empty">Aucune installation à venir.</div>`;
 
  // INSTALLATIONS / AVIS D'IMPÔT REÇUS
+
  const installationPercent = tax>0
   ? upcomingInstallations.length/tax*100
   : 0;
@@ -2652,6 +2677,7 @@ function renderDashboard(){
   </div>
  `;
 }
+
 
 
 
