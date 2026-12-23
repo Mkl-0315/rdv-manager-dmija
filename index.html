@@ -2160,6 +2160,7 @@ $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0
 // ======================================
 
 
+
 function renderInstallations(){
 
   const search = ($("installationSearch")?.value || "").toLowerCase();
@@ -2202,18 +2203,37 @@ function renderInstallations(){
         <td>${esc(c.adresse || "—")}</td>
         <td>${esc(c.installationDate)}</td>
         <td>${esc(c.installationComment || "—")}</td>
-        <td>
-          <button type="button" data-action="edit" data-id="${esc(c.id)}">
-            Modifier
+        <td style="white-space:nowrap;">
+
+          <button
+            type="button"
+            data-action="edit"
+            data-id="${esc(c.id)}"
+            title="Modifier l'installation"
+            style="width:30px;height:30px;padding:0;border:0;border-radius:6px;background:#dbeafe;color:#2563eb;font-size:17px;cursor:pointer;">
+            ✏️
           </button>
+
           ${c.installationStatus !== "Terminée" ? `
-            <button type="button" data-action="complete" data-id="${esc(c.id)}">
-              Installation terminée
+            <button
+              type="button"
+              data-action="complete"
+              data-id="${esc(c.id)}"
+              title="Installation terminée"
+              style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#16a34a;color:white;font-size:18px;font-weight:bold;cursor:pointer;">
+              ✓
             </button>
           ` : ""}
-          <button type="button" data-action="delete" data-id="${esc(c.id)}">
-            Supprimer
+
+          <button
+            type="button"
+            data-action="delete"
+            data-id="${esc(c.id)}"
+            title="Supprimer l'installation"
+            style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#fee2e2;color:#dc2626;font-size:16px;cursor:pointer;">
+            🗑
           </button>
+
         </td>
       </tr>
     `).join("");
@@ -2222,26 +2242,28 @@ function renderInstallations(){
   $("installationsTable").innerHTML = makeRows(upcoming);
   $("completedInstallationsTable").innerHTML = makeRows(completed);
 
-  // Activer les commandes
-  document.querySelectorAll("#installationsTable button, #completedInstallationsTable button")
-    .forEach(btn => {
+  document.querySelectorAll(
+    "#installationsTable button, #completedInstallationsTable button"
+  ).forEach(btn => {
 
-      btn.onclick = async () => {
-        const id = btn.dataset.id;
-        const action = btn.dataset.action;
+    btn.onclick = async () => {
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
 
-        if(action === "edit") await editInstallation(id);
-        if(action === "complete") await completeInstallation(id);
-        if(action === "delete") await deleteInstallation(id);
-      };
+      if(action === "edit") await editInstallation(id);
+      if(action === "complete") await completeInstallation(id);
+      if(action === "delete") await deleteInstallation(id);
+    };
 
-    });
+  });
 
   const searchInput = $("installationSearch");
+
   if(searchInput){
     searchInput.oninput = renderInstallations;
   }
 }
+
 
 
 // MODIFIER UNE INSTALLATION
