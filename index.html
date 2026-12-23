@@ -2545,6 +2545,7 @@ function renderDashboard(){
 
 
  // MAXIMUM POUR DIMENSIONNER LES BARRES
+
  const maxDaily = Math.max(
   1,
   ...daily.map(x=>x.ok+x.ko+x.nrp+x.pending)
@@ -2552,15 +2553,17 @@ function renderDashboard(){
 
  // TITRE DU GRAPHIQUE
  $("monthChartLabel").textContent =
-  "Toutes les fiches clients";
+  monthStart.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
 
- // AFFICHAGE DES 4 CATÉGORIES
- $("monthlyChart").innerHTML = dashboardClients.length
+ // GRAPHIQUE JOURNALIER DES FICHES CLIENTS
+ $("monthlyChart").innerHTML = daily.some(x=>
+  x.ok+x.ko+x.nrp+x.pending > 0
+ )
   ? `<div class="month-bars">${daily.map(x=>{
      const total = x.ok+x.ko+x.nrp+x.pending;
      const h = total ? Math.max(5,total/maxDaily*145) : 0;
 
-     return `<div class="month-day" title="${x.day} : ${total} fiche(s)">
+     return `<div class="month-day" title="Jour ${x.day} : ${total} fiche(s)">
       <div class="month-day-total">${total||""}</div>
       <div class="month-stack" style="height:${h}px">
        <div class="month-segment" style="height:${x.ok/Math.max(total,1)*100}%;background:#22a06b"></div>
@@ -2571,7 +2574,8 @@ function renderDashboard(){
       <div class="month-day-label">${x.day}</div>
      </div>`;
     }).join("")}</div>`
-  : `<div class="month-empty">Aucune fiche client disponible.</div>`;
+  : `<div class="month-empty">Aucune fiche client créée pendant ce mois.</div>`;
+
 
 
  // PROCHAINS RENDEZ-VOUS
