@@ -1982,11 +1982,14 @@ $("profilePhotoInput").onchange=async e=>{
      message.textContent="Photo de profil enregistrée avec succès.";
      message.style.color="#16865f";
 
-    }catch(err){
-     console.error(err);
-     message.textContent="Impossible d'enregistrer la photo. Vérifiez les règles Firestore.";
-     message.style.color="#c44b52";
-    }
+}catch(err){
+ console.error("ERREUR PHOTO FIRESTORE :",err);
+
+ message.textContent=
+  "Erreur : "+(err.code||"inconnue")+" — "+(err.message||"");
+
+ message.style.color="#c44b52";
+}
    };
 
    image.src=reader.result;
