@@ -3264,13 +3264,16 @@ window.deleteClient=async id=>{
 
   const related=appointments.filter(a=>a.clientId===id&&a.status!=="Supprimé");
 
+
   for(const a of related){
    await updateDoc(doc(db,"appointments",a.id),{
+    previousStatus:a.status,
     status:"Supprimé",
     deletedAt:serverTimestamp(),
     deletedBy:currentUser.uid
    });
   }
+
 
   closeModal();
 
