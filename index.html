@@ -1093,6 +1093,41 @@ td {
     padding: 0 14px;
   }
 }
+/* BANDEAU D'ACCUEIL DU TABLEAU DE BORD */
+
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  min-height: 78px;
+  margin-bottom: 17px;
+}
+
+.dashboard-welcome .dashboard-month {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.dashboard-welcome .dashboard-month label {
+  display: none;
+}
+
+.dashboard-welcome .dashboard-month input {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .dashboard-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-welcome .dashboard-month {
+    width: 100%;
+  }
+}
    
 </style>
 </head>
@@ -1247,8 +1282,17 @@ td {
 <div class="reminder-banner" id="reminderBanner"><div><strong>🔔 Rendez-vous à rappeler</strong><div id="reminderText" style="font-size:12px;margin-top:5px"></div></div><button class="btn btn-primary btn-small" id="showAlarm">Voir le rappel</button></div>
 
 <section class="page active" id="page-dashboard">
-<div class="welcome"><h2>Bonjour et bienvenue !</h2><p>Voici un aperçu de votre activité.</p></div>
-<div class="dashboard-month"><label for="dashboardMonth">Période du tableau de bord</label><input type="month" id="dashboardMonth"></div>
+<div class="welcome dashboard-welcome">
+  <div>
+    <h2>Bonjour Mickael, ravi de vous revoir !</h2>
+    <p>Voici un aperçu de votre activité aujourd'hui.</p>
+  </div>
+
+  <div class="dashboard-month">
+    <label for="dashboardMonth">📅</label>
+    <input type="month" id="dashboardMonth">
+  </div>
+</div>
 <div class="dashboard-kpis">
 <div class="kpi-card production"><div class="kpi-label">Production totale</div><div class="kpi-number" id="kpiProduction">0</div><div class="kpi-percent">100 % de la production</div></div>
 <div class="kpi-card ok"><div class="kpi-label">RDV OK</div><div class="kpi-number" id="kpiOK">0</div><div class="kpi-percent" id="kpiOKPercent">0 % de la production</div></div>
