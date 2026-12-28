@@ -4209,30 +4209,7 @@ if(document.readyState === "loading"){
 }else{
   initRFRPreview();
 }
-   function openExportMenu(type){
 
-  openModal(
-    "Télécharger les données",
-    `
-      <div style="display:flex;flex-direction:column;gap:14px;padding:10px 0;">
-
-        <button class="btn btn-primary"
-          style="width:100%;padding:14px;"
-          onclick="exportData('${type}','excel')">
-          📊 Télécharger en Excel
-        </button>
-
-        <button class="btn btn-primary"
-          style="width:100%;padding:14px;"
-          onclick="exportData('${type}','pdf')">
-          📄 Télécharger en PDF
-        </button>
-
-      </div>
-    `
-  );
-
-}
    // ======================================
 // EXPORT FICHES CLIENTS / INSTALLATIONS
 // ======================================
