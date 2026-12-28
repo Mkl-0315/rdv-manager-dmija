@@ -2890,12 +2890,27 @@ async function startPresence(){
 }
 
 
-async function updatePresence(){
- if(!currentUser||!myPresenceId)return;
 
- try{
-  await setDoc(doc(db,"presence",myPresenceId),{
-   uid:currentUser.uid,
+let presenceStopping = false;
+let presenceUpdatePromise = Promise.resolve();
+
+async function updatePresence(){
+ if(presenceStopping||!currentUser||!myPresenceId)return;
+
+ const uid=currentUser.uid;
+ const sessionId=myPresenceId;
+
+ const write=presenceUpdatePromise.then(async()=>{
+
+  if(
+   presenceStopping||
+   !currentUser||
+   currentUser.uid!==uid||
+   myPresenceId!==sessionId
+  )return;
+
+  await setDoc(doc(db,"presence",sessionId),{
+   uid:uid,
    pseudo:myPseudo||currentUser.email||"Utilisateur",
    email:currentUser.email||"",
    profilePhoto:myProfilePhoto||"",
@@ -2906,10 +2921,15 @@ async function updatePresence(){
    lastSeen:serverTimestamp()
   },{merge:true});
 
- }catch(err){
+ });
+
+ presenceUpdatePromise=write.catch(err=>{
   console.error("Mise à jour présence :",err);
- }
+ });
+
+ return presenceUpdatePromise;
 }
+
 
 
 
