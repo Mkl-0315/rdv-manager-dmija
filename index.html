@@ -2861,6 +2861,8 @@ function createSessionId(){
 async function startPresence(){
  if(!currentUser)return;
 
+    presenceStopping=false;
+
  myPresenceId=currentUser.uid+"_"+createSessionId();
 
  await updatePresence();
