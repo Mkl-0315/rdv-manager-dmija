@@ -2447,6 +2447,8 @@ const stopClients = onSnapshot(collection(db,"clients"),snap=>{
 
     clients=snap.docs.map(d=>({id:d.id,...d.data()}));
 
+       syncAllClientsRFR();
+
     renderClients();
     renderInstallations();
     renderDashboard();
