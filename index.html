@@ -1207,6 +1207,21 @@ td {
   border:1px solid #ffd5b7 !important;
   outline:none;
 }
+/* BOUTONS D'ACTIONS SUR UNE SEULE LIGNE */
+
+.quick-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap !important;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.quick-actions button {
+  flex-shrink: 0;
+}
 </style>
 </head>
 <body>
