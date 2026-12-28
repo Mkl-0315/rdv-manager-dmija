@@ -1631,7 +1631,23 @@ td {
 <section class="page" id="page-clients">
 <div class="welcome"><h2>Fiches clients</h2><p>Consultez et gérez les dossiers clients. La couleur de chaque ligne indique le résultat du rappel expert.</p></div>
 <div class="panel">
-<div class="panel-head"><h3>Liste des clients</h3><input class="search" id="clientSearch" placeholder="Rechercher un client..."></div>
+<div class="panel-head">
+  <h3>Liste des clients</h3>
+
+  <div style="display:flex;align-items:center;gap:8px;">
+    <input class="search" id="clientSearch"
+      placeholder="Rechercher un client...">
+
+    <button type="button"
+      id="exportClientsBtn"
+      class="btn btn-primary"
+      title="Télécharger les fiches clients"
+      aria-label="Télécharger les fiches clients"
+      style="width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;font-size:21px;">
+      ⬇️
+    </button>
+  </div>
+</div>
 <div class="legend">
 <span class="legend-item"><span class="legend-color" style="background:#dcfce7"></span> Vert : RDV OK</span>
 <span class="legend-item"><span class="legend-color" style="background:#fee2e2"></span> Rouge : RDV KO</span>
