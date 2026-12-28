@@ -3035,7 +3035,7 @@ async function stopPresence(){
  // Attendre la fin des écritures en cours
  await presenceUpdatePromise;
 
- // Supprimer la session Firestore
+ // Supprimer le document de présence
  if(id){
   try{
    await deleteDoc(doc(db,"presence",id));
