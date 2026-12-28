@@ -2851,6 +2851,7 @@ $("profileForm").onsubmit=async e=>{
 // PRESENCE DES COLLABORATEURS
 // ======================================
 
+
 function createSessionId(){
  return crypto.randomUUID
   ?crypto.randomUUID()
@@ -2873,6 +2874,7 @@ async function startPresence(){
    .filter(p=>{
     const last=p.lastSeen&&typeof p.lastSeen.toMillis==="function"
      ?p.lastSeen.toMillis():0;
+
     return p.online===true&&now-last<75000;
    });
 
@@ -2887,21 +2889,39 @@ async function startPresence(){
  },20000);
 }
 
+
 async function updatePresence(){
  if(!currentUser||!myPresenceId)return;
 
  try{
+  // Récupération directe du profil dans Firestore
+  const profileSnap=await getDoc(
+   doc(db,"users",currentUser.uid)
+  );
+
+  const profileData=profileSnap.exists()
+   ?profileSnap.data()
+   :{};
+
+  // Récupération de la photo réellement enregistrée
+  const profilePhoto=profileData.profilePhoto||"";
+
+  // Mise à jour de la variable locale
+  myProfilePhoto=profilePhoto;
+
+  // Enregistrement de la présence avec la photo
   await setDoc(doc(db,"presence",myPresenceId),{
    uid:currentUser.uid,
-   pseudo:myPseudo||currentUser.email||"Utilisateur",
+   pseudo:profileData.pseudo||myPseudo||currentUser.email||"Utilisateur",
    email:currentUser.email||"",
-   profilePhoto:myProfilePhoto||"",
+   profilePhoto:profilePhoto,
    online:true,
    activity:currentActivity,
    recordId:currentRecordId||"",
    recordLabel:currentRecordLabel||"",
    lastSeen:serverTimestamp()
   },{merge:true});
+
  }catch(err){
   console.error("Mise à jour présence :",err);
  }
@@ -2931,8 +2951,9 @@ function renderPresence(){
      <div style="width:44px;height:44px;min-width:44px;border-radius:50%;overflow:hidden;background:#e8eef5;display:flex;align-items:center;justify-content:center;font-weight:700;color:#24558a;">
 
       ${p.profilePhoto
-       ? `<img src="${esc(p.profilePhoto)}" alt="Photo de profil" style="width:100%;height:100%;object-fit:cover;">`
-       : initials
+       ? `<img src="${esc(p.profilePhoto)}" alt="Photo de profil" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${esc(initials)}</span>`
+       : `<span>${esc(initials)}</span>`
       }
 
      </div>
@@ -2963,12 +2984,14 @@ document.addEventListener("click",e=>{
  }
 });
 
+
 function setActivity(activity,recordId=null,recordLabel=""){
  currentActivity=activity;
  currentRecordId=recordId;
  currentRecordLabel=recordLabel;
  updatePresence();
 }
+
 
 async function stopPresence(){
  if(presenceTimer){
@@ -2994,6 +3017,7 @@ async function stopPresence(){
   }
  }
 }
+
 
 // ======================================
 // VERROUILLAGE DES MODIFICATIONS
