@@ -3626,9 +3626,13 @@ const clientSymbol = clientCategory
 
         <td>${esc(c.adresse||"—")}</td>
 
-        <td>${esc(worksArray(c).join(" / ")||"—")}</td>
+<td>${esc(worksArray(c).join(" / ")||"—")}</td>
 
-        <td>${esc(fmtDateOnly(date))}</td>
+<td style="text-align:center;vertical-align:middle;">
+  ${clientSymbol}
+</td>
+
+<td>${esc(fmtDateOnly(date))}</td>
 
         <td>${esc(c.taxStatus||"En attente")}</td>
 
