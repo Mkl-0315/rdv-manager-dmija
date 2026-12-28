@@ -4032,6 +4032,15 @@ $("resetCreationFilter").onclick=()=>{
 };
 
 $("clientSearch").oninput=renderClients;
+   // BOUTONS DE TÉLÉCHARGEMENT
+
+$("exportClientsBtn")?.addEventListener("click",()=>{
+  openExportMenu("clients");
+});
+
+$("exportInstallationsBtn")?.addEventListener("click",()=>{
+  openExportMenu("installations");
+});
 $("agendaSearch").oninput=renderAgenda;
 
 $("clientFilters").addEventListener("click",e=>{
