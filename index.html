@@ -2899,7 +2899,9 @@ async function startPresence(){
 
 myPresenceId=currentUser.uid;
 
- await updatePresence();
+await cleanupOldPresenceDuplicates();
+
+await updatePresence();
 
  if(presenceUnsubscribe)presenceUnsubscribe();
 
