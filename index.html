@@ -2019,8 +2019,9 @@ import {
 
 import {
  getFirestore,collection,addDoc,updateDoc,doc,onSnapshot,serverTimestamp,
- getDoc,setDoc,deleteDoc,runTransaction
+ getDoc,getDocs,query,where,setDoc,deleteDoc,runTransaction
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyBMQt6yhmR3ueOBu4tD1CBL2rpA8SaH9Sk",
