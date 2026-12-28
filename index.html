@@ -3567,24 +3567,40 @@ const monthDashboardClients = dashboardClients.filter(c=>{
   const d = createdValue(c);
   return d && d >= monthStart && d < nextMonth;
 });
+// INSTALLATIONS DU MOIS SÉLECTIONNÉ
+const monthInstallationClients = clients.filter(c=>{
+  const d = createdValue(c);
 
+  return !c.archived &&
+    !c.installationDeleted &&
+    c.quoteSigned==="Oui" &&
+    c.installationDate &&
+    d && d >= monthStart && d < nextMonth;
+});
+
+// FICHES CLIENTS + INSTALLATIONS
+const monthQualifiedClients = [
+  ...monthDashboardClients,
+  ...monthInstallationClients
+];
+   
  // PRODUCTION TOTALE DU MOIS
  const production = monthDashboardClients.length;
 
- // RDV OK
- const ok = monthDashboardClients.filter(c=>
+// RDV OK : FICHES CLIENTS + INSTALLATIONS
+const ok = monthQualifiedClients.filter(c=>
   expertStatus(c)==="OK"
- ).length;
+).length;
 
  // RDV KO
  const ko = monthDashboardClients.filter(c=>
   expertStatus(c)==="KO"
  ).length;
 
- // AVIS D'IMPÔT REÇUS
- const tax = monthDashboardClients.filter(c=>
+// AVIS D'IMPÔT REÇUS : FICHES CLIENTS + INSTALLATIONS
+const tax = monthQualifiedClients.filter(c=>
   expertStatus(c)==="OK" && c.taxStatus==="Reçu"
- ).length;
+).length;
 
  const percent = n => production
   ? `${(n/production*100).toLocaleString("fr-FR",{maximumFractionDigits:2})} % de la production`
