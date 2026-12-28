@@ -2443,10 +2443,10 @@ async function syncAllClientsRFR(){
     rfrSyncInProgress = false;
   }
 }
-   const stopClients = onSnapshot(collection(db,"clients"),snap=>{
+const stopClients = onSnapshot(collection(db,"clients"),snap=>{
 
-       syncAllClientsRFR();
-      
+    clients=snap.docs.map(d=>({id:d.id,...d.data()}));
+
     renderClients();
     renderInstallations();
     renderDashboard();
@@ -2454,9 +2454,9 @@ async function syncAllClientsRFR(){
     renderHistory();
     renderStats();
 
-  },err=>alert("Erreur de lecture des clients : "+err.message));
+},err=>alert("Erreur de lecture des clients : "+err.message));
 
-  unsubscribeListeners.push(stopClients);
+unsubscribeListeners.push(stopClients);
 
 
   const stopAppointments = onSnapshot(collection(db,"appointments"),snap=>{
