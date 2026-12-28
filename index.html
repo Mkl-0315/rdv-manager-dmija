@@ -4261,6 +4261,125 @@ function openExportMenu(type){
   );
 
 }
+   
+function exportData(type, format){
+
+  let data = [];
+
+  if(type === "clients"){
+
+    data = clients.filter(c =>
+      !c.archived &&
+      !(c.quoteSigned === "Oui" && c.installationDate)
+    ).map(c => ({
+      "Nom et prénoms": fullName(c),
+      "Contact": c.contact || "",
+      "Adresse postale": c.adresse || "",
+      "Adresse mail": c.email || "",
+      "Type de chauffage": heatingArray(c).join(" / "),
+      "Travaux à faire": worksArray(c).join(" / "),
+      "RFR IMPOT": c.rfr || "",
+      "Superficie": c.superficie || ""
+    }));
+
+  }else if(type === "installations"){
+
+    data = clients.filter(c =>
+      !c.archived &&
+      !c.installationDeleted &&
+      c.quoteSigned === "Oui" &&
+      c.installationDate
+    )
+    .sort((a,b) =>
+      String(a.installationDate).localeCompare(String(b.installationDate))
+    )
+    .map(c => ({
+      "Nom et prénoms": fullName(c),
+      "Contact": c.contact || "",
+      "Adresse": c.adresse || "",
+      "Date d'installation": c.installationDate || ""
+    }));
+
+  }
+
+  if(!data.length){
+    alert("Aucune donnée à exporter.");
+    return;
+  }
+
+  const now = new Date();
+  const date = now.toISOString().slice(0,10);
+  const filename = type === "clients"
+    ? "Fiches_Clients_MiJa_" + date
+    : "Installations_MiJa_" + date;
+
+  if(format === "excel"){
+
+    if(typeof XLSX === "undefined"){
+      alert("La bibliothèque Excel n'est pas chargée.");
+      return;
+    }
+
+    const worksheet = XLSX.utils.json_to_sheet(data);
+    worksheet["!cols"] = Object.keys(data[0]).map(key => ({
+      wch: Math.max(
+        key.length + 4,
+        ...data.map(row => String(row[key] || "").length + 2)
+      )
+    }));
+
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook,worksheet,"MiJa");
+
+    XLSX.writeFile(workbook,filename + ".xlsx");
+
+  }else if(format === "pdf"){
+
+    if(typeof window.jspdf === "undefined"){
+      alert("La bibliothèque PDF n'est pas chargée.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({
+      orientation:"landscape",
+      unit:"mm",
+      format:"a4"
+    });
+
+    pdf.setFontSize(16);
+    pdf.text(
+      type === "clients" ? "FICHES CLIENTS - MiJa" : "INSTALLATIONS - MiJa",
+      14,15
+    );
+
+    pdf.setFontSize(9);
+    pdf.text("Date d'export : " + date,14,22);
+
+    pdf.autoTable({
+      startY:28,
+      head:[Object.keys(data[0])],
+      body:data.map(row => Object.values(row).map(value => String(value ?? ""))),
+      theme:"grid",
+      styles:{
+        fontSize:8,
+        cellPadding:3,
+        overflow:"linebreak"
+      },
+      headStyles:{
+        fillColor:[24,65,110],
+        textColor:255
+      },
+      margin:{left:10,right:10}
+    });
+
+    pdf.save(filename + ".pdf");
+
+  }
+
+  closeModal();
+}
+
 // ======================================
 // FICHE CLIENT ET MODIFICATIONS
 // ======================================
