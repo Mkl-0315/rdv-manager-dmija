@@ -3953,7 +3953,95 @@ $("clientFilters").addEventListener("click",e=>{
  renderClients();
 });
 
+// ======================================
+// CALCUL AUTOMATIQUE CATÉGORIE RFR 2026
+// ======================================
 
+function calculateRFRCategory(adresse, rfrValue){
+
+  const postalMatch = String(adresse || "").match(/\b\d{5}\b/);
+
+  if(!postalMatch){
+    return { error:"Code postal introuvable dans l'adresse." };
+  }
+
+  const department = postalMatch[0].substring(0,2);
+
+  const idfDepartments = ["75","77","78","91","92","93","94","95"];
+  const isIDF = idfDepartments.includes(department);
+
+  const parts = String(rfrValue || "").split("/");
+
+  if(parts.length !== 2){
+    return { error:"Format attendu : 2 pers / 24 000 ou 24 000 / 2." };
+  }
+
+  const extractNumber = value => {
+    const cleaned = value.replace(/[^\d]/g,"");
+    return cleaned ? Number(cleaned) : NaN;
+  };
+
+  const first = extractNumber(parts[0]);
+  const second = extractNumber(parts[1]);
+
+  let people, income;
+
+  if(Number.isInteger(first) && first >= 1 && first <= 20 && second > first){
+    people = first;
+    income = second;
+  }else if(Number.isInteger(second) && second >= 1 && second <= 20 && first > second){
+    people = second;
+    income = first;
+  }else{
+    return { error:"Nombre de personnes ou montant RFR invalide." };
+  }
+
+  const scales = {
+    idf: {
+      blue:  [24031,35270,42357,49455,56580],
+      yellow:[29253,42933,51564,60208,68877],
+      violet:[40851,60051,71846,84562,96817],
+      extra: [7116,8663,12257]
+    },
+    other: {
+      blue:  [17363,25393,30540,35676,40835],
+      yellow:[22259,32553,39148,45735,52348],
+      violet:[31185,45842,55196,64550,73907],
+      extra: [5151,6598,9357]
+    }
+  };
+
+  const scale = isIDF ? scales.idf : scales.other;
+
+  const getCeiling = values => {
+    let ceiling = values[Math.min(people,5)-1];
+
+    if(people > 5){
+      ceiling += (people-5) * scale.extra[values===scale.blue?0:values===scale.yellow?1:2];
+    }
+
+    return ceiling;
+  };
+
+  const blue = getCeiling(scale.blue);
+  const yellow = getCeiling(scale.yellow);
+  const violet = getCeiling(scale.violet);
+
+  let category;
+
+  if(income <= blue) category = "BLEU";
+  else if(income <= yellow) category = "JAUNE";
+  else if(income <= violet) category = "VIOLET";
+  else category = "ROSE";
+
+  return {
+    category,
+    people,
+    income,
+    postalCode:postalMatch[0],
+    zone:isIDF ? "Île-de-France" : "Hors Île-de-France"
+  };
+}
 // ======================================
 // FICHE CLIENT ET MODIFICATIONS
 // ======================================
