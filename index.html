@@ -2935,11 +2935,22 @@ async function updatePresence(){
 
 
 
+
 function renderPresence(){
  const unique=new Map();
 
  presenceRecords.forEach(p=>{
-  if(!unique.has(p.uid))unique.set(p.uid,p);
+  const existing=unique.get(p.uid);
+
+  const currentTime=p.lastSeen?.toMillis
+   ?p.lastSeen.toMillis():0;
+
+  const existingTime=existing?.lastSeen?.toMillis
+   ?existing.lastSeen.toMillis():0;
+
+  if(!existing||currentTime>existingTime){
+   unique.set(p.uid,p);
+  }
  });
 
  $("onlineCount").textContent=unique.size;
@@ -2977,6 +2988,7 @@ function renderPresence(){
   }).join("")
   :'<div class="empty">Aucun collaborateur connecté.</div>';
 }
+
 
 
 $("onlineButton").onclick=()=>{
