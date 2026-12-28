@@ -2408,7 +2408,42 @@ function startListeners(){
   // Arrêter les anciens écouteurs avant d'en créer de nouveaux
   stopListeners();
 
-  const stopClients = onSnapshot(collection(db,"clients"),snap=>{
+// ======================================
+// SYNCHRONISATION AUTOMATIQUE DES CATÉGORIES RFR
+// ======================================
+
+let rfrSyncInProgress = false;
+
+async function syncAllClientsRFR(){
+  if(rfrSyncInProgress) return;
+  rfrSyncInProgress = true;
+
+  try{
+    const updates = clients
+      .map(c=>{
+        if(!c.rfr || !c.adresse) return null;
+
+        const result = calculateRFRCategory(c.adresse,c.rfr);
+
+        if(result.error) return null;
+        if(c.rfrCategory === result.category) return null;
+
+        return updateDoc(doc(db,"clients",c.id),{
+          rfrCategory:result.category
+        });
+      })
+      .filter(Boolean);
+
+    await Promise.all(updates);
+
+    console.log("Synchronisation RFR terminée.");
+  }catch(err){
+    console.error("Erreur de synchronisation RFR :",err);
+  }finally{
+    rfrSyncInProgress = false;
+  }
+}
+   const stopClients = onSnapshot(collection(db,"clients"),snap=>{
     clients=snap.docs.map(d=>({id:d.id,...d.data()}));
 
     renderClients();
