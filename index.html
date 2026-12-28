@@ -3597,7 +3597,24 @@ const date=createdValue(c);
     }
 
     const s=expertStatus(c);
+const clientSymbols = {
+  BLEU:   { symbol:"♠", color:"#1683e8" },
+  JAUNE:  { symbol:"♣", color:"#e5b400" },
+  VIOLET: { symbol:"♦", color:"#8739c5" },
+  ROSE:   { symbol:"♥", color:"#e64b83" }
+};
 
+const clientCategory = clientSymbols[c.rfrCategory];
+
+const clientSymbol = clientCategory
+  ? `<span style="
+       display:inline-block;
+       font-size:27px;
+       font-weight:900;
+       line-height:1;
+       color:${clientCategory.color};
+     ">${clientCategory.symbol}</span>`
+  : "—";
     html+=`
       <tr class="${expertRowClass(c)}">
         <td>
