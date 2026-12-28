@@ -2859,6 +2859,39 @@ function createSessionId(){
   :Date.now()+"_"+Math.random().toString(36).slice(2);
 }
 
+
+async function cleanupOldPresenceDuplicates(){
+
+ if(!currentUser)return;
+
+ try{
+  const uid=currentUser.uid;
+
+  const presenceQuery=query(
+   collection(db,"presence"),
+   where("uid","==",uid)
+  );
+
+  const snapshot=await getDocs(presenceQuery);
+
+  const oldDocuments=snapshot.docs.filter(
+   d=>d.id!==uid
+  );
+
+  await Promise.all(
+   oldDocuments.map(d=>deleteDoc(d.ref))
+  );
+
+  console.log(
+   "Anciennes présences supprimées :",
+   oldDocuments.length
+  );
+
+ }catch(err){
+  console.error("Nettoyage des anciennes présences :",err);
+ }
+}
+   
 async function startPresence(){
  if(!currentUser)return;
 
