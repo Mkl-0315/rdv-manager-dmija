@@ -2986,6 +2986,12 @@ $("appointmentForm").onsubmit=async e=>{
  };
 
  try{
+const rfrResult = calculateRFRCategory(
+  $("adresse").value,
+  $("rfr").value
+);
+
+c.rfrCategory = rfrResult.error ? "" : rfrResult.category;
   const cr=await addDoc(collection(db,"clients"),c);
 
   await addDoc(collection(db,"appointments"),{
