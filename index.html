@@ -3562,23 +3562,27 @@ function renderDashboard(){
   !c.archived &&
   !(c.quoteSigned==="Oui" && c.installationDate)
  );
+   
+const monthDashboardClients = dashboardClients.filter(c=>{
+  const d = createdValue(c);
+  return d && d >= monthStart && d < nextMonth;
+});
 
+ // PRODUCTION TOTALE DU MOIS
+ const production = monthDashboardClients.length;
 
- // PRODUCTION TOTALE DU MOIS SÉLECTIONNÉ
- const production = monthClients.length;
-
- // RDV OK DU MOIS SÉLECTIONNÉ
- const ok = monthClients.filter(c=>
+ // RDV OK
+ const ok = monthDashboardClients.filter(c=>
   expertStatus(c)==="OK"
  ).length;
 
- // RDV KO DU MOIS SÉLECTIONNÉ
- const ko = monthClients.filter(c=>
+ // RDV KO
+ const ko = monthDashboardClients.filter(c=>
   expertStatus(c)==="KO"
  ).length;
 
- // AVIS D'IMPÔT REÇUS PARMI LES RDV OK DU MOIS
- const tax = monthClients.filter(c=>
+ // AVIS D'IMPÔT REÇUS
+ const tax = monthDashboardClients.filter(c=>
   expertStatus(c)==="OK" && c.taxStatus==="Reçu"
  ).length;
 
