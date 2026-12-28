@@ -1562,7 +1562,16 @@ td {
 </div>
 </details>
 </div>
-<div class="field"><label>RFR IMPOT</label><input id="rfr"></div>
+<div class="field">
+  <label>RFR IMPOT</label>
+  <input id="rfr" placeholder="Ex : 2 pers / 24 000 ou 24 000 / 2">
+
+  <div id="rfrResult" class="rfr-result" aria-live="polite">
+    <span class="rfr-hint">
+      Saisissez le nombre de personnes et le revenu fiscal.
+    </span>
+  </div>
+</div>
 <div class="field"><label>Superficie</label><input id="superficie"></div>
 <div class="field full"><label>Date et heure du RDV *</label><input id="dateTime" type="datetime-local" required></div>
 <div class="field full"><label>Commentaire agent</label><textarea id="commentaire"></textarea></div>
