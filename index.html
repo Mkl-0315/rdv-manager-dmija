@@ -4083,8 +4083,29 @@ function updateRFRPreview(){
     `CATÉGORIE ${result.category} · ${result.people} personne(s) · ${result.zone}`;
 }
 
-$("rfr").addEventListener("input", updateRFRPreview);
-$("adresse").addEventListener("input", updateRFRPreview);
+// INITIALISATION DES CHAMPS RFR
+
+function initRFRPreview(){
+
+  const rfrInput = document.getElementById("rfr");
+  const adresseInput = document.getElementById("adresse");
+
+  if(!rfrInput || !adresseInput){
+    console.error("Champs RFR ou Adresse introuvables.");
+    return;
+  }
+
+  rfrInput.addEventListener("input", updateRFRPreview);
+  adresseInput.addEventListener("input", updateRFRPreview);
+
+  updateRFRPreview();
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", initRFRPreview);
+}else{
+  initRFRPreview();
+}
 // ======================================
 // FICHE CLIENT ET MODIFICATIONS
 // ======================================
