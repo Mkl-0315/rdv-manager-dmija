@@ -3621,7 +3621,7 @@ const monthDashboardClients = dashboardClients.filter(c=>{
   (_,i)=>({day:i+1,ok:0,ko:0,nrp:0,pending:0})
  );
 
- dashboardClients.forEach(c=>{
+monthDashboardClients.forEach(c=>{
   const d = createdValue(c);
   if(!d) return;
 
