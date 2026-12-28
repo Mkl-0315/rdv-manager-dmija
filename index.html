@@ -1227,15 +1227,20 @@ td {
   display: none !important;
 }
 
-/* FOND PLUS ÉLÉGANT — AJOUTER RDV */
 
-#page-add {
+/* ==========================================
+   STYLE UNIFIÉ — TOUS LES MENUS SAUF DASHBOARD
+========================================== */
+
+/* Fond général des pages */
+.page:not(#page-dashboard) {
   background: #edf2f8;
   padding: 22px;
   border-radius: 16px;
 }
 
-#page-add .welcome {
+/* En-têtes des menus */
+.page:not(#page-dashboard) .welcome {
   padding: 20px 23px;
   background: linear-gradient(110deg, #e0eaf6, #edf3fa);
   border-left: 5px solid #1768ad;
@@ -1243,41 +1248,69 @@ td {
   margin-bottom: 20px;
 }
 
-#page-add .panel {
+.page:not(#page-dashboard) .welcome h2 {
+  color: #123b68;
+}
+
+.page:not(#page-dashboard) .welcome p {
+  color: #64748b;
+}
+
+/* Panneaux */
+.page:not(#page-dashboard) .panel,
+.page:not(#page-dashboard) .stat-card {
   background: #f3f6fa;
   border: 1px solid #d2deeb;
+  border-radius: 13px;
   box-shadow: 0 6px 18px rgba(28, 55, 85, 0.08);
 }
 
-#page-add #appointmentForm > h3 {
-  background: #e4edf7;
-  border: 1px solid #d2dfed;
-  border-left: 4px solid #1768ad;
-  border-radius: 8px;
-  padding: 14px 16px;
+/* Titres des panneaux */
+.page:not(#page-dashboard) .panel h3,
+.page:not(#page-dashboard) .panel-head h3 {
   color: #174b82;
 }
 
-#page-add .field input,
-#page-add .field select,
-#page-add .field textarea,
-#page-add .heat-dropdown {
+/* Champs de saisie */
+.page:not(#page-dashboard) input:not([type="checkbox"]):not([type="radio"]),
+.page:not(#page-dashboard) select,
+.page:not(#page-dashboard) textarea,
+.page:not(#page-dashboard) .heat-dropdown {
   background: #ffffff;
   border-color: #c4d2e2;
 }
 
-#page-add .field input:hover,
-#page-add .field textarea:hover,
-#page-add .heat-dropdown:hover {
+/* Survol des champs */
+.page:not(#page-dashboard) input:not([type="checkbox"]):not([type="radio"]):hover,
+.page:not(#page-dashboard) select:hover,
+.page:not(#page-dashboard) textarea:hover,
+.page:not(#page-dashboard) .heat-dropdown:hover {
   border-color: #8aaaca;
 }
 
-#page-add .form-actions {
+/* Focus des champs */
+.page:not(#page-dashboard) input:focus,
+.page:not(#page-dashboard) select:focus,
+.page:not(#page-dashboard) textarea:focus {
+  border-color: #2878c8;
+  box-shadow: 0 0 0 3px rgba(40, 120, 200, 0.12);
+}
+
+/* Zones d'actions */
+.page:not(#page-dashboard) .form-actions {
   background: #e8eef6;
   border: 1px solid #d5e0ec;
   border-radius: 10px;
   padding: 16px;
 }
+
+/* Adaptation mobile */
+@media(max-width:700px) {
+  .page:not(#page-dashboard) {
+    padding: 12px;
+  }
+}
+
 
 </style>
 </head>
