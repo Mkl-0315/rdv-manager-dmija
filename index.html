@@ -4217,6 +4217,11 @@ if(document.readyState === "loading"){
 
 function openExportMenu(type){
 
+     if(!hasPermission("exportData")){
+    alert("Vous n'avez pas l'autorisation de télécharger ces fichiers.");
+    return;
+  }
+   
   openModal(
     "Télécharger les données",
     `
@@ -4245,6 +4250,11 @@ $("exportInstallationsBtn").onclick = () => openExportMenu("installations");
    
 function exportData(type, format){
 
+   if(!hasPermission("exportData")){
+    alert("Vous n'avez pas l'autorisation de télécharger ces fichiers.");
+    return;
+  }
+   
   let data = [];
 
   if(type === "clients"){
