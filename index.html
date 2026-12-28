@@ -3563,28 +3563,21 @@ function renderDashboard(){
   !(c.quoteSigned==="Oui" && c.installationDate)
  );
 
- // PRODUCTION TOTALE
- // Nombre de fiches clients actives du menu Fiches Clients.
 
- const production = dashboardClients.length;
+ // PRODUCTION TOTALE DU MOIS SÉLECTIONNÉ
+ const production = monthClients.length;
 
- // RDV OK
- // On conserve le calcul mensuel existant.
-
+ // RDV OK DU MOIS SÉLECTIONNÉ
  const ok = monthClients.filter(c=>
   expertStatus(c)==="OK"
  ).length;
 
- // RDV KO
- // Nombre exact de fiches KO parmi les fiches du menu Fiches Clients.
-
- const ko = dashboardClients.filter(c=>
+ // RDV KO DU MOIS SÉLECTIONNÉ
+ const ko = monthClients.filter(c=>
   expertStatus(c)==="KO"
  ).length;
 
- // AVIS D'IMPÔT REÇUS UNIQUEMENT PARMI LES RDV OK
- // On conserve le calcul mensuel existant.
-
+ // AVIS D'IMPÔT REÇUS PARMI LES RDV OK DU MOIS
  const tax = monthClients.filter(c=>
   expertStatus(c)==="OK" && c.taxStatus==="Reçu"
  ).length;
