@@ -1157,6 +1157,46 @@ td {
     grid-template-columns: 1fr;
   }
 }   
+/* PANNEAUX DU BAS DU TABLEAU DE BORD */
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:16px;
+  align-items:stretch;
+  margin-top:18px;
+}
+
+.dashboard-grid > .panel {
+  min-width:0;
+  padding:17px;
+}
+
+.dashboard-grid .panel-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.dashboard-grid .panel-head h3 {
+  font-size:13px;
+  font-weight:750;
+  color:#273449;
+}
+
+.dashboard-grid .btn {
+  padding:8px 12px;
+  font-size:10px;
+  border-radius:7px;
+}
+
+@media(max-width:900px) {
+  .dashboard-grid {
+    grid-template-columns:1fr;
+  }
+}
+
 </style>
 </head>
 <body>
