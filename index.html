@@ -3589,7 +3589,7 @@ const date=createdValue(c);
 
       html+=`
         <tr class="client-date-group">
-          <td colspan="8">
+<td colspan="9">
             ${date?fmtDateOnly(date):"Date non renseignée"}
           </td>
         </tr>
@@ -3676,7 +3676,7 @@ const clientSymbol = clientCategory
   });
 
   $("clientsTable").innerHTML=html||
-    `<tr><td colspan="8" class="empty">
+<tr><td colspan="9" class="empty">
       Aucun client trouvé pour ce filtre.
     </td></tr>`;
 }
