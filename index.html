@@ -2895,6 +2895,7 @@ async function updatePresence(){
    uid:currentUser.uid,
    pseudo:myPseudo||currentUser.email||"Utilisateur",
    email:currentUser.email||"",
+   profilePhoto:myProfilePhoto||"",
    online:true,
    activity:currentActivity,
    recordId:currentRecordId||"",
@@ -2905,6 +2906,7 @@ async function updatePresence(){
   console.error("Mise à jour présence :",err);
  }
 }
+
 
 function renderPresence(){
  const unique=new Map();
