@@ -4043,6 +4043,49 @@ function calculateRFRCategory(adresse, rfrValue){
   };
 }
 // ======================================
+// AFFICHAGE AUTOMATIQUE DU CLASSEMENT RFR
+// ======================================
+
+function updateRFRPreview(){
+
+  const adresse = $("adresse").value.trim();
+  const rfr = $("rfr").value.trim();
+  const box = $("rfrResult");
+
+  box.className = "rfr-result";
+
+  if(!rfr){
+    box.innerHTML = `
+      <span class="rfr-hint">
+        Saisissez le nombre de personnes et le revenu fiscal.
+      </span>
+    `;
+    return;
+  }
+
+  if(!adresse){
+    box.classList.add("erreur");
+    box.textContent = "Veuillez renseigner l'adresse du client.";
+    return;
+  }
+
+  const result = calculateRFRCategory(adresse, rfr);
+
+  if(result.error){
+    box.classList.add("erreur");
+    box.textContent = result.error;
+    return;
+  }
+
+  box.classList.add(result.category.toLowerCase());
+
+  box.textContent =
+    `CATÉGORIE ${result.category} · ${result.people} personne(s) · ${result.zone}`;
+}
+
+$("rfr").addEventListener("input", updateRFRPreview);
+$("adresse").addEventListener("input", updateRFRPreview);
+// ======================================
 // FICHE CLIENT ET MODIFICATIONS
 // ======================================
 
