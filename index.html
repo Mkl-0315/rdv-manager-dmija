@@ -2894,27 +2894,11 @@ async function updatePresence(){
  if(!currentUser||!myPresenceId)return;
 
  try{
-  // Récupération directe du profil dans Firestore
-  const profileSnap=await getDoc(
-   doc(db,"users",currentUser.uid)
-  );
-
-  const profileData=profileSnap.exists()
-   ?profileSnap.data()
-   :{};
-
-  // Récupération de la photo réellement enregistrée
-  const profilePhoto=profileData.profilePhoto||"";
-
-  // Mise à jour de la variable locale
-  myProfilePhoto=profilePhoto;
-
-  // Enregistrement de la présence avec la photo
   await setDoc(doc(db,"presence",myPresenceId),{
    uid:currentUser.uid,
-   pseudo:profileData.pseudo||myPseudo||currentUser.email||"Utilisateur",
+   pseudo:myPseudo||currentUser.email||"Utilisateur",
    email:currentUser.email||"",
-   profilePhoto:profilePhoto,
+   profilePhoto:myProfilePhoto||"",
    online:true,
    activity:currentActivity,
    recordId:currentRecordId||"",
