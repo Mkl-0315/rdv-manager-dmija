@@ -2997,7 +2997,11 @@ function setActivity(activity,recordId=null,recordLabel=""){
 }
 
 
+
 async function stopPresence(){
+
+ presenceStopping=true;
+
  if(presenceTimer){
   clearInterval(presenceTimer);
   presenceTimer=null;
@@ -3010,17 +3014,24 @@ async function stopPresence(){
 
  const id=myPresenceId;
  myPresenceId=null;
+
  presenceRecords=[];
  renderPresence();
 
+ // Attendre la fin des écritures en cours
+ await presenceUpdatePromise;
+
+ // Supprimer la session Firestore
  if(id){
   try{
    await deleteDoc(doc(db,"presence",id));
+   console.log("Présence supprimée :",id);
   }catch(err){
-   console.warn("Suppression de la présence :",err);
+   console.error("Suppression de la présence :",err);
   }
  }
 }
+
 
 
 // ======================================
