@@ -1679,10 +1679,23 @@ td {
 
   <!-- INSTALLATIONS À VENIR -->
   <div class="panel">
-    <div class="panel-head">
-      <h3>Installations à venir</h3>
-      <input class="search" id="installationSearch" placeholder="Rechercher un client...">
-    </div>
+<div class="panel-head">
+  <h3>Installations à venir</h3>
+
+  <div style="display:flex;align-items:center;gap:8px;">
+    <input class="search" id="installationSearch"
+      placeholder="Rechercher un client...">
+
+    <button type="button"
+      id="exportInstallationsBtn"
+      class="btn btn-primary"
+      title="Télécharger les installations"
+      aria-label="Télécharger les installations"
+      style="width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;font-size:21px;">
+      ⬇️
+    </button>
+  </div>
+</div>
 
     <div class="table-wrap">
       <table>
