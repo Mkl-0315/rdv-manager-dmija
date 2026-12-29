@@ -3037,9 +3037,19 @@ document.addEventListener("click",e=>{
 
 
 function setActivity(activity,recordId=null,recordLabel=""){
+
+ if(
+  currentActivity===activity &&
+  currentRecordId===recordId &&
+  currentRecordLabel===recordLabel
+ ){
+  return;
+ }
+
  currentActivity=activity;
  currentRecordId=recordId;
  currentRecordLabel=recordLabel;
+
  updatePresence();
 }
 
