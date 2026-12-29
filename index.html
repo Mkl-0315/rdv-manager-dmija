@@ -3329,6 +3329,7 @@ $("appointmentForm").addEventListener("reset",()=>setTimeout(updateHeatSummary,0
 
 
 
+
 function renderInstallations(){
 
   const search = ($("installationSearch")?.value || "").toLowerCase();
@@ -3346,7 +3347,8 @@ function renderInstallations(){
         c.contact || "",
         c.adresse || "",
         c.installationDate || "",
-        c.installationComment || ""
+        c.installationComment || "",
+        userProfiles[c.createdBy]?.pseudo || ""
       ].join(" ").toLowerCase();
 
       return text.includes(search);
@@ -3361,50 +3363,77 @@ function renderInstallations(){
   function makeRows(list){
 
     if(!list.length){
-      return `<tr><td colspan="6" class="empty">Aucune installation.</td></tr>`;
+      return `<tr><td colspan="7" class="empty">Aucune installation.</td></tr>`;
     }
 
-    return list.map(c => `
-      <tr>
-        <td><strong>${esc(fullName(c))}</strong></td>
-        <td>${esc(c.contact || "—")}</td>
-        <td>${esc(c.adresse || "—")}</td>
-        <td>${esc(c.installationDate)}</td>
-        <td>${esc(c.installationComment || "—")}</td>
-        <td style="white-space:nowrap;">
+    return list.map(c => {
 
-          <button
-            type="button"
-            data-action="edit"
-            data-id="${esc(c.id)}"
-            title="Modifier l'installation"
-            style="width:30px;height:30px;padding:0;border:0;border-radius:6px;background:#dbeafe;color:#2563eb;font-size:17px;cursor:pointer;">
-            ✏️
-          </button>
+      const creator = userProfiles[c.createdBy] || {};
+      const creatorName = creator.pseudo || "Collaborateur";
+      const creatorInitials = creatorName.trim().slice(0,2).toUpperCase();
 
-          ${c.installationStatus !== "Terminée" ? `
+      const creatorAvatar = creator.profilePhoto
+        ? `<img src="${esc(creator.profilePhoto)}"
+            alt="${esc(creatorName)}"
+            title="Créé par ${esc(creatorName)}"
+            style="width:30px;height:30px;border-radius:50%;object-fit:cover;">`
+        : `<span
+            title="Créé par ${esc(creatorName)}"
+            style="width:30px;height:30px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">
+            ${esc(creatorInitials)}
+          </span>`;
+
+      return `
+        <tr>
+          <td><strong>${esc(fullName(c))}</strong></td>
+
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
+              ${creatorAvatar}
+              <span>${esc(creatorName)}</span>
+            </div>
+          </td>
+
+          <td>${esc(c.contact || "—")}</td>
+          <td>${esc(c.adresse || "—")}</td>
+          <td>${esc(c.installationDate)}</td>
+          <td>${esc(c.installationComment || "—")}</td>
+
+          <td style="white-space:nowrap;">
+
             <button
               type="button"
-              data-action="complete"
+              data-action="edit"
               data-id="${esc(c.id)}"
-              title="Installation terminée"
-              style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#16a34a;color:white;font-size:18px;font-weight:bold;cursor:pointer;">
-              ✓
+              title="Modifier l'installation"
+              style="width:30px;height:30px;padding:0;border:0;border-radius:6px;background:#dbeafe;color:#2563eb;font-size:17px;cursor:pointer;">
+              ✏️
             </button>
-          ` : ""}
 
-          <button
-            type="button"
-            data-action="delete"
-            data-id="${esc(c.id)}"
-            title="Supprimer l'installation"
-            style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#fee2e2;color:#dc2626;font-size:16px;cursor:pointer;">
-            🗑
-          </button>
+            ${c.installationStatus !== "Terminée" ? `
+              <button
+                type="button"
+                data-action="complete"
+                data-id="${esc(c.id)}"
+                title="Installation terminée"
+                style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#16a34a;color:white;font-size:18px;font-weight:bold;cursor:pointer;">
+                ✓
+              </button>
+            ` : ""}
 
-        </td>
-      </tr>
-    `).join("");
+            <button
+              type="button"
+              data-action="delete"
+              data-id="${esc(c.id)}"
+              title="Supprimer l'installation"
+              style="width:30px;height:30px;padding:0;margin-left:5px;border:0;border-radius:6px;background:#fee2e2;color:#dc2626;font-size:16px;cursor:pointer;">
+              🗑
+            </button>
+
+          </td>
+        </tr>
+      `;
+    }).join("");
   }
 
   $("installationsTable").innerHTML = makeRows(upcoming);
@@ -3431,6 +3460,7 @@ function renderInstallations(){
     searchInput.oninput = renderInstallations;
   }
 }
+
 
 
 
