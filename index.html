@@ -2834,9 +2834,8 @@ $("profileForm").onsubmit=async e=>{
    updatedAt:serverTimestamp()
   },{merge:true});
 
-  myPseudo=pseudo;
-  updateUserDisplay();
-  await updatePresence();
+myPseudo=pseudo;
+updateUserDisplay();
 
   $("profileMessage").textContent="Pseudo enregistré avec succès.";
   $("profileMessage").style.color="#16865f";
