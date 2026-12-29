@@ -3105,7 +3105,7 @@ async function acquireLock(type,id,label){
     const last=old.lastSeen&&typeof old.lastSeen.toMillis==="function"
      ?old.lastSeen.toMillis():0;
 
-    const stale=Date.now()-last>60000;
+const stale=Date.now()-last>120000;
     const ownedByOther=old.uid!==currentUser.uid;
 
     if(ownedByOther&&!stale){
@@ -3148,7 +3148,7 @@ async function acquireLock(type,id,label){
   activeLockId=lockId;
 
   if(lockTimer)clearInterval(lockTimer);
-  lockTimer=setInterval(refreshCurrentLock,20000);
+lockTimer=setInterval(refreshCurrentLock,60000);
 
   return true;
 
