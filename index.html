@@ -3998,9 +3998,11 @@ const clientSymbol = clientCategory
 
         <td>${esc(c.taxStatus||"En attente")}</td>
 
-        <td>
-          <select class="expert-status-select ${expertSelectClass(s)}"
-            onchange="updateExpertStatus('${c.id}',this.value)">
+  <td style="width:135px;min-width:135px;padding:6px;">
+  <select
+    class="expert-status-select ${expertSelectClass(s)}"
+    style="width:115px;max-width:100%;box-sizing:border-box;"
+    onchange="updateExpertStatus('${c.id}',this.value)">
 
             <option value="À rappeler" ${s==="À rappeler"?"selected":""}>
               Pas encore rappelé
