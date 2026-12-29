@@ -3387,17 +3387,18 @@ function renderInstallations(){
         <tr>
           <td><strong>${esc(fullName(c))}</strong></td>
 
-          <td>
-            <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
-              ${creatorAvatar}
-              <span>${esc(creatorName)}</span>
-            </div>
-          </td>
+<td><strong>${esc(fullName(c))}</strong></td>
+<td>${esc(c.contact || "—")}</td>
+<td>${esc(c.adresse || "—")}</td>
+<td>${esc(c.installationDate)}</td>
 
-          <td>${esc(c.contact || "—")}</td>
-          <td>${esc(c.adresse || "—")}</td>
-          <td>${esc(c.installationDate)}</td>
-          <td>${esc(c.installationComment || "—")}</td>
+<td>
+  <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
+    ${creatorAvatar}
+  </div>
+</td>
+
+<td>${esc(c.installationComment || "—")}</td>
 
           <td style="white-space:nowrap;">
 
