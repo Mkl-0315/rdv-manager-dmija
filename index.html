@@ -4804,6 +4804,16 @@ delete data.createdAt;
   data.chauffage=[...e.target.querySelectorAll('input[name="chauffage"]:checked')].map(x=>x.value);
   data.travauxAFaire=[...e.target.querySelectorAll('input[name="travauxAFaire"]:checked')].map(x=>x.value);
 
+    // Calcul automatique de la catégorie RFR du client
+const rfrResult = calculateRFRCategory(
+  data.adresse,
+  data.rfr
+);
+
+data.rfrCategory = rfrResult.error
+  ? ""
+  : rfrResult.category;
+
 try{
 
   console.log("ID CLIENT :", id);
