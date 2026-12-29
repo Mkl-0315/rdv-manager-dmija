@@ -3890,7 +3890,50 @@ const date=createdValue(c);
       `;
     }
 
-    const s=expertStatus(c);
+const s=expertStatus(c);
+
+// Identifier le collaborateur qui a créé cette fiche
+const creator = userProfiles[c.createdBy] || {};
+
+const creatorName = creator.pseudo || "Collaborateur";
+
+const creatorInitials = creatorName
+  .trim()
+  .slice(0,2)
+  .toUpperCase();
+
+const creatorAvatar = creator.profilePhoto
+  ? `<img
+       src="${esc(creator.profilePhoto)}"
+       alt="${esc(creatorName)}"
+       title="Créé par ${esc(creatorName)}"
+       style="
+         width:38px;
+         height:38px;
+         min-width:38px;
+         border-radius:50%;
+         object-fit:cover;
+         border:2px solid white;
+         box-shadow:0 1px 4px #0002;
+       "
+     >`
+  : `<span
+       title="Créé par ${esc(creatorName)}"
+       style="
+         width:38px;
+         height:38px;
+         min-width:38px;
+         border-radius:50%;
+         display:flex;
+         align-items:center;
+         justify-content:center;
+         background:#e8eef5;
+         color:#24558a;
+         font-weight:700;
+         font-size:12px;
+       "
+     >${esc(creatorInitials)}</span>`;
+     
 const clientSymbols = {
   BLEU:   { symbol:"♠", color:"#1683e8" },
   JAUNE:  { symbol:"♣", color:"#e5b400" },
