@@ -1666,7 +1666,25 @@ td {
   Orange : À rappeler
 </button>
 </div>
-<div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Contact</th><th>Adresse</th><th>Travaux à faire</th><th>CLIENT</th><th>Date de création</th><th>Avis d'impôt</th><th>Résultat rappel expert</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Nom et prénom</th>
+        <th>Contact</th>
+        <th>Adresse</th>
+        <th>Travaux à faire</th>
+        <th>Créé par</th>
+        <th>CLIENT</th>
+        <th>Date de création</th>
+        <th>Avis d'impôt</th>
+        <th>Résultat rappel expert</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="clientsTable"></tbody>
+  </table>
+</div>
 </div>
 </section>
 
@@ -3883,7 +3901,7 @@ const date=createdValue(c);
 
       html+=`
         <tr class="client-date-group">
-<td colspan="9">
+<td colspan="10">
             ${date?fmtDateOnly(date):"Date non renseignée"}
           </td>
         </tr>
