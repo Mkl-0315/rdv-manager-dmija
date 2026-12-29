@@ -4820,19 +4820,14 @@ try{
 
 await releaseCurrentLock();
 
-const updatedClient = await getDoc(doc(db,"clients",id));
-     console.log("DATE APRÈS ENREGISTREMENT :", updatedClient.data().createdAt);
-console.log("DATE CHOISIE :", selectedCreationDate);
+const index = clients.findIndex(x=>x.id===id);
 
-if(updatedClient.exists()){
-  const index = clients.findIndex(x=>x.id===id);
-
-  if(index !== -1){
-    clients[index] = {
-      id: updatedClient.id,
-      ...updatedClient.data()
-    };
-  }
+if(index !== -1){
+  clients[index] = {
+    ...clients[index],
+    ...data,
+    createdAt:new Date(`${selectedCreationDate}T12:00:00`)
+  };
 }
 
 renderAll();
