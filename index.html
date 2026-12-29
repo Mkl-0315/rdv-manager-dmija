@@ -3982,8 +3982,15 @@ const clientSymbol = clientCategory
         <td>${esc(c.adresse||"—")}</td>
 
 <td>${esc(worksArray(c).join(" / ")||"—")}</td>
+
+<!-- Photo du collaborateur créateur -->
 <td style="text-align:center;vertical-align:middle;">
   ${creatorAvatar}
+</td>
+
+<!-- Colonne CLIENT conservée -->
+<td style="text-align:center;vertical-align:middle;">
+  ${clientSymbol}
 </td>
 
 <td style="text-align:center;vertical-align:middle;">
