@@ -2919,12 +2919,9 @@ await updatePresence();
   renderPresence();
  },err=>console.error("Présence :",err));
 
- if(presenceTimer)clearInterval(presenceTimer);
-
- presenceTimer=setInterval(()=>{
-  updatePresence();
-  refreshCurrentLock();
- },20000);
+if(presenceTimer){
+  clearInterval(presenceTimer);
+  presenceTimer=null;
 }
 
 
