@@ -2911,7 +2911,7 @@ await updatePresence();
     const last=p.lastSeen&&typeof p.lastSeen.toMillis==="function"
      ?p.lastSeen.toMillis():0;
 
-    return p.online===true&&now-last<75000;
+return p.online===true;
    });
 
   renderPresence();
